@@ -1,0 +1,12 @@
+{
+  "name": "brand-lite",
+  "version": "1.0.0",
+  "displayName": "Brand",
+  "description": "Warm earthy brand cheat sheet — Harvest Gold, Espresso, Rust Clay, Deep Maroon, Ivory Porcelain; Playfair Display + Inter.",
+  "source": "brand-extraction",
+  "tier": "free",
+  "tokenCount": 9,
+  "componentCount": 0,
+  "aesthetic": "Warm, earthy, editorial",
+  "layoutUrl": "https://layout.design/kits/brand"
+}

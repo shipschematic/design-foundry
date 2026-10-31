@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import url('tldraw/tldraw.css');
+
+body {
+	font-family: 'Inter', sans-serif;
+	overscroll-behavior: none;
+}
+
+/* Override tldraw's hardcoded background CSS variable */
+.tl-theme__light {
+	--tl-color-background: #F6F5F2;
+}
+.tl-theme__dark {
+	--tl-color-background: #171513;
+}
