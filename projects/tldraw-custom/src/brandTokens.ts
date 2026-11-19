@@ -10,14 +10,11 @@ export type BrandColorName =
 
 export type BrandFontName = 'serif' | 'sans' | 'mono'
 
-export const colors: Record<BrandColorName, string> = {
-	ink: tokens.color.ink.$value,
-	harvest: tokens.color.harvest.$value,
-	rust: tokens.color.rust.$value,
-	espresso: tokens.color.espresso.$value,
-	maroon: tokens.color.maroon.$value,
-	wheat: tokens.color.wheat.$value,
-}
+export type BrandMode = 'light' | 'dark'
+
+export const palettes: Record<BrandMode, Record<BrandColorName, string>> = tokens.palette
+
+export const ui = tokens.ui
 
 function cssFontStack(families: readonly string[]) {
 	return families

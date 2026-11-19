@@ -6,7 +6,13 @@ import {
 	type TLThemeUiColorKeys,
 	type TLUiOverrides,
 } from 'tldraw'
-import { colors, fontFamilies, type BrandColorName } from './brandTokens'
+import {
+	fontFamilies,
+	palettes,
+	ui,
+	type BrandColorName,
+	type BrandMode,
+} from './brandTokens'
 
 // Register the brand palette with tldraw's theme types and replace the
 // built-in palette, so the style panel only offers brand colors.
@@ -39,19 +45,7 @@ declare module '@tldraw/tlschema' {
 	}
 }
 
-type ColorMode = 'light' | 'dark'
-
-const BACKGROUND: Record<ColorMode, string> = {
-	light: '#F6F5F2',
-	dark: '#171513',
-}
-
-const TEXT: Record<ColorMode, string> = {
-	light: colors.ink,
-	dark: '#F5EFE6',
-}
-
-const COLOR_NAMES = Object.keys(colors) as BrandColorName[]
+const COLOR_NAMES = Object.keys(palettes.light) as BrandColorName[]
 
 const UI_COLOR_KEYS = [
 	'background',
@@ -92,21 +86,9 @@ function mix(from: string, to: string, weight: number) {
 		.join('')}`
 }
 
-function rgba(hex: string, alpha: number) {
-	const [r, g, b] = hexToRgb(hex)
-	return `rgba(${r}, ${g}, ${b}, ${alpha})`
-}
-
-// Dark mode needs lighter solids; the raw brand colors are tuned for a light
-// canvas and would disappear against the dark background.
-function solidForMode(base: string, mode: ColorMode) {
-	return mode === 'light' ? base : mix(base, '#FFFFFF', 0.38)
-}
-
-function makeColor(base: string, mode: ColorMode): TLDefaultColor {
-	const solid = solidForMode(base, mode)
-	const tint = mode === 'light' ? '#FFFFFF' : BACKGROUND[mode]
-	const text = TEXT[mode]
+function makeColor(solid: string, mode: BrandMode): TLDefaultColor {
+	const tint = ui[mode].surface
+	const text = ui[mode].text
 
 	return {
 		solid,
@@ -132,22 +114,25 @@ function pickUiColors(source: TLThemeColors): Pick<TLThemeColors, TLThemeUiColor
 	) as Pick<TLThemeColors, TLThemeUiColorKeys>
 }
 
-function makeUiColors(mode: ColorMode): Pick<TLThemeColors, TLThemeUiColorKeys> {
-	const accent = mode === 'light' ? colors.maroon : colors.harvest
+function makeUiColors(mode: BrandMode): Pick<TLThemeColors, TLThemeUiColorKeys> {
+	const modeUi = ui[mode]
 
 	return {
 		...pickUiColors(DEFAULT_THEME.colors[mode]),
-		background: BACKGROUND[mode],
-		negativeSpace: BACKGROUND[mode],
-		text: TEXT[mode],
-		selectionStroke: accent,
-		selectionFill: rgba(accent, mode === 'light' ? 0.16 : 0.24),
+		background: modeUi.background,
+		negativeSpace: modeUi.background,
+		text: modeUi.text,
+		cursor: modeUi.text,
+		noteBorder: modeUi.border,
+		solid: modeUi.surface,
+		selectionStroke: modeUi.selection,
+		selectionFill: modeUi.focus,
 	}
 }
 
-function makePalette(mode: ColorMode) {
+function makePalette(mode: BrandMode) {
 	return Object.fromEntries(
-		COLOR_NAMES.map((name) => [name, makeColor(colors[name], mode)])
+		COLOR_NAMES.map((name) => [name, makeColor(palettes[mode][name], mode)])
 	) as Record<BrandColorName, TLDefaultColor>
 }
 

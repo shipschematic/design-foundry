@@ -12,6 +12,7 @@ A [tldraw](https://github.com/tldraw/tldraw) app built with [Vite](https://vitej
 The only customization is a custom color theme. tldraw still ships only its 13 built-in colors, so these brand colors are not available out of the box.
 
 - Registers six colors: `harvest`, `rust`, `espresso`, `maroon`, `wheat`, `ink`.
+- Light and dark use separate explicit color values from `brand-webapps`; no color is derived by lightening or darkening the other mode.
 - Removes the built-in palette and activates the theme as `brand-lite`.
 - Uses the public tldraw theming API: `declare module '@tldraw/tlschema'` augmentation (`TLThemeDefaultColors`, `TLRemovedDefaultThemeColors`, `TLThemes`) plus the `<Tldraw themes initialTheme>` props.
 - Replaces the sans, serif, and mono fonts with Inter, Playfair Display, and JetBrains Mono.
