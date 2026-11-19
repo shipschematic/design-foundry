@@ -5,7 +5,18 @@
 	</picture>
 </div>
 
-This repo contains a template you can copy for using [tldraw](https://github.com/tldraw/tldraw) with the [Vite](https://vitejs.dev/) development environment.
+A [tldraw](https://github.com/tldraw/tldraw) app built with [Vite](https://vitejs.dev/).
+
+## What this repo adds
+
+The only customization is a custom color theme. tldraw still ships only its 13 built-in colors, so these brand colors are not available out of the box.
+
+- Registers six colors: `harvest`, `rust`, `espresso`, `maroon`, `wheat`, `ink`.
+- Removes the built-in palette and activates the theme as `brand-lite`.
+- Uses the public tldraw theming API: `declare module '@tldraw/tlschema'` augmentation (`TLThemeDefaultColors`, `TLRemovedDefaultThemeColors`, `TLThemes`) plus the `<Tldraw themes initialTheme>` props.
+- Replaces the sans, serif, and mono fonts with Inter, Playfair Display, and JetBrains Mono.
+
+No forked tldraw packages and no patched SDK internals. Theme code lives in `src/brandTheme.ts`; design tokens live in `.layer/brand-lite/tokens.json`.
 
 ## Local development
 

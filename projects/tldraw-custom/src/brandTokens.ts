@@ -1,26 +1,32 @@
 import tokens from '../.layer/brand-lite/tokens.json'
 
-export const brandTokens = tokens as {
-  color: {
-    harvest: { $type: string; $value: string }
-    espresso: { $type: string; $value: string }
-    rust: { $type: string; $value: string }
-    maroon: { $type: string; $value: string }
-    wheat: { $type: string; $value: string }
-    ink: { $type: string; $value: string }
-  }
-  fontFamilies: {
-    serif: { $type: string; $value: string[] }
-    sans: { $type: string; $value: string[] }
-    mono: { $type: string; $value: string[] }
-  }
+export type BrandColorName =
+	| 'ink'
+	| 'harvest'
+	| 'rust'
+	| 'espresso'
+	| 'maroon'
+	| 'wheat'
+
+export type BrandFontName = 'serif' | 'sans' | 'mono'
+
+export const colors: Record<BrandColorName, string> = {
+	ink: tokens.color.ink.$value,
+	harvest: tokens.color.harvest.$value,
+	rust: tokens.color.rust.$value,
+	espresso: tokens.color.espresso.$value,
+	maroon: tokens.color.maroon.$value,
+	wheat: tokens.color.wheat.$value,
 }
 
-export const colors = {
-  ink: brandTokens.color.ink.$value,
-  harvest: brandTokens.color.harvest.$value,
-  rust: brandTokens.color.rust.$value,
-  espresso: brandTokens.color.espresso.$value,
-  maroon: brandTokens.color.maroon.$value,
-  wheat: brandTokens.color.wheat.$value,
+function cssFontStack(families: readonly string[]) {
+	return families
+		.map((family) => (family.includes(' ') ? `'${family}'` : family))
+		.join(', ')
+}
+
+export const fontFamilies: Record<BrandFontName, string> = {
+	serif: cssFontStack(tokens.fontFamilies.serif.$value),
+	sans: cssFontStack(tokens.fontFamilies.sans.$value),
+	mono: cssFontStack(tokens.fontFamilies.mono.$value),
 }
