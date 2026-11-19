@@ -1,0 +1,984 @@
+@font-face {
+  font-display: swap;
+  font-family: Articulat CF;
+  font-style: normal;
+  font-weight: 400;
+  src: url(../fonts/articulat-cf-400.woff2) format("woff2"),
+    url(../fonts/articulat-cf-400.woff) format("woff");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Articulat CF;
+  font-style: normal;
+  font-weight: 500;
+  src: url(../fonts/articulat-cf-500.woff2) format("woff2"),
+    url(../fonts/articulat-cf-500.woff) format("woff");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Articulat CF;
+  font-style: normal;
+  font-weight: 600;
+  src: url(../fonts/articulat-cf-600.woff2) format("woff2"),
+    url(../fonts/articulat-cf-600.woff) format("woff");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Articulat CF;
+  font-style: normal;
+  font-weight: 700;
+  src: url(../fonts/articulat-cf-700.woff2) format("woff2"),
+    url(../fonts/articulat-cf-700.woff) format("woff");
+}
+
+/* ------------------------------------------------------------------ */
+/* Page shells                                                         */
+/* ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #141414;
+}
+
+body {
+  margin: 0;
+  color: #f4f4f4;
+  font-family: Articulat CF, system-ui, sans-serif;
+}
+
+.mockup-page {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.card-wrap {
+  container-type: inline-size;
+  width: min(92vw, 1000px);
+}
+
+.card-standard .card-wrap {
+  width: min(92vw, 820px);
+}
+
+.card-phone .card-wrap {
+  width: min(88vw, 430px);
+}
+
+.mockup-page .photography--card {
+  font-size: clamp(10px, 2.4cqw, 26px);
+}
+
+.mockup-page.card-phone .photography--card {
+  font-size: clamp(8px, 3.1cqw, 15px);
+}
+
+.page-meta {
+  width: min(92vw, 1000px);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.card-standard .page-meta {
+  width: min(92vw, 820px);
+}
+
+.card-phone .page-meta {
+  width: min(88vw, 430px);
+}
+
+.page-meta a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-meta a:hover {
+  text-decoration: underline;
+}
+
+.page-meta span {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ */
+/* Index gallery                                                       */
+/* ------------------------------------------------------------------ */
+
+.gallery-page {
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 56px 24px 72px;
+}
+
+.gallery-head {
+  align-items: baseline;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+}
+
+.gallery-head h1 {
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.gallery-head p {
+  font-size: 14px;
+  margin: 0;
+  opacity: 0.55;
+}
+
+.mockup-grid {
+  columns: 3 320px;
+  column-gap: 28px;
+}
+
+.mockup-tile {
+  break-inside: avoid;
+  color: inherit;
+  display: block;
+  margin-bottom: 34px;
+  text-decoration: none;
+}
+
+.mockup-tile .card-wrap {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.mockup-tile .photography--card {
+  font-size: 2.4cqw;
+}
+
+.mockup-tile .photography--card.ratio-phone {
+  font-size: 3.1cqw;
+}
+
+.mockup-tile:hover .photography--card {
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-3px);
+}
+
+.mockup-tile .photography--card {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.tile-label {
+  align-items: baseline;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.tile-label strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tile-label span {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  opacity: 0.45;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ */
+/* Mockup card base                                                    */
+/* ------------------------------------------------------------------ */
+
+.photography--card {
+  background: #f3efe4;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  font-family: Articulat CF, system-ui, sans-serif;
+  line-height: 1.35;
+  overflow: hidden;
+  position: relative;
+  text-align: left;
+  width: 100%;
+}
+
+.photography--card.ratio-wide {
+  aspect-ratio: 16 / 10;
+}
+
+.photography--card.ratio-standard {
+  aspect-ratio: 4 / 3;
+}
+
+.photography--card.ratio-phone {
+  aspect-ratio: 4 / 5;
+}
+
+/* ------------------------------------------------------------------ */
+/* Themes                                                              */
+/* ------------------------------------------------------------------ */
+
+.photography--card.theme-ae {
+  background: radial-gradient(120% 130% at 10% 0%, #4c1d95, #241243 68%);
+  border-color: #5b3b91;
+  color: #ede9fe;
+}
+
+.photography--card.theme-pr {
+  background: radial-gradient(120% 130% at 10% 0%, #881337, #3a1220 68%);
+  border-color: #7f1d3a;
+  color: #ffe4e6;
+}
+
+.photography--card.theme-agent {
+  background: radial-gradient(120% 130% at 10% 0%, #3b2410, #17120c 68%);
+  border-color: #4a311b;
+  color: #fef3c7;
+}
+
+.photography--card.theme-gut {
+  --accent: #31a05a;
+  --ink: #0f270c;
+  --screen: #ecfdf3;
+  background: radial-gradient(circle at 20% 10%, #1f5a36, #0b1f12 72%);
+  border-color: #2f6b45;
+}
+
+.photography--card.theme-focus {
+  --accent: #2563eb;
+  --ink: #0a1e31;
+  --screen: #eaf4fe;
+  background: radial-gradient(circle at 20% 10%, #1e4d7a, #08192b 72%);
+  border-color: #285a8a;
+}
+
+.photography--card.theme-mind {
+  --accent: #f59e0b;
+  --ink: #3f2a12;
+  --screen: #fffbeb;
+  background: radial-gradient(circle at 20% 10%, #7c4a12, #2b1b0a 72%);
+  border-color: #6b4318;
+}
+
+.photography--card.theme-gut,
+.photography--card.theme-focus,
+.photography--card.theme-mind {
+  padding: 0.48em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared card chrome                                                  */
+/* ------------------------------------------------------------------ */
+
+.card-bar {
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex: none;
+  font-size: 0.68em;
+  gap: 0.45em;
+  height: 2.6em;
+  letter-spacing: 0.02em;
+  padding: 0 0.85em;
+}
+
+.card-bar__dots {
+  display: flex;
+  gap: 0.28em;
+  margin-right: 0.2em;
+}
+
+.card-bar__dots i {
+  background: currentColor;
+  border-radius: 50%;
+  display: block;
+  height: 0.4em;
+  opacity: 0.28;
+  width: 0.4em;
+}
+
+.card-bar b {
+  align-items: center;
+  display: flex;
+  font-weight: 400;
+  gap: 0.35em;
+  margin-left: auto;
+  opacity: 0.55;
+}
+
+.card-bar b.live {
+  color: #86efac;
+  opacity: 1;
+}
+
+.card-bar b.live i {
+  background: #86efac;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.18em rgba(134, 239, 172, 0.15);
+  display: block;
+  height: 0.42em;
+  width: 0.42em;
+}
+
+/* ------------------------------------------------------------------ */
+/* After Effects extension suite                                       */
+/* ------------------------------------------------------------------ */
+
+.ext-head {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: 0.7em;
+  padding: 0.8em 0.9em 0.6em;
+}
+
+.ext-mark {
+  align-items: center;
+  background: linear-gradient(135deg, #a78bfa, #6d28d9);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.55em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex: none;
+  font-size: 1em;
+  font-weight: 600;
+  height: 2.5em;
+  justify-content: center;
+  letter-spacing: -0.03em;
+  width: 2.5em;
+}
+
+.theme-pr .ext-mark {
+  background: linear-gradient(135deg, #fda4af, #be123c);
+}
+
+.ext-head strong,
+.pr-head strong {
+  display: block;
+  font-size: 0.95em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ext-head small,
+.pr-head small {
+  display: block;
+  font-size: 0.62em;
+  margin-top: 0.25em;
+  opacity: 0.45;
+}
+
+.pill {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1em;
+  font-size: 0.56em;
+  letter-spacing: 0.08em;
+  margin-left: auto;
+  opacity: 0.8;
+  padding: 0.4em 0.65em;
+  white-space: nowrap;
+}
+
+.ext-grid {
+  display: grid;
+  flex: 1;
+  gap: 0.32em;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0 0.9em;
+}
+
+.ext-grid span {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.45em;
+  display: flex;
+  font-size: 0.66em;
+  overflow: hidden;
+  padding: 0.35em 0.5em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex: none;
+  font-size: 0.56em;
+  justify-content: space-between;
+  margin-top: 0.55em;
+  opacity: 0.45;
+  padding: 0.55em 0.9em 0.7em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Premiere Pro agent writer                                           */
+/* ------------------------------------------------------------------ */
+
+.pr-head {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: 0.65em;
+  padding: 0.75em 0.85em 0.55em;
+}
+
+.pr-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.28em;
+  padding: 0 0.85em 0.8em;
+}
+
+.pr-list > div {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 0.45em;
+  display: flex;
+  font-size: 0.68em;
+  gap: 0.5em;
+  padding: 0.45em 0.55em;
+}
+
+.pr-list i {
+  background: #fda4af;
+  border-radius: 50%;
+  flex: none;
+  height: 0.42em;
+  width: 0.42em;
+}
+
+.pr-list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-list em {
+  font-size: 0.85em;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  margin-left: auto;
+  opacity: 0.6;
+}
+
+/* ------------------------------------------------------------------ */
+/* Agent builder                                                       */
+/* ------------------------------------------------------------------ */
+
+.agent-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0.9em;
+}
+
+.agent-title {
+  align-items: center;
+  column-gap: 0.55em;
+  display: grid;
+  grid-template-columns: 1.7em 1fr;
+}
+
+.agent-orb {
+  background: radial-gradient(circle at 32% 30%, #ffd7a8, #fb923c 55%, #7c2d12);
+  border-radius: 50%;
+  box-shadow: 0 0 1.1em rgba(251, 146, 60, 0.45);
+  display: block;
+  grid-row: span 2;
+  height: 1.7em;
+  width: 1.7em;
+}
+
+.agent-title strong {
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.agent-title small {
+  font-size: 0.64em;
+  opacity: 0.6;
+}
+
+.agent-steps {
+  display: flex;
+  gap: 0.3em;
+  margin-top: 0.9em;
+}
+
+.agent-steps span {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.4em;
+  flex: 1;
+  font-size: 0.64em;
+  opacity: 0.75;
+  padding: 0.5em 0.2em;
+  text-align: center;
+}
+
+.agent-steps span.done {
+  background: rgba(251, 146, 60, 0.12);
+  border-color: rgba(251, 146, 60, 0.35);
+  color: #fdba74;
+  opacity: 1;
+}
+
+.agent-log {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fbd38d;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68em;
+  line-height: 1.9;
+  margin-top: auto;
+  padding-top: 0.65em;
+}
+
+.agent-log b {
+  color: #fb923c;
+}
+
+.agent-log p.ok {
+  color: #86efac;
+}
+
+/* ------------------------------------------------------------------ */
+/* Phone shell                                                         */
+/* ------------------------------------------------------------------ */
+
+.phone {
+  background: var(--screen);
+  border: 0.28em solid #0b0b0b;
+  border-radius: 1.35em;
+  box-shadow: inset 0 0 0 0.12em rgba(255, 255, 255, 0.16);
+  color: var(--ink);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.phone__notch {
+  background: #0b0b0b;
+  border-radius: 0 0 1em 1em;
+  height: 0.7em;
+  left: 50%;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  width: 34%;
+  z-index: 2;
+}
+
+.phone__status {
+  display: flex;
+  flex: none;
+  font-size: 0.46em;
+  font-weight: 600;
+  justify-content: space-between;
+  letter-spacing: 0.02em;
+  opacity: 0.6;
+  padding: 0.55em 0.8em 0.1em;
+}
+
+.phone__app {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0.45em 0.8em 0.8em;
+}
+
+.app-head {
+  align-items: center;
+  display: flex;
+}
+
+.app-head small {
+  display: block;
+  font-size: 0.5em;
+  letter-spacing: 0.04em;
+  opacity: 0.5;
+  text-transform: uppercase;
+}
+
+.app-head strong {
+  display: block;
+  font-size: 0.95em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-top: 0.12em;
+}
+
+.app-avatar {
+  align-items: center;
+  background: var(--ink);
+  border-radius: 50%;
+  color: var(--screen);
+  display: flex;
+  font-size: 0.5em;
+  font-weight: 600;
+  height: 1.9em;
+  justify-content: center;
+  margin-left: auto;
+  width: 1.9em;
+}
+
+/* ------------------------------------------------------------------ */
+/* GutSync                                                             */
+/* ------------------------------------------------------------------ */
+
+.app-metric {
+  align-items: baseline;
+  display: flex;
+  gap: 0.4em;
+  margin-top: 0.7em;
+}
+
+.app-metric strong {
+  font-size: 2.1em;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.app-metric span {
+  font-size: 0.55em;
+  opacity: 0.55;
+}
+
+.app-metric em {
+  background: rgba(49, 160, 90, 0.13);
+  border-radius: 1em;
+  color: #16803f;
+  font-size: 0.52em;
+  font-style: normal;
+  margin-left: auto;
+  padding: 0.3em 0.55em;
+}
+
+.app-rows {
+  border-top: 1px solid rgba(15, 39, 12, 0.12);
+  margin-top: 0.65em;
+}
+
+.app-rows > div {
+  align-items: center;
+  border-bottom: 1px dashed rgba(15, 39, 12, 0.13);
+  display: flex;
+  font-size: 0.55em;
+  gap: 0.45em;
+  padding: 0.42em 0;
+}
+
+.app-rows b {
+  font-weight: 400;
+  margin-left: auto;
+  opacity: 0.45;
+}
+
+.dot {
+  background: var(--accent);
+  border-radius: 50%;
+  display: block;
+  flex: none;
+  height: 0.45em;
+  width: 0.45em;
+}
+
+.dot.warn {
+  background: #d97706;
+}
+
+.app-note {
+  align-items: center;
+  background: rgba(49, 160, 90, 0.08);
+  border: 1px solid rgba(49, 160, 90, 0.18);
+  border-radius: 0.5em;
+  display: flex;
+  font-size: 0.52em;
+  gap: 0.4em;
+  margin-top: 0.6em;
+  padding: 0.5em 0.55em;
+}
+
+.app-note i {
+  background: var(--accent);
+  border-radius: 50%;
+  display: block;
+  flex: none;
+  height: 0.42em;
+  width: 0.42em;
+}
+
+.app-note b {
+  color: #16803f;
+  font-weight: 500;
+  margin-left: auto;
+}
+
+.app-chart {
+  align-items: flex-end;
+  display: flex;
+  flex: 1;
+  gap: 0.28em;
+  min-height: 3.5em;
+  padding-top: 0.8em;
+}
+
+.app-chart i {
+  background: var(--accent);
+  border-radius: 0.15em 0.15em 0 0;
+  display: block;
+  flex: 1;
+  opacity: 0.4;
+}
+
+.app-chart i:nth-child(1) { height: 28% }
+.app-chart i:nth-child(2) { height: 46% }
+.app-chart i:nth-child(3) { height: 34% }
+.app-chart i:nth-child(4) { height: 66% }
+.app-chart i:nth-child(5) { height: 52% }
+.app-chart i:nth-child(6) { height: 82% }
+.app-chart i:nth-child(7) { height: 58% }
+
+/* ------------------------------------------------------------------ */
+/* Minimal Cove                                                        */
+/* ------------------------------------------------------------------ */
+
+.app-count {
+  font-size: 0.52em;
+  margin-left: auto;
+  opacity: 0.45;
+}
+
+.focus-ring {
+  background: conic-gradient(#2563eb 0 68%, rgba(37, 99, 235, 0.12) 68% 100%);
+  border-radius: 50%;
+  display: grid;
+  height: 8em;
+  margin: 0.9em auto 0.8em;
+  padding: 0.55em;
+  place-items: center;
+  width: 8em;
+}
+
+.focus-ring > div {
+  align-items: center;
+  background: var(--screen);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.focus-ring strong {
+  font-size: 1.4em;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.focus-ring span {
+  font-size: 0.48em;
+  margin-top: 0.35em;
+  opacity: 0.45;
+}
+
+.focus-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38em;
+  margin-top: auto;
+}
+
+.focus-tasks > div {
+  align-items: center;
+  background: #fff;
+  border: 1px solid rgba(10, 30, 49, 0.1);
+  border-radius: 0.55em;
+  display: flex;
+  font-size: 0.55em;
+  gap: 0.5em;
+  padding: 0.5em 0.55em;
+}
+
+.focus-tasks i {
+  border: 1px solid #2563eb;
+  border-radius: 50%;
+  display: block;
+  flex: none;
+  height: 0.55em;
+  width: 0.55em;
+}
+
+.focus-stats {
+  display: flex;
+  gap: 0.4em;
+  margin-bottom: 0.7em;
+}
+
+.focus-stats > div {
+  background: rgba(37, 99, 235, 0.07);
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  border-radius: 0.5em;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15em;
+  padding: 0.5em 0.55em;
+}
+
+.focus-stats b {
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.focus-stats span {
+  font-size: 0.46em;
+  opacity: 0.5;
+}
+
+/* ------------------------------------------------------------------ */
+/* Mindeased                                                           */
+/* ------------------------------------------------------------------ */
+
+.mood-scale {
+  align-items: center;
+  display: flex;
+  gap: 0.4em;
+  margin: 0.9em 0 0.8em;
+}
+
+.mood-scale i {
+  background: rgba(180, 83, 9, 0.12);
+  border: 1px solid rgba(180, 83, 9, 0.18);
+  border-radius: 50%;
+  display: block;
+  height: 1.2em;
+  width: 1.2em;
+}
+
+.mood-scale i.is-active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 0.22em rgba(245, 158, 11, 0.16);
+}
+
+.mood-scale span {
+  font-size: 0.52em;
+  margin-left: auto;
+  opacity: 0.5;
+}
+
+.mind-card {
+  background: linear-gradient(135deg, #fde68a, #fdba74);
+  border-radius: 0.8em;
+  color: #3f2a12;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  padding: 0.85em;
+}
+
+.mind-card span {
+  font-size: 0.5em;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+  text-transform: uppercase;
+}
+
+.mind-card strong {
+  font-size: 1.7em;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.mind-card small {
+  font-size: 0.52em;
+  opacity: 0.6;
+}
+
+.mind-note {
+  border: 1px solid rgba(63, 42, 18, 0.12);
+  border-radius: 0.6em;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 0.55em;
+  padding: 0.55em 0.6em;
+}
+
+.mind-note span {
+  font-size: 0.46em;
+  letter-spacing: 0.08em;
+  opacity: 0.45;
+  text-transform: uppercase;
+}
+
+.mind-note p {
+  font-size: 0.52em;
+  margin: 0.3em 0 0;
+  opacity: 0.75;
+}
+
+.mind-streak {
+  align-items: baseline;
+  border-top: 1px solid rgba(63, 42, 18, 0.12);
+  display: flex;
+  gap: 0.4em;
+  margin-top: auto;
+  padding-top: 0.8em;
+}
+
+.mind-streak b {
+  font-size: 1.6em;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.mind-streak span {
+  font-size: 0.55em;
+  opacity: 0.55;
+}
+
+.mind-streak em {
+  font-size: 0.5em;
+  font-style: normal;
+  margin-left: auto;
+  opacity: 0.4;
+}

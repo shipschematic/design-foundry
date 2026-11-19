@@ -1,0 +1,46 @@
+# Mockup Gallery
+
+Static HTML/CSS product mockups. No build step, no dependencies — open the files
+in a browser or serve the folder.
+
+## Structure
+
+```
+index.html                  Gallery of every mockup
+mockups/                    Standalone mockup pages
+  after-effects-suite.html       Adobe After Effects extension suite card
+  premiere-pro-agent-writer.html Premiere Pro agent writer card
+  agent-builder.html             Autonomous agent builder dashboard
+  gutsync-meal-log.html          GutSync meal log phone mockup
+  minimal-cove.html              Minimal Cove focus timer phone mockup
+  mindeased.html                 Mindeased wellness phone mockup
+  gutsynced-foods.html           GutSynced food guide app (Tailwind CDN)
+assets/
+  css/mockups.css           Shared styles for the gallery and mockup pages
+  fonts/                    Articulat CF webfonts (400/500/600/700)
+```
+
+## Usage
+
+Open `index.html` directly, or run a local server so relative paths and fonts
+load consistently:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then visit <http://localhost:8000>.
+
+## Deploying to GitHub Pages
+
+1. Commit and push to a public repository.
+2. Repository **Settings → Pages**.
+3. Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
+4. The gallery is served at `https://<user>.github.io/<repo>/`.
+
+## Notes
+
+- `mockups/gutsynced-foods.html` loads Tailwind from the CDN, so it needs network
+  access.
+- The fonts in `assets/fonts/` are Articulat CF and are licensed separately from
+  the code. Check the license before redistributing them.
