@@ -17,7 +17,7 @@ mockups/                    Standalone mockup pages
   gutsynced-foods.html           GutSynced food guide app (Tailwind CDN)
 assets/
   css/mockups.css           Shared styles for the gallery and mockup pages
-  fonts/                    Articulat CF webfonts (400/500/600/700)
+  fonts/                    Inter variable webfont (SIL Open Font License)
 ```
 
 ## Usage
@@ -42,5 +42,5 @@ Then visit <http://localhost:8000>.
 
 - `mockups/gutsynced-foods.html` loads Tailwind from the CDN, so it needs network
   access.
-- The fonts in `assets/fonts/` are Articulat CF and are licensed separately from
-  the code. Check the license before redistributing them.
+- The webfont in `assets/fonts/` is Inter, licensed under the SIL Open Font
+  License 1.1; the license text ships alongside it in `assets/fonts/OFL.txt`.
