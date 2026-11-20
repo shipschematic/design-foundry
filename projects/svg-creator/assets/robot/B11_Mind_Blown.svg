@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — ANIMATION RIG v1.0  ·  VARIANT B11: MIND BLOWN
+  ═══════════════════════════════════════════════════════════════════════════════
+
+  POSE VARIANT: B11 — Mind Blown
+    Both arms bent up, hands splayed on the sides of the head, little sparks off the crown. Hot takes / surprising stat.
+    Delta from A1 (Filming):
+      • #camera-prop REMOVED — no prop, two hands clutching the head
+      • #arm-front REDRAWN — bent up around left shoulder, hand REPLACED with an OPEN PALM on the LEFT temple
+      • #arm-back REDRAWN — bent up around right shoulder (mirror), hand REPLACED with an OPEN PALM on the RIGHT temple
+      • #head stays neutral (no tilt) — the hands frame it
+      • Small "mind blown" spark/star burst above the crown (optional flourish, subtle)
+
+  BRAND PALETTE
+    Espresso        #432818   outlines · foot fills · eye sockets · finger crease detail
+    Harvest Gold    #BB9457   feature fill · antenna bulb · chest gauge · mind sparks
+    Rust Clay       #99582A   mid-warm fill · chest panel · arms · legs · neck · palms · fingers
+    Deep Maroon     #6F1D1B   shadows · mouth grille · knuckle detail
+    Ivory Porcelain #EFE3D2   body fill · highlights · specks · fingertip highlights
+
+  RIG MAP — top-level groups (z-order back → front)
+  ─────────────────────────────────────────────────────
+    #ground-shadow       Ground contact shadow (anchored, never animates)
+    #robot               Root group — apply global position / scale here
+      ├ #legs
+      │   ├ #leg-left
+      │   └ #leg-right
+      ├ #feet
+      │   ├ #foot-left
+      │   └ #foot-right
+      ├ #arm-back        Pivot at right shoulder → REDRAWN bent up, palm on RIGHT temple
+      │   ├ #arm-back (limb)
+      │   └ #hand-head-right  Open palm hugging the right side of the head
+      ├ #torso           Pivot at hip center → breathing / squash-stretch
+      │   ├ #chest-panel Pivot at gauge center → subtle bob
+      │   │   ├ #gauge   Pivot at needle base → needle sweep
+      │   │   └ #buttons
+      │   └ #torso-hatch (static texture, locks to torso)
+      ├ #head            Pivot at neck base → NEUTRAL (framed by both hands)
+      │   ├ #face-panel  Pivot at head center → slight forward/back
+      │   ├ #eye-left    Pivot at eye center → blink (scaleY 1 → 0.1 → 1)
+      │   ├ #eye-right   Pivot at eye center → blink (synced with eye-left)
+      │   ├ #mouth       Pivot at mouth center → open/close (vertical bars grow)
+      │   └ #antenna     Pivot at antenna base → springy sway
+      └ #arm-front       Pivot at left shoulder → REDRAWN bent up, palm on LEFT temple
+          ├ #arm-front (limb)
+          ├ #hand-head-left   Open palm hugging the left side of the head
+          └ #mind-spark       Harvest Gold star burst above the crown (optional flourish)
+
+  ANIMATION NOTES FOR MOTION TEAM
+  ─────────────────────────────────────────────────────
+    Idle loop (3s):
+      • #head       — NEUTRAL (no baked tilt). Small startled Y bob ±3px; a ±2° shake on the beat
+      • #antenna    — jitters ±6° around (220, 92) (over-excited)
+      • #arm-back / #hand-head-right — hold the head; tiny ±1° tremor (buzzing)
+      • #arm-front / #hand-head-left — hold the head; tiny ±1° tremor (synced with right)
+      • #mind-spark — pop/burst: scale 0.6 → 1.2 → 0.8 + opacity flicker every 2s
+      • #gauge      — needle sweeps fast (200→260°) for 1s then settles
+      • #eye-left / #eye-right — WIDE open (scaleY up ~1.1), hold, then a big reload blink
+      • #mouth     — open wide (bars expand) as the "whoa" lands
+
+    Wave / greet (one-shot, 1.5s):
+      • both hands — press inward on the temples + a quick head-jolt, sparks burst
+
+    Look-at (mouse / cursor):
+      • Disabled by default in B11 (eyes wide, unfocused on the "blown" moment)
+      • If enabled: #head + #face-panel translate ±2px max
+
+    Squash-stretch on land (one-shot, 600ms):
+      • #robot — scaleY 1.0 → 0.90 → 1.12 → 1.0 around hip center (220, 320)
+      • #ground-shadow — scaleX 1.0 → 1.18 → 0.90 → 1.0 around (220, 402)
+
+  TECHNICAL NOTES
+  ─────────────────────────────────────────────────────
+    • Each riggable <g> carries: id, transform-origin (CSS attr), and inline comment
+    • Use CSS transform: rotate() / scaleY() with transform-origin set on the group
+    • transform-origin is expressed in SVG user-space px (viewBox = 440×440)
+    • All strokes share stroke="#432818" stroke-linejoin="round" stroke-linecap="round"
+      (inherited from the #robot-root-stroke group)
+    • Hatch patterns live in <defs>; can be globally re-tinted by editing the <pattern> defs
+    • #head is NEUTRAL (no transform baked in)
+    • BOTH arms redrawn: #arm-front bent up (palm ~(160, 132)), #arm-back bent up (palm ~(283, 132))
+    • Each hand is an open palm with spread finger bumps hugging the head edge
+    • #mind-spark sits above the crown (y~66) and can be removed for a cleaner look
+  ═══════════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <!-- Dense cross-hatch patterns for sketchy pencil shading -->
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+
+  <!-- ═════════ GROUND SHADOW ═════════ -->
+  <g id="ground-shadow" style="transform-origin: 220px 402px;">
+    <ellipse cx="220" cy="402" rx="118" ry="9"  fill="#6F1D1B" opacity="0.32"/>
+    <ellipse cx="222" cy="404" rx="108" ry="7"  fill="#6F1D1B" opacity="0.18"/>
+  </g>
+
+
+  <!-- ═════════ ROBOT ROOT ═════════ -->
+  <g id="robot"
+     style="transform-origin: 220px 320px;"
+     fill="none"
+     stroke="#432818"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     stroke-width="4.2">
+
+
+    <!-- ═════════ LEGS ═════════ -->
+    <g id="legs">
+      <g id="leg-left" style="transform-origin: 193px 320px;">
+        <path d="M183 320 Q181 318 184 316 L202 316 Q205 317 204 320 L204 372 Q206 376 202 376 L184 376 Q181 375 182 372 Z"
+              fill="#99582A"/>
+        <path d="M186 322 L186 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+      <g id="leg-right" style="transform-origin: 248px 320px;">
+        <path d="M238 320 Q236 318 239 316 L257 316 Q260 317 259 320 L259 372 Q261 376 257 376 L239 376 Q236 375 237 372 Z"
+              fill="#99582A"/>
+        <path d="M241 322 L241 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ FEET ═════════ -->
+    <g id="feet">
+      <g id="foot-left" style="transform-origin: 193px 378px;">
+        <path d="M170 378 Q160 376 162 384 Q163 392 175 391 L198 391 Q207 392 208 386 Q209 378 200 378 Z"
+              fill="#432818"/>
+        <path d="M173 381 L198 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+      <g id="foot-right" style="transform-origin: 248px 378px;">
+        <path d="M228 378 Q218 376 220 384 Q221 392 233 391 L256 391 Q265 392 266 386 Q267 378 258 378 Z"
+              fill="#432818"/>
+        <path d="M231 381 L256 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ BACK ARM (right side) — REDRAWN BENT UP, PALM ON RIGHT TEMPLE ═════════
+         Drawn BEFORE torso so the limb passes behind the body, hand reaching up to the head. -->
+    <g id="arm-back" style="transform-origin: 290px 215px;">
+      <!-- upper arm (shoulder → elbow out) + forearm (elbow → head), double-pass -->
+      <path d="M290 218 Q312 214 318 190 Q320 172 302 156 Q292 148 286 140" stroke-width="4.4"/>
+      <path d="M288 220 Q310 216 316 192 Q318 174 300 158 Q290 150 284 142" stroke-width="1.6" opacity="0.5"/>
+      <!-- elbow joint (Rust Clay) -->
+      <path d="M316 186 Q321 187 320 193 Q318 199 312 197 Q308 194 310 189 Q312 185 316 186 Z"
+            fill="#99582A"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M290 214 Q296 213 294 220 Q292 226 286 224 Q281 222 283 216 Q284 213 290 214 Z"
+            fill="#99582A"/>
+      <!-- open palm hugging the RIGHT side of the head -->
+      <g id="hand-head-right">
+        <path d="M286 140 Q278 141 277 131 Q277 121 288 120 Q298 120 299 130 Q299 140 290 143 Q288 143 286 140 Z"
+              fill="#99582A"/>
+        <!-- spread finger bumps reaching up along the head edge -->
+        <path d="M281 124 Q279 117 283 116 Q286 118 286 124 Z" fill="#99582A" stroke="none"/>
+        <path d="M286 122 Q286 114 290 114 Q293 116 292 123 Z" fill="#99582A" stroke="none"/>
+        <path d="M292 124 Q293 117 297 118 Q299 121 297 126 Z" fill="#99582A" stroke="none"/>
+        <path d="M281 130 Q275 130 274 135 Q276 139 281 137 Z" fill="#99582A" stroke="none"/>
+        <!-- palm crease -->
+        <path d="M281 133 Q288 131 296 134" stroke="#6F1D1B" stroke-width="1.1" opacity="0.5" fill="none"/>
+        <!-- highlights -->
+        <path d="M284 117 Q287 114 290 118" stroke="#EFE3D2" stroke-width="1.3" opacity="0.8" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ TORSO ═════════ -->
+    <g id="torso" style="transform-origin: 220px 320px;">
+      <path d="M152 205 Q149 203 153 201 L289 201 Q294 202 293 207 L293 300 Q295 318 287 320 Q278 322 269 320 L171 320 Q160 322 153 317 Q148 311 152 302 Z"
+            fill="#EFE3D2"/>
+      <path d="M155 208 Q153 206 156 204 L286 204 Q291 205 290 209 L290 298 Q292 314 284 316 Q277 318 269 316 L173 316 Q163 318 156 314"
+            stroke-width="2.2" opacity="0.7"/>
+      <path d="M155 220 Q153 245 156 275" stroke-width="1.6" opacity="0.55"/>
+      <path d="M291 230 Q293 260 290 290" stroke-width="1.6" opacity="0.55"/>
+      <path d="M175 316 Q220 318 260 316" stroke-width="1.6" opacity="0.5"/>
+
+      <g id="torso-hatch">
+        <path d="M155 286 Q154 286 158 285 L288 285 Q292 286 291 290 L291 298 Q293 314 285 316 Q277 318 269 316 L173 316 Q163 318 156 314 Q150 308 154 298 Z"
+              fill="url(#hatchEspresso)" stroke="none"/>
+        <path d="M170 295 L185 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M185 295 L200 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M200 295 L215 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M215 295 L230 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M230 295 L245 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M245 295 L260 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M260 295 L275 308" stroke-width="1.4" opacity="0.65"/>
+      </g>
+
+      <g id="chest-panel" style="transform-origin: 222px 249px;">
+        <path d="M182 220 Q180 218 183 217 L261 217 Q265 218 264 222 L264 278 Q266 281 261 281 L183 281 Q179 280 180 276 Z"
+              fill="#99582A"/>
+        <path d="M183 250 L262 250 L262 278 Q263 280 260 280 L184 280 Q181 279 181 276 Z"
+              fill="url(#hatchMaroon)" stroke="none" opacity="0.55"/>
+
+        <g id="gauge" style="transform-origin: 220px 250px;">
+          <path d="M220 234 Q205 234 207 250 Q209 265 220 264 Q234 264 234 250 Q234 234 220 234 Z"
+                fill="#BB9457"/>
+          <path d="M222 236 Q209 236 211 250 Q213 262 222 262 Q232 262 232 250 Q232 236 222 236"
+                stroke-width="1.5" opacity="0.5"/>
+          <g id="gauge-needle" style="transform-origin: 220px 250px;">
+            <path d="M220 250 L229 244" stroke-width="3.2"/>
+            <path d="M218 252 L227 246" stroke-width="1.4" opacity="0.5"/>
+          </g>
+        </g>
+
+        <g id="buttons">
+          <circle id="btn-left"   cx="198" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+          <circle id="btn-center" cx="220" cy="272" r="3.4" fill="#BB9457" stroke-width="1.8"/>
+          <circle id="btn-right"  cx="242" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+        </g>
+      </g>
+    </g>
+
+
+    <!-- ═════════ HEAD ═════════
+         Neutral (no tilt baked in) — framed by both hands. -->
+    <g id="head" style="transform-origin: 220px 200px;">
+
+      <g id="antenna" style="transform-origin: 220px 92px;">
+        <path d="M222 60 Q220 70 223 80 Q221 88 220 94" stroke-width="3.6"/>
+        <path d="M224 62 Q226 72 222 82 Q224 90 222 96" stroke-width="2" opacity="0.55"/>
+        <path d="M220 46 Q210 46 211 56 Q213 64 220 64 Q228 64 229 56 Q230 46 220 46 Z"
+              fill="#BB9457"/>
+        <path id="antenna-spark" d="M216 50 Q218 48 219 51" stroke-width="1.8" opacity="0.7" stroke="#EFE3D2"/>
+      </g>
+
+      <path d="M156 94 Q154 92 156 90 Q160 88 165 89 L285 89 Q292 88 293 94 Q294 100 293 106 L293 184 Q294 190 288 191 Q280 192 270 191 L172 191 Q162 192 157 188 Q154 184 156 178 Z"
+            fill="#EFE3D2"/>
+      <path d="M162 96 Q160 94 163 92 L283 91 Q289 92 290 97 L290 183 Q291 188 286 188 L172 188 Q162 189 158 184"
+            stroke-width="2.2" opacity="0.7"/>
+      <path d="M157 100 Q156 110 158 120" stroke-width="1.6" opacity="0.55"/>
+      <path d="M292 105 Q293 130 291 160" stroke-width="1.6" opacity="0.55"/>
+      <path d="M170 187 Q200 188 240 187" stroke-width="1.6" opacity="0.5"/>
+
+      <g id="face-panel" style="transform-origin: 222px 132px;">
+        <path d="M172 108 Q170 106 173 104 L269 104 Q273 105 272 110 L272 156 Q273 160 268 160 L174 160 Q170 159 171 154 Z"
+              fill="#99582A"/>
+        <path d="M175 110 Q174 108 176 107 L266 107 Q269 108 268 112 L268 153 Q269 156 265 156 L176 156 Q173 155 174 152"
+              stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <g id="eyes">
+        <g id="eye-left" style="transform-origin: 200px 133px;">
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="#432818"/>
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M196 124 Q199 122 202 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+        <g id="eye-right" style="transform-origin: 242px 133px;">
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="#432818"/>
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M238 124 Q241 122 244 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+      </g>
+
+      <g id="mouth" style="transform-origin: 221px 174px;">
+        <path d="M196 168 Q194 167 196 165 L246 165 Q250 166 249 169 L249 179 Q250 182 246 182 L196 182 Q192 181 193 178 Z"
+              fill="#6F1D1B"/>
+        <g id="mouth-bars">
+          <path d="M204 168 L204 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M214 168 L214 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M224 168 L224 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M234 168 L234 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M244 168 L244 181" stroke="#BB9457" stroke-width="2.2"/>
+        </g>
+      </g>
+
+      <g id="neck">
+        <path d="M209 192 Q207 191 209 189 L233 189 Q236 190 234 192 L234 200 Q236 202 232 203 L210 203 Q207 202 209 200 Z"
+              fill="#99582A"/>
+        <path d="M211 194 L231 194" stroke-width="1.5" opacity="0.5"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ FRONT ARM (left side) — REDRAWN BENT UP, PALM ON LEFT TEMPLE ═════════
+         A1: arm reached down-left to (98, 282) to hold camera.
+         B11: arm bent up around left shoulder, elbow flared out, hand at ~(160, 132)
+         as an OPEN PALM hugging the LEFT side of the head (mirror of the back-arm hand). -->
+    <g id="arm-front" style="transform-origin: 155px 215px;">
+      <!-- upper arm (shoulder → elbow out) + forearm (elbow → head), double-pass -->
+      <path d="M155 218 Q133 214 127 190 Q125 172 143 156 Q153 148 159 140" stroke-width="4.4"/>
+      <path d="M157 220 Q135 216 129 192 Q127 174 145 158 Q155 150 161 142" stroke-width="1.6" opacity="0.5"/>
+      <!-- elbow joint (Rust Clay) -->
+      <path d="M129 186 Q124 187 125 193 Q127 199 133 197 Q137 194 135 189 Q133 185 129 186 Z"
+            fill="#99582A"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M152 214 Q147 213 148 220 Q150 226 156 224 Q161 222 159 216 Q158 213 152 214 Z"
+            fill="#99582A"/>
+      <!-- open palm hugging the LEFT side of the head -->
+      <g id="hand-head-left">
+        <path d="M159 140 Q167 141 168 131 Q168 121 157 120 Q147 120 146 130 Q146 140 155 143 Q157 143 159 140 Z"
+              fill="#99582A"/>
+        <!-- spread finger bumps reaching up along the head edge -->
+        <path d="M164 124 Q166 117 162 116 Q159 118 159 124 Z" fill="#99582A" stroke="none"/>
+        <path d="M159 122 Q159 114 155 114 Q152 116 153 123 Z" fill="#99582A" stroke="none"/>
+        <path d="M153 124 Q152 117 148 118 Q146 121 148 126 Z" fill="#99582A" stroke="none"/>
+        <path d="M164 130 Q170 130 171 135 Q169 139 164 137 Z" fill="#99582A" stroke="none"/>
+        <!-- palm crease -->
+        <path d="M152 133 Q159 131 166 134" stroke="#6F1D1B" stroke-width="1.1" opacity="0.5" fill="none"/>
+        <!-- highlights -->
+        <path d="M158 117 Q161 114 164 118" stroke="#EFE3D2" stroke-width="1.3" opacity="0.8" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- ═════════ MIND SPARK (star burst above the crown) ═════════
+           Little radiating stars/lines popping off the top of the head. Pops with the
+           "whoa" beat (scale + opacity flicker every 2s). Optional. -->
+      <g id="mind-spark" stroke="#BB9457" fill="none" stroke-linecap="round">
+        <!-- left star -->
+        <path d="M180 74 L180 66 M176 70 L184 70 M177 67 L183 73 M183 67 L177 73" stroke-width="1.6" opacity="0.75"/>
+        <!-- right star -->
+        <path d="M258 72 L258 64 M254 68 L262 68 M255 65 L261 71 M261 65 L255 71" stroke-width="1.6" opacity="0.75"/>
+        <!-- tiny accent rays -->
+        <path d="M196 60 L193 52" stroke-width="1.2" opacity="0.55"/>
+        <path d="M242 58 L246 50" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="171" cy="62" r="1.4" fill="#BB9457" stroke="none" opacity="0.7"/>
+        <circle cx="268" cy="60" r="1.4" fill="#BB9457" stroke="none" opacity="0.7"/>
+      </g>
+
+    </g>
+    <!-- /arm-front -->
+
+  </g>
+  <!-- /robot -->
+
+</svg>

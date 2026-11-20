@@ -1,0 +1,13 @@
+{
+  "name": "brand-videos",
+  "version": "2.1.0",
+  "displayName": "Brand Videos",
+  "description": "Warm espresso surfaces, harvest gold accents, Playfair headlines, mono metadata, olive data accent. The incumbent gold identity.",
+  "source": "scene-kit",
+  "tier": "free",
+  "tokenCount": 73,
+  "componentCount": 53,
+  "aesthetic": "Earthy editorial, warm dark, gold accents",
+  "layoutUrl": "",
+  "default": true
+}

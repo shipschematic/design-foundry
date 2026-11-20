@@ -1,0 +1,496 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — ANIMATION RIG v1.0  ·  VARIANT C5: THE BINOCULARS
+  ═══════════════════════════════════════════════════════════════════════════════
+
+  POSE VARIANT: C5 — The Binoculars
+    Robot looking through binoculars at something far off — the vision / goal-setting beat.
+    Story beat 5 (after the summit: now it can see what comes next).
+    Delta from A1 (Filming):
+      • #camera-prop SWAPPED → #binocular-prop — two short Harvest Gold barrels pressed to the
+        eyes at (190, 133) and (244, 133), with Rust Clay bridge, eyecups and a Maroon focus wheel
+      • #arm-front REDRAWN — BOTH hands are up at the face: limb A rises from the left shoulder to
+        the left barrel, limb B crosses under the chest to the right barrel. Two Rust Clay hands
+        cup the barrel bottoms at (176, 170) and (240, 170)
+      • #binocular-prop is drawn AFTER #head in z-order, so the lens faces sit ON the eye region —
+        the A1 eyes are kept verbatim underneath and are intentionally occluded on this beat
+      • #arm-back / #torso / #head / #legs / #feet verbatim from A1 — no baked tilt, no lean:
+        the binoculars ARE the pose, the body stays still and aimed
+      • No other element added; the frame reads "looking", nothing else
+
+  BRAND PALETTE
+    Espresso        #432818   outlines · foot fills · eye sockets · barrel lens rings
+    Harvest Gold    #BB9457   feature fill · antenna bulb · chest gauge · binocular barrels
+    Rust Clay       #99582A   mid-warm fill · chest panel · arms · legs · neck · bridge · eyecups · hands
+    Deep Maroon     #6F1D1B   shadows · mouth grille · buttons · lens inner · focus wheel
+    Ivory Porcelain #EFE3D2   body fill · highlights · specks · lens catch-lights
+
+  RIG MAP — top-level groups (z-order back → front)
+  ─────────────────────────────────────────────────────
+    #ground-shadow       Ground contact shadow (anchored, never animates)
+    #robot               Root group — apply global position / scale here
+      ├ #legs
+      │   ├ #leg-left
+      │   └ #leg-right
+      ├ #feet
+      │   ├ #foot-left
+      │   └ #foot-right
+      ├ #arm-back        Pivot at right shoulder → idle swing (unchanged from A1)
+      ├ #torso           Pivot at hip center → breathing / squash-stretch
+      │   ├ #chest-panel Pivot at gauge center → subtle bob
+      │   │   ├ #gauge   Pivot at needle base → needle sweep
+      │   │   └ #buttons
+      │   └ #torso-hatch (static texture, locks to torso)
+      ├ #head            Pivot at neck base → bob / pan (eyes occluded by the lenses)
+      │   ├ #face-panel  Pivot at head center → slight forward/back
+      │   ├ #eye-left    Pivot at eye center → parked (no blink on this beat)
+      │   ├ #eye-right   Pivot at eye center → parked (no blink on this beat)
+      │   ├ #mouth       Pivot at mouth center → closed, concentrating
+      │   └ #antenna     Pivot at antenna base → springy sway
+      ├ #arm-front       Pivot at left shoulder → REDRAWN, both hands up at the face
+      │   ├ #arm-front (limb A + limb B, redrawn)
+      │   ├ #elbow-knuckle  Rust Clay bump where limb B leaves the chest (~(195, 195))
+      │   └ #hands-binoculars  Two Rust Clay hands cupping the barrel bottoms
+      └ #binocular-prop  Pivot at bridge centre (217, 133) → held by BOTH hands, z: in front of #head
+          ├ #binocular-barrel-left   Harvest Gold tube + Espresso/Maroon lens + catch-light
+          ├ #binocular-barrel-right  Mirrored tube + lens (r ≈ 12 lens faces over the eyes)
+          ├ #binocular-bridge        Rust Clay hinge joining the two barrels
+          ├ #binocular-eyecups       Rust Clay cups on the outer edges (x ≈ 160 / 274)
+          ├ #binocular-focus         Deep Maroon focus wheel on top of the bridge
+          └ #binocular-lugs          Two tiny neck-lug nubs under the barrels
+
+  ANIMATION NOTES FOR MOTION TEAM
+  ─────────────────────────────────────────────────────
+    Beat entry (one-shot, 500ms):
+      • #binocular-prop + #arm-front — travel up together from chest height to the eye line
+      • #head — settle: translateY +3 → 0 as the barrels lock onto the eyes
+
+    Idle loop (6s — slow, aimed, patient):
+      • #head + #binocular-prop + #arm-front — PAN together: rotate ±6° around neck pivot
+        (220, 200), one slow left-right scan per loop. Keep the three groups on the same clock or
+        the barrels will slide off the eyes
+      • #antenna — springy sway ±3° around (220, 92), 0.5s lag behind the head pan
+      • #arm-back — counter-swing ±2° around right shoulder (bracing, minimal)
+      • #gauge — needle holds mid-dial with a single small twitch (230 → 238°) per loop (focus)
+      • #eye-left / #eye-right — PARKED: no blink (the eyes are behind the lenses; a scaleY blink
+        would flash Ivory through the barrel). Re-enable only if the prop is lifted away
+      • #mouth — closed and flat: grille bars at rest width (concentration, no speech)
+      • #torso — slow breathing scaleY 1.0 → 1.01 → 1.0 every 6s (steadier than A1)
+
+    Focus pull (one-shot, 400ms, on demand):
+      • #binocular-focus — rotate 0 → 25° around (217, 117); pair with a 1px scale-up of the
+        lens catch-lights for the "ah, sharper" read
+
+    Look-at (mouse / cursor):
+      • Overrides the pan: #head + #binocular-prop + #arm-front translate ±4px toward target as a
+        unit; #face-panel stays with #head
+
+    Squash-stretch on land (one-shot, 600ms):
+      • #robot — scaleY 1.0 → 0.92 → 1.06 → 1.0 around hip center (220, 320)
+      • #ground-shadow — scaleX 1.0 → 1.1 → 0.95 → 1.0 around (220, 402)
+
+  TECHNICAL NOTES
+  ─────────────────────────────────────────────────────
+    • Each riggable <g> carries: id, transform-origin (CSS attr), and inline comment
+    • Use CSS transform: rotate() / scaleY() with transform-origin set on the group
+    • transform-origin is expressed in SVG user-space px (viewBox = 440×440)
+    • All strokes share stroke="#432818" stroke-linejoin="round" stroke-linecap="round"
+      (inherited from the #robot-root-stroke group)
+    • Hatch patterns live in <defs>; can be globally re-tinted by editing the <pattern> defs
+    • #camera-prop group deleted; #binocular-prop occupies the same slot (last child of #robot),
+      which is why the prop renders in front of #head — no re-ordering of the base rig was needed
+    • Two-handed grip is faked inside the single #arm-front group (limb A + limb B + two hands):
+      the rig keeps one arm pivot, so the pan animation moves both hands as one unit
+    • The hands sit at y 160-180, just below the barrel skirts (y 154), so the z-order overlap with
+      the prop reads as "cupping" rather than "cutting through"
+    • Prop extents: x 160 → 274, y 111 → 180 — comfortably inside the 440×440 viewBox
+  ═══════════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <!-- Dense cross-hatch patterns for sketchy pencil shading -->
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+
+  <!-- ═════════ GROUND SHADOW ═════════
+       Anchored to ground; never translates.
+       Squash-stretch on land: animate rx (118 → 130 → 110 → 118). -->
+  <g id="ground-shadow" style="transform-origin: 220px 402px;">
+    <ellipse cx="220" cy="402" rx="118" ry="9"  fill="#6F1D1B" opacity="0.32"/>
+    <ellipse cx="222" cy="404" rx="108" ry="7"  fill="#6F1D1B" opacity="0.18"/>
+  </g>
+
+
+  <!-- ═════════ ROBOT ROOT ═════════
+       Apply global position / scale / squash-stretch here.
+       Pivot at hip center (220, 320) — center of mass. -->
+  <g id="robot"
+     style="transform-origin: 220px 320px;"
+     fill="none"
+     stroke="#432818"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     stroke-width="4.2">
+
+
+    <!-- ═════════ LEGS (z: back, drawn before torso) ═════════
+         Subtle idle sway: alternate ±1° rotation around hip (200 / 245, 320). -->
+    <g id="legs">
+
+      <!-- Left leg — pivot at hip joint -->
+      <g id="leg-left" style="transform-origin: 193px 320px;">
+        <path d="M183 320 Q181 318 184 316 L202 316 Q205 317 204 320 L204 372 Q206 376 202 376 L184 376 Q181 375 182 372 Z"
+              fill="#99582A"/>
+        <path d="M186 322 L186 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <!-- Right leg — pivot at hip joint -->
+      <g id="leg-right" style="transform-origin: 248px 320px;">
+        <path d="M238 320 Q236 318 239 316 L257 316 Q260 317 259 320 L259 372 Q261 376 257 376 L239 376 Q236 375 237 372 Z"
+              fill="#99582A"/>
+        <path d="M241 322 L241 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+    </g>
+
+
+    <!-- ═════════ FEET ═════════
+         Follow #legs; slight lift on tip-toe poses.
+         Each foot pivots at its ankle (where leg meets foot). -->
+    <g id="feet">
+
+      <!-- Left foot — pivot at ankle -->
+      <g id="foot-left" style="transform-origin: 193px 378px;">
+        <path d="M170 378 Q160 376 162 384 Q163 392 175 391 L198 391 Q207 392 208 386 Q209 378 200 378 Z"
+              fill="#432818"/>
+        <path d="M173 381 L198 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+
+      <!-- Right foot — pivot at ankle -->
+      <g id="foot-right" style="transform-origin: 248px 378px;">
+        <path d="M228 378 Q218 376 220 384 Q221 392 233 391 L256 391 Q265 392 266 386 Q267 378 258 378 Z"
+              fill="#432818"/>
+        <path d="M231 381 L256 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+
+    </g>
+
+
+    <!-- ═════════ BACK ARM (right side, behind torso) ═════════
+         Idle counter-swing ±3° around right shoulder.
+         Drawn BEFORE torso so it sits behind. -->
+    <g id="arm-back" style="transform-origin: 290px 215px;">
+      <!-- upper + lower limb (double-pass for sketchy feel) -->
+      <path d="M287 218 Q302 224 320 236 Q334 246 342 268" stroke-width="4.4"/>
+      <path d="M285 220 Q300 226 318 238 Q332 248 340 270" stroke-width="1.6" opacity="0.5"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M290 214 Q296 213 294 220 Q292 226 286 224 Q281 222 283 216 Q284 213 290 214 Z"
+            fill="#99582A"/>
+      <!-- hand -->
+      <path d="M344 272 Q356 270 354 282 Q352 291 342 290 Q332 290 332 282 Q332 273 344 272 Z"
+            fill="#99582A"/>
+    </g>
+
+
+    <!-- ═════════ TORSO ═════════
+         Pivot at hip center. Idle: gentle breathing (scaleY 1.0 → 1.015 → 1.0, 4s loop). -->
+    <g id="torso" style="transform-origin: 220px 320px;">
+
+      <!-- main torso body (Ivory Porcelain fill) -->
+      <path d="M152 205 Q149 203 153 201 L289 201 Q294 202 293 207 L293 300 Q295 318 287 320 Q278 322 269 320 L171 320 Q160 322 153 317 Q148 311 152 302 Z"
+            fill="#EFE3D2"/>
+      <!-- 2nd-pass outline (sketchy double-stroke) -->
+      <path d="M155 208 Q153 206 156 204 L286 204 Q291 205 290 209 L290 298 Q292 314 284 316 Q277 318 269 316 L173 316 Q163 318 156 314"
+            stroke-width="2.2" opacity="0.7"/>
+      <!-- 3rd-pass partial edges (incomplete sketch strokes) -->
+      <path d="M155 220 Q153 245 156 275" stroke-width="1.6" opacity="0.55"/>
+      <path d="M291 230 Q293 260 290 290" stroke-width="1.6" opacity="0.55"/>
+      <path d="M175 316 Q220 318 260 316" stroke-width="1.6" opacity="0.5"/>
+
+      <!-- Lower-torso sketchy hatch shading (static texture, locks to torso) -->
+      <g id="torso-hatch">
+        <path d="M155 286 Q154 286 158 285 L288 285 Q292 286 291 290 L291 298 Q293 314 285 316 Q277 318 269 316 L173 316 Q163 318 156 314 Q150 308 154 298 Z"
+              fill="url(#hatchEspresso)" stroke="none"/>
+        <!-- explicit hand-drawn diagonal hatch lines below chest panel -->
+        <path d="M170 295 L185 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M185 295 L200 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M200 295 L215 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M215 295 L230 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M230 295 L245 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M245 295 L260 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M260 295 L275 308" stroke-width="1.4" opacity="0.65"/>
+      </g>
+
+      <!-- ═════════ CHEST PANEL (child of torso) ═════════
+           Subtle bob relative to torso; pivot at gauge center. -->
+      <g id="chest-panel" style="transform-origin: 222px 249px;">
+        <!-- panel base (Rust Clay) -->
+        <path d="M182 220 Q180 218 183 217 L261 217 Q265 218 264 222 L264 278 Q266 281 261 281 L183 281 Q179 280 180 276 Z"
+              fill="#99582A"/>
+        <!-- hatch shading on lower half of panel -->
+        <path d="M183 250 L262 250 L262 278 Q263 280 260 280 L184 280 Q181 279 181 276 Z"
+              fill="url(#hatchMaroon)" stroke="none" opacity="0.55"/>
+
+        <!-- ═════════ GAUGE (child of chest-panel) ═════════
+             Needle sweeps 0° → 18° → 0° every 4s, ease-in-out. -->
+        <g id="gauge" style="transform-origin: 220px 250px;">
+          <!-- gauge dial (Harvest Gold) -->
+          <path d="M220 234 Q205 234 207 250 Q209 265 220 264 Q234 264 234 250 Q234 234 220 234 Z"
+                fill="#BB9457"/>
+          <path d="M222 236 Q209 236 211 250 Q213 262 222 262 Q232 262 232 250 Q232 236 222 236"
+                stroke-width="1.5" opacity="0.5"/>
+          <!-- gauge needle (animate rotation around 220,250) -->
+          <g id="gauge-needle" style="transform-origin: 220px 250px;">
+            <path d="M220 250 L229 244" stroke-width="3.2"/>
+            <path d="M218 252 L227 246" stroke-width="1.4" opacity="0.5"/>
+          </g>
+        </g>
+
+        <!-- ═════════ BUTTONS (child of chest-panel) ═════════
+             Status lights — can pulse opacity 0.6 → 1.0 → 0.6 with staggered timing. -->
+        <g id="buttons">
+          <circle id="btn-left"   cx="198" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+          <circle id="btn-center"  cx="220" cy="272" r="3.4" fill="#BB9457" stroke-width="1.8"/>
+          <circle id="btn-right"  cx="242" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+        </g>
+
+      </g>
+      <!-- /chest-panel -->
+
+    </g>
+    <!-- /torso -->
+
+
+    <!-- ═════════ HEAD ═════════
+         Pivot at neck base (220, 200). Idle bob: translateY ±4px, rotate ±1.5°. -->
+    <g id="head" style="transform-origin: 220px 200px;">
+
+      <!-- Antenna — child of head; springs behind head bob.
+           Pivot at antenna base (220, 92); sway ±3°, 0.5s lag after head. -->
+      <g id="antenna" style="transform-origin: 220px 92px;">
+        <!-- wobbly stalk (double-pass) -->
+        <path d="M222 60 Q220 70 223 80 Q221 88 220 94" stroke-width="3.6"/>
+        <path d="M224 62 Q226 72 222 82 Q224 90 222 96" stroke-width="2" opacity="0.55"/>
+        <!-- bulb (Harvest Gold) -->
+        <path d="M220 46 Q210 46 211 56 Q213 64 220 64 Q228 64 229 56 Q230 46 220 46 Z"
+              fill="#BB9457"/>
+        <!-- tiny highlight (can pulse on "alert" state) -->
+        <path id="antenna-spark" d="M216 50 Q218 48 219 51" stroke-width="1.8" opacity="0.7" stroke="#EFE3D2"/>
+      </g>
+
+      <!-- Head outer shell (Ivory Porcelain) -->
+      <path d="M156 94 Q154 92 156 90 Q160 88 165 89 L285 89 Q292 88 293 94 Q294 100 293 106 L293 184 Q294 190 288 191 Q280 192 270 191 L172 191 Q162 192 157 188 Q154 184 156 178 Z"
+            fill="#EFE3D2"/>
+      <!-- 2nd-pass outline (sketchy double-stroke) -->
+      <path d="M162 96 Q160 94 163 92 L283 91 Q289 92 290 97 L290 183 Q291 188 286 188 L172 188 Q162 189 158 184"
+            stroke-width="2.2" opacity="0.7"/>
+      <!-- 3rd-pass partial edges (sketchy incomplete strokes) -->
+      <path d="M157 100 Q156 110 158 120" stroke-width="1.6" opacity="0.55"/>
+      <path d="M292 105 Q293 130 291 160" stroke-width="1.6" opacity="0.55"/>
+      <path d="M170 187 Q200 188 240 187" stroke-width="1.6" opacity="0.5"/>
+
+      <!-- ═════════ FACE PANEL (child of head) ═════════
+           Slight parallax forward/back when head tilts. Pivot at head center. -->
+      <g id="face-panel" style="transform-origin: 222px 132px;">
+        <!-- inner panel (Rust Clay) -->
+        <path d="M172 108 Q170 106 173 104 L269 104 Q273 105 272 110 L272 156 Q273 160 268 160 L174 160 Q170 159 171 154 Z"
+              fill="#99582A"/>
+        <path d="M175 110 Q174 108 176 107 L266 107 Q269 108 268 112 L268 153 Q269 156 265 156 L176 156 Q173 155 174 152"
+              stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <!-- ═════════ EYES (children of head) ═════════
+           Blink: scaleY 1.0 → 0.08 → 1.0 around eye center, 120ms.
+           Sync left + right. Loop every 4.5s. -->
+      <g id="eyes">
+        <!-- Left eye — pivot at eye center -->
+        <g id="eye-left" style="transform-origin: 200px 133px;">
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="#432818"/>
+          <!-- inner maroon shadow hatch -->
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <!-- highlight speck (offsets with eye) -->
+          <path d="M196 124 Q199 122 202 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+        <!-- Right eye — pivot at eye center -->
+        <g id="eye-right" style="transform-origin: 242px 133px;">
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="#432818"/>
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M238 124 Q241 122 244 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+      </g>
+
+      <!-- ═════════ MOUTH (child of head) ═════════
+           "Talk" animation: vertical grille bars translateY ±1.5px + scaleY 1.0 → 1.3.
+           Sync with VO waveform if available. -->
+      <g id="mouth" style="transform-origin: 221px 174px;">
+        <!-- mouth grille base (Deep Maroon) -->
+        <path d="M196 168 Q194 167 196 165 L246 165 Q250 166 249 169 L249 179 Q250 182 246 182 L196 182 Q192 181 193 178 Z"
+              fill="#6F1D1B"/>
+        <!-- vertical grille bars (Harvest Gold) — animate scaleY individually for "talk" -->
+        <g id="mouth-bars">
+          <path d="M204 168 L204 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M214 168 L214 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M224 168 L224 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M234 168 L234 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M244 168 L244 181" stroke="#BB9457" stroke-width="2.2"/>
+        </g>
+      </g>
+
+      <!-- Neck (Rust Clay) — static connector between head and torso -->
+      <g id="neck">
+        <path d="M209 192 Q207 191 209 189 L233 189 Q236 190 234 192 L234 200 Q236 202 232 203 L210 203 Q207 202 209 200 Z"
+              fill="#99582A"/>
+        <path d="M211 194 L231 194" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+    </g>
+    <!-- /head -->
+
+
+    <!-- ═════════ FRONT ARM (left side, in front of torso) ═════════
+         C5: REDRAWN — both limbs rise to the face, two hands cup the barrels.
+         Pan with #head ±6°; the grip is one unit, so the barrels never slide off. -->
+    <g id="arm-front" style="transform-origin: 155px 215px;">
+      <!-- limb A (double-pass) — left shoulder → up across the chest → LEFT BARREL -->
+      <path d="M156 217 Q162 200 170 186 Q178 172 184 166" stroke-width="4.4"/>
+      <path d="M158 219 Q164 202 172 188 Q180 174 186 168" stroke-width="1.6" opacity="0.5"/>
+      <!-- limb B (double-pass) — from the elbow across under the bridge → RIGHT BARREL -->
+      <path d="M198 196 Q214 190 228 182 Q236 176 240 170" stroke-width="4.4"/>
+      <path d="M200 198 Q216 192 230 184 Q238 178 242 172" stroke-width="1.6" opacity="0.5"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M152 214 Q147 213 148 220 Q150 226 156 224 Q161 222 159 216 Q158 213 152 214 Z"
+            fill="#99582A"/>
+      <!-- elbow knuckle where limb B leaves the chest (Rust Clay) -->
+      <path d="M191 190 Q199 187 201 194 Q202 202 194 202 Q186 202 186 195 Q186 191 191 190 Z"
+            fill="#99582A"/>
+      <!-- ═════════ BOTH HANDS cupping the barrel bottoms ═════════
+           Two hands live inside #arm-front so one pivot carries the whole grip. -->
+      <g id="hands-binoculars">
+        <!-- left hand under the left barrel -->
+        <path d="M176 160 Q165 160 164 170 Q164 180 176 180 Q188 180 188 170 Q188 160 176 160 Z"
+              fill="#99582A"/>
+        <path d="M169 165 Q176 162 183 165" stroke-width="1.3" opacity="0.5" fill="none"/>
+        <path d="M170 174 L182 174" stroke-width="1.2" opacity="0.45"/>
+        <!-- right hand under the right barrel -->
+        <path d="M240 160 Q251 160 252 170 Q252 180 240 180 Q228 180 228 170 Q228 160 240 160 Z"
+              fill="#99582A"/>
+        <path d="M233 165 Q240 162 247 165" stroke-width="1.3" opacity="0.5" fill="none"/>
+        <path d="M234 174 L246 174" stroke-width="1.2" opacity="0.45"/>
+      </g>
+      <!-- /hands-binoculars -->
+    </g>
+    <!-- /arm-front -->
+
+
+    <!-- ═════════ BINOCULARS PROP (feature fill — Harvest Gold) ═════════
+         Swapped in for #camera-prop, same slot (drawn after #head → sits on the eye line).
+         Pivot at the bridge centre (217, 133); pans with #head, subtle held-prop bob.
+         #binocular-focus rotates for a "focus pull" flourish. -->
+    <g id="binocular-prop" style="transform-origin: 217px 133px;">
+
+      <!-- ═════════ LEFT BARREL (over #eye-left) ═════════ -->
+      <g id="binocular-barrel-left">
+        <path d="M170 116 Q167 113 171 112 L208 112 Q212 113 210 117 L210 149 Q212 153 207 154 L172 154 Q167 153 169 148 Z"
+              fill="#BB9457"/>
+        <!-- gold hatch highlight on the top skirt -->
+        <path d="M172 113 L208 113 L208 121 Q190 119 172 121 Z"
+              fill="url(#hatchGold)" stroke="none"/>
+        <!-- lens face (Espresso outer / Deep Maroon inner / Ivory catch-light) -->
+        <path d="M190 121 Q177 121 178 133 Q179 145 190 144 Q202 144 202 133 Q202 121 190 121 Z"
+              fill="#432818"/>
+        <path d="M190 126 Q182 126 183 133 Q184 140 190 139 Q197 139 197 133 Q197 126 190 126 Z"
+              fill="#6F1D1B"/>
+        <path d="M185 129 Q188 127 191 130" stroke-width="2.2" stroke="#EFE3D2" opacity="0.85"/>
+        <!-- 2nd-pass outline (sketchy double-stroke) -->
+        <path d="M173 118 Q171 116 174 115 L206 116 Q209 117 207 120 L207 146 Q209 149 205 150 L174 150 Q170 149 172 145"
+              stroke-width="1.6" opacity="0.5" fill="none"/>
+        <!-- explicit diagonal hatch on the lower skirt -->
+        <path d="M174 145 L180 153" stroke-width="1.3" opacity="0.6"/>
+        <path d="M181 145 L187 153" stroke-width="1.3" opacity="0.6"/>
+        <path d="M188 145 L194 153" stroke-width="1.3" opacity="0.6"/>
+        <path d="M195 145 L201 153" stroke-width="1.3" opacity="0.6"/>
+      </g>
+      <!-- /binocular-barrel-left -->
+
+      <!-- ═════════ RIGHT BARREL (over #eye-right) ═════════ -->
+      <g id="binocular-barrel-right">
+        <path d="M224 116 Q221 113 225 112 L262 112 Q266 113 264 117 L264 149 Q266 153 261 154 L226 154 Q221 153 223 148 Z"
+              fill="#BB9457"/>
+        <path d="M226 113 L262 113 L262 121 Q244 119 226 121 Z"
+              fill="url(#hatchGold)" stroke="none"/>
+        <path d="M244 121 Q231 121 232 133 Q233 145 244 144 Q256 144 256 133 Q256 121 244 121 Z"
+              fill="#432818"/>
+        <path d="M244 126 Q236 126 237 133 Q238 140 244 139 Q251 139 251 133 Q251 126 244 126 Z"
+              fill="#6F1D1B"/>
+        <path d="M239 129 Q242 127 245 130" stroke-width="2.2" stroke="#EFE3D2" opacity="0.85"/>
+        <path d="M227 118 Q225 116 228 115 L260 116 Q263 117 261 120 L261 146 Q263 149 259 150 L228 150 Q224 149 226 145"
+              stroke-width="1.6" opacity="0.5" fill="none"/>
+        <path d="M228 145 L234 153" stroke-width="1.3" opacity="0.6"/>
+        <path d="M235 145 L241 153" stroke-width="1.3" opacity="0.6"/>
+        <path d="M242 145 L248 153" stroke-width="1.3" opacity="0.6"/>
+        <path d="M249 145 L255 153" stroke-width="1.3" opacity="0.6"/>
+      </g>
+      <!-- /binocular-barrel-right -->
+
+      <!-- ═════════ BRIDGE (Rust Clay hinge joining the barrels) ═════════ -->
+      <g id="binocular-bridge">
+        <path d="M208 124 Q206 122 209 121 L226 121 Q229 122 227 125 L227 141 Q229 144 225 144 L209 144 Q206 143 208 140 Z"
+              fill="#99582A"/>
+        <path d="M211 128 L224 128" stroke-width="1.4" opacity="0.5"/>
+        <path d="M211 137 L224 137" stroke-width="1.4" opacity="0.5"/>
+      </g>
+      <!-- /binocular-bridge -->
+
+      <!-- ═════════ EYECUPS (outer edges, pressed toward the face) ═════════ -->
+      <g id="binocular-eyecups">
+        <path d="M164 122 Q160 126 160 133 Q160 141 164 145 L170 145 L170 122 Z" fill="#99582A"/>
+        <path d="M270 122 Q274 126 274 133 Q274 141 270 145 L264 145 L264 122 Z" fill="#99582A"/>
+        <path d="M166 127 Q164 133 166 140" stroke-width="1.3" opacity="0.5" fill="none"/>
+        <path d="M268 127 Q270 133 268 140" stroke-width="1.3" opacity="0.5" fill="none"/>
+      </g>
+      <!-- /binocular-eyecups -->
+
+      <!-- ═════════ FOCUS WHEEL (Deep Maroon, ridged) ═════════
+           Rotate 0 → 25° around (217, 117) for the focus-pull flourish. -->
+      <g id="binocular-focus" style="transform-origin: 217px 117px;">
+        <path d="M212 112 Q210 110 213 109 L222 109 Q225 110 223 113 L223 120 Q225 122 221 122 L213 122 Q210 121 212 118 Z"
+              fill="#6F1D1B"/>
+        <path d="M214 112 L221 112" stroke-width="1.2" opacity="0.6"/>
+        <path d="M214 116 L221 116" stroke-width="1.2" opacity="0.6"/>
+        <path d="M214 120 L221 120" stroke-width="1.2" opacity="0.6"/>
+      </g>
+      <!-- /binocular-focus -->
+
+      <!-- Neck lugs (tiny Rust Clay nubs under the barrel skirts) -->
+      <g id="binocular-lugs">
+        <path d="M176 154 Q174 158 178 158 Q182 158 180 154" stroke-width="1.6" fill="#99582A"/>
+        <path d="M254 154 Q252 158 256 158 Q260 158 258 154" stroke-width="1.6" fill="#99582A"/>
+      </g>
+      <!-- /binocular-lugs -->
+
+    </g>
+    <!-- /binocular-prop -->
+
+  </g>
+  <!-- /robot -->
+
+</svg>

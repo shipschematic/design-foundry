@@ -1,0 +1,43 @@
+{
+  "$description": "Maps the incumbent gold identity onto the semantic contract. Warm surfaces, Playfair headlines, distinct warm + olive data segments.",
+  "color": {
+    "surface": "{color.scene.bg}",
+    "surfaceTop": "{color.scene.surfaceTop}",
+    "surfaceBottom": "{color.scene.surfaceBottom}",
+    "cardTop": "{color.scene.cardTop}",
+    "cardBottom": "{color.scene.cardBottom}",
+    "surfaceRaised": "{color.scene.surfaceTop}",
+    "deep": "{color.scene.deep}",
+    "ink": "{color.brand.ink}",
+    "track": "{color.scene.track}",
+    "text": "{color.scene.text.primary}",
+    "textBright": "{color.scene.text.bright}",
+    "textMuted": "color-mix(in srgb, {color.scene.text.primary} 90%, {color.scene.bg})",
+    "accent": "{color.scene.accent}",
+    "onAccent": "{color.scene.text.onAccent}",
+    "cta": "{color.brand.maroon}",
+    "ctaHover": "{color.brand.maroonHover}",
+    "border": "{color.scene.border.default}",
+    "borderSoft": "{color.scene.border.soft}",
+    "borderMid": "{color.scene.border.mid}",
+    "borderAccent": "{color.scene.border.accent}",
+    "success": "{color.scene.state.success}",
+    "warning": "{color.scene.state.warning}",
+    "danger": "{color.scene.state.danger}",
+    "segment-1": "{color.brand.wheat}",
+    "segment-2": "{color.brand.harvest}",
+    "segment-3": "{color.brand.rust}",
+    "segment-4": "{color.brand.maroon}",
+    "segment-5": "{color.brand.olive}"
+  },
+  "font": {
+    "display": "{font.display}",
+    "ui": "{font.ui}",
+    "mono": "{font.mono}"
+  },
+  "opacity": {
+    "muted": "{opacity.muted}",
+    "soft": "{opacity.soft}",
+    "faint": "{opacity.faint}"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "brand-svg-assets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tokens": "node .layout/asset-kit/scripts/build-tokens.mjs",
+    "build:assets": "npm run tokens && node .layout/asset-kit/scripts/render-svg.mjs",
+    "validate:assets": "tsx .layout/asset-kit/scripts/validate.ts"
+  },
+  "dependencies": {
+    "puppeteer": "^24.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "fast-glob": "^3.3.3",
+    "svgo": "^4.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.7.0",
+    "zod": "^3.24.0"
+  }
+}

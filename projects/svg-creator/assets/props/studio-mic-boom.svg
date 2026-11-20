@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — PROP LIBRARY v1.0 · STUDIO MIC BOOM
+  ═══════════════════════════════════════════════════════════════════════════
+
+  PROP: studio-mic-boom
+    Story use: podcast booth, VO sessions, "on air" beats, announcing moments.
+
+  BRAND PALETTE (from _brand-design-guidelines.html — use ONLY these five)
+    Espresso        #432818   line art / outline
+    Harvest Gold    #BB9457   feature fill / hero
+    Rust Clay       #99582A   mid warm fill
+    Deep Maroon     #6F1D1B   shadow / depth
+    Ivory Porcelain #EFE3D2   highlight / exposed paper
+
+  GRIP / PIVOT
+    #studio-mic-boom-prop pivot at (40px, 152px) — the C-clamp screw base,
+    the natural hold point a robot hand wraps when mounting or grabbing the boom.
+
+  ANIMATION NOTES
+    Optional accent: #smb-mic sways ±2° around its shock-mount tie-in like a
+    hanging capsule; #smb-arm joints can re-pose (rotate segment 1 around
+    (58px, 132px)) for a "swing the mic in" one-shot.
+
+  TECHNICAL NOTES
+    • viewBox 0 0 200 200, prop centered for small-size legibility
+    • Espresso line art, sketchy double-pass (main 3.4 + 2nd pass 1.4 opacity 0.5)
+    • fills restricted to the 5-color brand set; 3–4 colors max per prop
+    • hatch patterns shared in <defs>, globally re-tintable
+  ═══════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <g id="studio-mic-boom-prop" style="transform-origin: 40px 152px;"
+     fill="none" stroke="#432818" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+
+    <!-- ═════ C-clamp desk base (Rust Clay) ═════ -->
+    <g id="smb-clamp" style="transform-origin: 40px 152px;">
+      <path d="M62 130 L44 130 Q34 130 34 140 L34 166 Q34 176 44 176 L64 176 L64 167 L46 167 L46 141 Q46 139 50 139 L62 139 Z"
+            fill="#99582A"/>
+      <path d="M60 133 L45 133 Q38 133 38 141 L38 164" stroke-width="1.4" opacity="0.5"/>
+      <path d="M64 172 L48 172" stroke-width="1.4" opacity="0.5"/>
+      <!-- tension screw + knob on the clamp spine -->
+      <path d="M34 153 L22 153" stroke-width="4"/>
+      <circle cx="18" cy="153" r="5" fill="#BB9457" stroke-width="2.4"/>
+      <path d="M15 151 Q18 149 21 151" stroke-width="1.3" opacity="0.55"/>
+      <!-- clamp pad where the boom post rises -->
+      <path d="M52 130 L52 122 Q52 119 56 119 L64 119 Q68 119 68 122 L68 130"
+            fill="#99582A" stroke-width="2.6"/>
+    </g>
+
+    <!-- ═════ articulated arm: two segments + round joints ═════ -->
+    <g id="smb-arm" style="transform-origin: 58px 132px;">
+      <!-- segment 1: base to elbow -->
+      <path d="M60 122 L90 100" stroke-width="5.5"/>
+      <path d="M62 126 L92 104" stroke-width="1.4" opacity="0.5"/>
+      <!-- elbow joint -->
+      <circle cx="92" cy="98" r="6.5" fill="#BB9457" stroke-width="3"/>
+      <circle cx="92" cy="98" r="2" fill="#6F1D1B" stroke="none"/>
+      <!-- segment 2: elbow to mount knuckle -->
+      <path d="M97 95 L120 79" stroke-width="5.5"/>
+      <path d="M99 99 L122 83" stroke-width="1.4" opacity="0.5"/>
+      <!-- wrist knuckle meeting the shock ring -->
+      <circle cx="123" cy="77" r="5" fill="#BB9457" stroke-width="2.6"/>
+      <path d="M120 74 Q123 72 126 74" stroke-width="1.3" opacity="0.55"/>
+    </g>
+
+    <!-- ═════ shock-mount ring with elastic spokes ═════ -->
+    <g id="smb-mount" style="transform-origin: 145px 78px;">
+      <circle cx="145" cy="78" r="24" stroke-width="3.4"/>
+      <circle cx="145" cy="78" r="21.5" stroke-width="1.3" opacity="0.5"/>
+      <circle cx="145" cy="78" r="14" stroke-width="1.8" opacity="0.7"/>
+      <!-- elastics cradling the capsule -->
+      <path d="M127 64 L135 71" stroke-width="1.6" opacity="0.8"/>
+      <path d="M127 92 L135 85" stroke-width="1.6" opacity="0.8"/>
+      <path d="M163 64 L155 71" stroke-width="1.6" opacity="0.8"/>
+      <path d="M163 92 L155 85" stroke-width="1.6" opacity="0.8"/>
+      <path d="M145 92 L145 102" stroke-width="1.6" opacity="0.8"/>
+      <!-- lower crescent shadow inside the ring -->
+      <path d="M129 91 Q145 106 161 91 Q156 101 145 102 Q134 101 129 91 Z"
+            fill="url(#hatchMaroon)" stroke="none" opacity="0.5"/>
+    </g>
+
+    <!-- ═════ mic capsule hanging in the mount (Harvest Gold hero) ═════ -->
+    <g id="smb-mic" style="transform-origin: 145px 96px;">
+      <path d="M137 62 Q136 56 142 55 L148 55 Q154 56 153 62 L152 92 Q153 100 145 101 Q137 100 138 92 Z"
+            fill="#BB9457"/>
+      <path d="M140 64 Q139 59 143 58 L147 58 Q151 59 150 64 L150 90 Q150 97 145 98 Q140 97 140 90"
+            stroke-width="1.4" opacity="0.5"/>
+      <!-- grille head (Maroon mesh) -->
+      <path d="M138 60 Q137 56 142 55 L148 55 Q153 56 152 60 L152 70 L138 70 Z"
+            fill="url(#hatchCross)" stroke="none" opacity="0.85"/>
+      <path d="M138 70 L152 70" stroke-width="2.2"/>
+      <path d="M139 78 L151 78" stroke-width="1.4" opacity="0.55"/>
+      <path d="M139 85 L151 85" stroke-width="1.4" opacity="0.55"/>
+      <!-- tail connector into the bottom elastic -->
+      <path d="M143 101 L147 101" stroke-width="2.4"/>
+    </g>
+
+  </g>
+
+</svg>

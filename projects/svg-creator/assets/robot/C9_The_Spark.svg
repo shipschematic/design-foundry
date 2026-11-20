@@ -1,0 +1,406 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — ANIMATION RIG v1.0  ·  VARIANT C9: THE SPARK
+  ═══════════════════════════════════════════════════════════════════════════════
+
+  POSE VARIANT: C9 — The Spark
+    Robot holding a lit match — the inspiration beat (a small flame that catches).
+    Story beat 9 (the moment the idea actually lights).
+    Delta from A1 (Filming):
+      • #camera-prop SWAPPED → #match-prop — a thin Rust Clay stick held up, Harvest Gold /
+        Ivory flame at the tip with a radiating #match-glow
+      • #arm-front REDRAWN — raised ~40° around left shoulder (155, 215), fist grips the match
+        at (176, 150); the flame sits at (176, 116)
+      • #head tilt baked IN: transform="rotate(-5 220 200)" — chin slightly toward the flame
+      • #antenna-spark glow amplified (pulses with the flame)
+      • #arm-back / #torso / #legs / #feet verbatim from A1 (neutral, resting)
+
+  BRAND PALETTE
+    Espresso        #432818   outlines · foot fills · eye sockets · match-stick tip
+    Harvest Gold    #BB9457   feature fill · antenna bulb · chest gauge · flame core · glow
+    Rust Clay       #99582A   mid-warm fill · chest panel · arms · legs · neck · match stick · fist
+    Deep Maroon     #6F1D1B   shadows · mouth grille · buttons · match head ember
+    Ivory Porcelain #EFE3D2   body fill · highlights · specks · flame inner catch-light
+
+  RIG MAP — top-level groups (z-order back → front)
+  ─────────────────────────────────────────────────────
+    #ground-shadow       Ground contact shadow (anchored, never animates)
+    #robot               Root group — apply global position / scale here
+      ├ #legs
+      │   ├ #leg-left
+      │   └ #leg-right
+      ├ #feet
+      │   ├ #foot-left
+      │   └ #foot-right
+      ├ #arm-back        Pivot at right shoulder → idle swing (unchanged from A1)
+      ├ #torso           Pivot at hip center → breathing / squash-stretch
+      │   ├ #chest-panel Pivot at gauge center → subtle bob
+      │   │   ├ #gauge   Pivot at needle base → needle sweep
+      │   │   └ #buttons
+      │   └ #torso-hatch (static texture, locks to torso)
+      ├ #head            Pivot at neck base → TILT BAKED rotate(-5 220 200)
+      │   ├ #face-panel  Pivot at head center → slight forward/back
+      │   ├ #eye-left    Pivot at eye center → blink (warm flame-light)
+      │   ├ #eye-right   Pivot at eye center → blink (synced)
+      │   ├ #mouth       Pivot at mouth center → closed, watching the flame
+      │   └ #antenna     Pivot at antenna base → sway + #antenna-spark glow (synced to flame)
+      └ #arm-front       Pivot at left shoulder → REDRAWN, raised ~40° with fist grip
+          ├ #arm-front (limb, redrawn, curves UP-RIGHT to the fist)
+          ├ #hand-fist   Rust Clay fist closing around the match stick
+          └ #match-prop  Rust Clay stick + Harvest Gold / Ivory flame at (176, 116)
+              ├ #match-stick     thin tapered Rust Clay shaft
+              ├ #match-head      Deep Maroon ember at the base of the flame
+              ├ #flame           Harvest Gold outer + Ivory inner teardrop
+              └ #match-glow      radiating short strokes, pulses opacity 0.3 → 0.9 → 0.3
+
+  ANIMATION NOTES FOR MOTION TEAM
+  ─────────────────────────────────────────────────────
+    Idle loop (4s — watchful, a flicker of hope):
+      • #head       — STATIC tilt baked in; tiny Y bob ±3px
+      • #antenna    — springy sway ±3° around (220, 92)
+      • #antenna-spark — pulse opacity 0.4 → 1 → 0.4, synced with the flame (the "spark" motif)
+      • #arm-back   — counter-swing ±3° around right shoulder, opposite phase to head
+      • #arm-front  — hold the point; tiny ±1° tremor every 1.5s (breath of the moment)
+      • #flame      — FLICKER: scaleY 1.0 → 1.12 → 0.95 → 1.0 around (176, 128), 3px sway ±2°
+      • #match-glow — pulse opacity + tiny scale, synced to flicker
+      • #gauge      — needle lifts as the spark catches (200 → 224°), ease-out
+      • #eye-left / #eye-right — blink (120ms) every 4.5s
+
+    Wave / greet (one-shot, 1.5s):
+      • #arm-front — raise another 10° briefly (flame higher), hold 200ms, return ease-out
+
+    Look-at (mouse / cursor):
+      • #head + #face-panel translate ±2px max (mostly locked to the flame)
+
+    Squash-stretch on land (one-shot, 600ms):
+      • #robot — scaleY 1.0 → 0.92 → 1.06 → 1.0 around hip center (220, 320)
+      • #ground-shadow — scaleX 1.0 → 1.1 → 0.95 → 1.0 around (220, 402)
+
+  TECHNICAL NOTES
+  ─────────────────────────────────────────────────────
+    • Each riggable <g> carries: id, transform-origin (CSS attr), and inline comment
+    • Use CSS transform: rotate() / scaleY() with transform-origin set on the group
+    • transform-origin is expressed in SVG user-space px (viewBox = 440×440)
+    • All strokes share stroke="#432818" stroke-linejoin="round" stroke-linecap="round"
+      (inherited from the #robot-root-stroke group)
+    • Hatch patterns live in <defs>; can be globally re-tinted by editing the <pattern> defs
+    • #camera-prop deleted; #arm-front now ends in #hand-fist + #match-prop (same last-slot)
+    • #head tilt is BAKED as a transform attribute (path geometry stays verbatim)
+    • Flame is pure vector (paths, no blur); glow = radiating strokes to stay self-contained
+    • Scene extents: x 152 → 200, y 116 → 402 — comfortably inside the 440×440 viewBox
+  ═══════════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <!-- Dense cross-hatch patterns for sketchy pencil shading -->
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+
+  <!-- ═════════ GROUND SHADOW ═════════ -->
+  <g id="ground-shadow" style="transform-origin: 220px 402px;">
+    <ellipse cx="220" cy="402" rx="118" ry="9"  fill="#6F1D1B" opacity="0.32"/>
+    <ellipse cx="222" cy="404" rx="108" ry="7"  fill="#6F1D1B" opacity="0.18"/>
+  </g>
+
+
+  <!-- ═════════ ROBOT ROOT ═════════ -->
+  <g id="robot"
+     style="transform-origin: 220px 320px;"
+     fill="none"
+     stroke="#432818"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     stroke-width="4.2">
+
+
+    <!-- ═════════ LEGS ═════════ -->
+    <g id="legs">
+
+      <!-- Left leg — pivot at hip joint -->
+      <g id="leg-left" style="transform-origin: 193px 320px;">
+        <path d="M183 320 Q181 318 184 316 L202 316 Q205 317 204 320 L204 372 Q206 376 202 376 L184 376 Q181 375 182 372 Z"
+              fill="#99582A"/>
+        <path d="M186 322 L186 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <!-- Right leg — pivot at hip joint -->
+      <g id="leg-right" style="transform-origin: 248px 320px;">
+        <path d="M238 320 Q236 318 239 316 L257 316 Q260 317 259 320 L259 372 Q261 376 257 376 L239 376 Q236 375 237 372 Z"
+              fill="#99582A"/>
+        <path d="M241 322 L241 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+    </g>
+
+
+    <!-- ═════════ FEET ═════════ -->
+    <g id="feet">
+
+      <!-- Left foot — pivot at ankle -->
+      <g id="foot-left" style="transform-origin: 193px 378px;">
+        <path d="M170 378 Q160 376 162 384 Q163 392 175 391 L198 391 Q207 392 208 386 Q209 378 200 378 Z"
+              fill="#432818"/>
+        <path d="M173 381 L198 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+
+      <!-- Right foot — pivot at ankle -->
+      <g id="foot-right" style="transform-origin: 248px 378px;">
+        <path d="M228 378 Q218 376 220 384 Q221 392 233 391 L256 391 Q265 392 266 386 Q267 378 258 378 Z"
+              fill="#432818"/>
+        <path d="M231 381 L256 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+
+    </g>
+
+
+    <!-- ═════════ BACK ARM (right side, behind torso) ═════════ -->
+    <g id="arm-back" style="transform-origin: 290px 215px;">
+      <!-- upper + lower limb (double-pass for sketchy feel) -->
+      <path d="M287 218 Q302 224 320 236 Q334 246 342 268" stroke-width="4.4"/>
+      <path d="M285 220 Q300 226 318 238 Q332 248 340 270" stroke-width="1.6" opacity="0.5"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M290 214 Q296 213 294 220 Q292 226 286 224 Q281 222 283 216 Q284 213 290 214 Z"
+            fill="#99582A"/>
+      <!-- hand -->
+      <path d="M344 272 Q356 270 354 282 Q352 291 342 290 Q332 290 332 282 Q332 273 344 272 Z"
+            fill="#99582A"/>
+    </g>
+
+
+    <!-- ═════════ TORSO ═════════ -->
+    <g id="torso" style="transform-origin: 220px 320px;">
+
+      <!-- main torso body (Ivory Porcelain fill) -->
+      <path d="M152 205 Q149 203 153 201 L289 201 Q294 202 293 207 L293 300 Q295 318 287 320 Q278 322 269 320 L171 320 Q160 322 153 317 Q148 311 152 302 Z"
+            fill="#EFE3D2"/>
+      <!-- 2nd-pass outline (sketchy double-stroke) -->
+      <path d="M155 208 Q153 206 156 204 L286 204 Q291 205 290 209 L290 298 Q292 314 284 316 Q277 318 269 316 L173 316 Q163 318 156 314"
+            stroke-width="2.2" opacity="0.7"/>
+      <!-- 3rd-pass partial edges (incomplete sketch strokes) -->
+      <path d="M155 220 Q153 245 156 275" stroke-width="1.6" opacity="0.55"/>
+      <path d="M291 230 Q293 260 290 290" stroke-width="1.6" opacity="0.55"/>
+      <path d="M175 316 Q220 318 260 316" stroke-width="1.6" opacity="0.5"/>
+
+      <!-- Lower-torso sketchy hatch shading (static texture, locks to torso) -->
+      <g id="torso-hatch">
+        <path d="M155 286 Q154 286 158 285 L288 285 Q292 286 291 290 L291 298 Q293 314 285 316 Q277 318 269 316 L173 316 Q163 318 156 314 Q150 308 154 298 Z"
+              fill="url(#hatchEspresso)" stroke="none"/>
+        <!-- explicit hand-drawn diagonal hatch lines below chest panel -->
+        <path d="M170 295 L185 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M185 295 L200 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M200 295 L215 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M215 295 L230 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M230 295 L245 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M245 295 L260 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M260 295 L275 308" stroke-width="1.4" opacity="0.65"/>
+      </g>
+
+      <!-- ═════════ CHEST PANEL (child of torso) ═════════ -->
+      <g id="chest-panel" style="transform-origin: 222px 249px;">
+        <!-- panel base (Rust Clay) -->
+        <path d="M182 220 Q180 218 183 217 L261 217 Q265 218 264 222 L264 278 Q266 281 261 281 L183 281 Q179 280 180 276 Z"
+              fill="#99582A"/>
+        <!-- hatch shading on lower half of panel -->
+        <path d="M183 250 L262 250 L262 278 Q263 280 260 280 L184 280 Q181 279 181 276 Z"
+              fill="url(#hatchMaroon)" stroke="none" opacity="0.55"/>
+
+        <!-- ═════════ GAUGE (child of chest-panel) ═════════ -->
+        <g id="gauge" style="transform-origin: 220px 250px;">
+          <!-- gauge dial (Harvest Gold) -->
+          <path d="M220 234 Q205 234 207 250 Q209 265 220 264 Q234 264 234 250 Q234 234 220 234 Z"
+                fill="#BB9457"/>
+          <path d="M222 236 Q209 236 211 250 Q213 262 222 262 Q232 262 232 250 Q232 236 222 236"
+                stroke-width="1.5" opacity="0.5"/>
+          <!-- gauge needle (animate rotation around 220,250) -->
+          <g id="gauge-needle" style="transform-origin: 220px 250px;">
+            <path d="M220 250 L229 244" stroke-width="3.2"/>
+            <path d="M218 252 L227 246" stroke-width="1.4" opacity="0.5"/>
+          </g>
+        </g>
+
+        <!-- ═════════ BUTTONS (child of chest-panel) ═════════ -->
+        <g id="buttons">
+          <circle id="btn-left"   cx="198" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+          <circle id="btn-center"  cx="220" cy="272" r="3.4" fill="#BB9457" stroke-width="1.8"/>
+          <circle id="btn-right"  cx="242" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+        </g>
+
+      </g>
+      <!-- /chest-panel -->
+
+    </g>
+    <!-- /torso -->
+
+
+    <!-- ═════════ HEAD ═════════
+         TILT BAKED: rotate(-5 220 200) — chin toward the flame. -->
+    <g id="head" style="transform-origin: 220px 200px;" transform="rotate(-5 220 200)">
+
+      <!-- Antenna — child of head. -->
+      <g id="antenna" style="transform-origin: 220px 92px;">
+        <!-- wobbly stalk (double-pass) -->
+        <path d="M222 60 Q220 70 223 80 Q221 88 220 94" stroke-width="3.6"/>
+        <path d="M224 62 Q226 72 222 82 Q224 90 222 96" stroke-width="2" opacity="0.55"/>
+        <!-- bulb (Harvest Gold) -->
+        <path d="M220 46 Q210 46 211 56 Q213 64 220 64 Q228 64 229 56 Q230 46 220 46 Z"
+              fill="#BB9457"/>
+        <!-- tiny highlight — pulses with the flame ("spark" motif) -->
+        <path id="antenna-spark" d="M216 50 Q218 48 219 51" stroke-width="1.8" opacity="0.9" stroke="#EFE3D2"/>
+      </g>
+
+      <!-- Head outer shell (Ivory Porcelain) -->
+      <path d="M156 94 Q154 92 156 90 Q160 88 165 89 L285 89 Q292 88 293 94 Q294 100 293 106 L293 184 Q294 190 288 191 Q280 192 270 191 L172 191 Q162 192 157 188 Q154 184 156 178 Z"
+            fill="#EFE3D2"/>
+      <!-- 2nd-pass outline (sketchy double-stroke) -->
+      <path d="M162 96 Q160 94 163 92 L283 91 Q289 92 290 97 L290 183 Q291 188 286 188 L172 188 Q162 189 158 184"
+            stroke-width="2.2" opacity="0.7"/>
+      <!-- 3rd-pass partial edges (sketchy incomplete strokes) -->
+      <path d="M157 100 Q156 110 158 120" stroke-width="1.6" opacity="0.55"/>
+      <path d="M292 105 Q293 130 291 160" stroke-width="1.6" opacity="0.55"/>
+      <path d="M170 187 Q200 188 240 187" stroke-width="1.6" opacity="0.5"/>
+
+      <!-- ═════════ FACE PANEL (child of head) ═════════ -->
+      <g id="face-panel" style="transform-origin: 222px 132px;">
+        <!-- inner panel (Rust Clay) -->
+        <path d="M172 108 Q170 106 173 104 L269 104 Q273 105 272 110 L272 156 Q273 160 268 160 L174 160 Q170 159 171 154 Z"
+              fill="#99582A"/>
+        <path d="M175 110 Q174 108 176 107 L266 107 Q269 108 268 112 L268 153 Q269 156 265 156 L176 156 Q173 155 174 152"
+              stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <!-- ═════════ EYES (children of head) ═════════ -->
+      <g id="eyes">
+        <!-- Left eye — pivot at eye center -->
+        <g id="eye-left" style="transform-origin: 200px 133px;">
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="#432818"/>
+          <!-- inner maroon shadow hatch -->
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <!-- highlight speck (warmed by the flame) -->
+          <path d="M196 124 Q199 122 202 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+          <path d="M192 140 Q196 142 200 141" stroke-width="1.4" stroke="#BB9457" opacity="0.6" fill="none"/>
+        </g>
+        <!-- Right eye — pivot at eye center -->
+        <g id="eye-right" style="transform-origin: 242px 133px;">
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="#432818"/>
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M238 124 Q241 122 244 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+          <path d="M234 140 Q238 142 242 141" stroke-width="1.4" stroke="#BB9457" opacity="0.6" fill="none"/>
+        </g>
+      </g>
+
+      <!-- ═════════ MOUTH (child of head) ═════════ -->
+      <g id="mouth" style="transform-origin: 221px 174px;">
+        <!-- mouth grille base (Deep Maroon) -->
+        <path d="M196 168 Q194 167 196 165 L246 165 Q250 166 249 169 L249 179 Q250 182 246 182 L196 182 Q192 181 193 178 Z"
+              fill="#6F1D1B"/>
+        <!-- vertical grille bars (Harvest Gold) — animate scaleY individually for "talk" -->
+        <g id="mouth-bars">
+          <path d="M204 168 L204 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M214 168 L214 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M224 168 L224 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M234 168 L234 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M244 168 L244 181" stroke="#BB9457" stroke-width="2.2"/>
+        </g>
+      </g>
+
+      <!-- Neck (Rust Clay) — static connector between head and torso -->
+      <g id="neck">
+        <path d="M209 192 Q207 191 209 189 L233 189 Q236 190 234 192 L234 200 Q236 202 232 203 L210 203 Q207 202 209 200 Z"
+              fill="#99582A"/>
+        <path d="M211 194 L231 194" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+    </g>
+    <!-- /head -->
+
+
+    <!-- ═════════ FRONT ARM (left side) — RAISED ~40°, fist grips the match ═════════
+         A1: arm reached down-left to hold the camera.
+         C9: arm raised around left shoulder (155, 215), reaching UP to fist at (176, 150). -->
+    <g id="arm-front" style="transform-origin: 155px 215px;">
+      <!-- upper + lower limb (double-pass sketchy) — curves UP toward the fist -->
+      <path d="M155 218 Q162 200 168 182 Q172 166 176 152" stroke-width="4.4"/>
+      <path d="M157 220 Q164 202 170 184 Q174 168 178 154" stroke-width="1.6" opacity="0.5"/>
+      <!-- 3rd-pass partial sketch edge -->
+      <path d="M156 222 Q163 204 169 186" stroke-width="1.4" opacity="0.5"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M152 214 Q147 213 148 220 Q150 226 156 224 Q161 222 159 216 Q158 213 152 214 Z"
+            fill="#99582A"/>
+
+      <!-- ═════════ FIST (grips the match stick) ═════════ -->
+      <g id="hand-fist">
+        <path d="M168 144 Q160 143 159 152 Q159 162 170 162 Q182 162 183 152 Q183 143 174 143 Q171 143 168 144 Z"
+              fill="#99582A"/>
+        <!-- knuckle curls -->
+        <path d="M163 150 Q168 148 173 150" stroke-width="1.2" opacity="0.5" fill="none"/>
+        <path d="M162 155 Q168 153 174 155" stroke-width="1.2" opacity="0.5" fill="none"/>
+        <path d="M163 159 Q169 158 175 159" stroke-width="1.1" opacity="0.45" fill="none"/>
+        <!-- thumb across -->
+        <path d="M176 150 Q180 152 178 157 Q176 160 172 158 Q171 154 174 151 Q175 150 176 150 Z"
+              fill="#99582A" stroke="none"/>
+      </g>
+      <!-- /hand-fist -->
+
+      <!-- ═════════ MATCH PROP ═════════ -->
+      <g id="match-prop" style="transform-origin: 176px 150px;">
+
+        <!-- match stick (Rust Clay) — shaft rising from the fist to just under the flame -->
+        <path id="match-stick" d="M175 150 Q174 140 175 130 Q176 124 177 120" stroke-width="2.4"/>
+        <path d="M177 150 Q176 140 177 131" stroke-width="1" opacity="0.5"/>
+
+        <!-- match head ember (Deep Maroon) at the base of the flame -->
+        <circle id="match-head" cx="177" cy="120" r="2.6" fill="#6F1D1B" stroke="none"/>
+
+        <!-- ═════════ FLAME (Harvest Gold outer + Ivory inner teardrop) ═════════
+             Flicker: scaleY 1.0 → 1.12 → 0.95 → 1.0 around (176, 128) + ±2° sway. -->
+        <g id="flame" style="transform-origin: 176px 128px;">
+          <path d="M176 118 Q170 108 176 96 Q178 92 180 96 Q186 108 180 118 Q178 121 176 118 Z"
+                fill="#BB9457"/>
+          <path d="M177 116 Q174 109 177 101 Q179 105 181 110 Q181 115 179 117 Q178 118 177 116 Z"
+                fill="#EFE3D2"/>
+          <!-- flame catch-light -->
+          <path d="M175 108 Q177 105 178 108" stroke-width="1.2" stroke="#EFE3D2" opacity="0.9" fill="none"/>
+        </g>
+        <!-- /flame -->
+
+        <!-- ═════════ GLOW (radiating short strokes, pulses) ═════════ -->
+        <g id="match-glow" stroke="#BB9457" fill="none" stroke-linecap="round" opacity="0.6">
+          <path d="M176 88 L176 82" stroke-width="1.6"/>
+          <path d="M186 96 L191 92" stroke-width="1.6"/>
+          <path d="M166 96 L161 92" stroke-width="1.6"/>
+          <path d="M190 108 L196 108" stroke-width="1.4"/>
+          <path d="M162 108 L156 108" stroke-width="1.4"/>
+          <path d="M184 118 L189 122" stroke-width="1.2"/>
+          <path d="M168 118 L163 122" stroke-width="1.2"/>
+        </g>
+        <!-- /match-glow -->
+
+      </g>
+      <!-- /match-prop -->
+
+    </g>
+    <!-- /arm-front -->
+
+  </g>
+  <!-- /robot -->
+
+</svg>

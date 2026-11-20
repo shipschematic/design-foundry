@@ -1,0 +1,12 @@
+{
+  "name": "brand-scenes",
+  "version": "2.0.0",
+  "displayName": "Brand Scenes",
+  "description": "Monochrome cinematic: pure black stage, near-black panels, white/gray system type, cyan accent, rainbow data segments. Derived from archived/context-window.",
+  "source": "archived/context-window",
+  "tier": "free",
+  "tokenCount": 31,
+  "componentCount": 53,
+  "aesthetic": "Monochrome, high-contrast, rainbow data accents",
+  "layoutUrl": ""
+}

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — PROP LIBRARY v1.0 · WEBCAM
+  ═══════════════════════════════════════════════════════════════════════════
+
+  PROP: webcam
+    Story use: video-call gags, "just another meeting" beats, remote-work scenes.
+
+  ──────────────────────────────────────────────────────────────────────────
+  BRAND PALETTE (from _brand-design-guidelines.html — use ONLY these five)
+    Espresso        #432818   line art / outline
+    Harvest Gold    #BB9457   feature fill / hero
+    Rust Clay       #99582A   mid warm fill
+    Deep Maroon     #6F1D1B   shadow / accent
+    Ivory Porcelain #EFE3D2   highlight / paper
+
+  ──────────────────────────────────────────────────────────────────────────
+  GRIP / PIVOT
+    #webcam-prop pivot at (100px, 100px) — the body center; a robot hand
+    pinches the rounded-square shell from the sides, lens facing the viewer.
+
+  ANIMATION NOTES
+    #wc-led — optional accent: Ivory status dot beside the lens,
+    opacity 0.25 → 0.95 → 0.25 slow pulse every 2s (camera is live).
+    Drop it for a clean static prop.
+
+  TECHNICAL NOTES
+    • viewBox 0 0 200 200, prop centered for small-size legibility
+    • Espresso line art, sketchy double-pass (main 3.4 + 2nd pass 1.4 opacity 0.5)
+    • fills restricted to the 5-color brand set; 3–4 colors max per prop
+    • hatch patterns shared in <defs>, globally re-tintable
+  ═══════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <g id="webcam-prop" style="transform-origin: 100px 100px;"
+     fill="none" stroke="#432818" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+
+    <!-- ═════════ MONITOR CLIP (behind body, peeking over the top) ═════════ -->
+    <g id="wc-clip">
+      <path d="M112 76 Q109 62 113 55 Q116 50 121 52 Q127 55 126 63 Q125 70 127 76 Z"
+            fill="#6F1D1B"/>
+      <path d="M115 74 Q113 63 116 57 Q118 54 121 56 Q124 59 123 65 Q122 70 123 75"
+            stroke-width="1.4" opacity="0.5"/>
+      <path d="M84 76 Q81 66 85 60 Q88 56 92 59 Q95 63 94 70 L93 76" fill="#6F1D1B" stroke-width="2.4"/>
+    </g>
+
+    <!-- ═════════ ROUNDED-SQUARE BODY (Harvest Gold hero) ═════════ -->
+    <g id="wc-body" style="transform-origin: 100px 100px;">
+      <path d="M72 70 Q66 70 66 76 L66 124 Q66 131 73 131 L127 131 Q134 131 134 124 L134 77 Q134 70 127 70 Z"
+            fill="#BB9457"/>
+      <path d="M74 74 Q70 74 70 79 L70 122 Q70 127 75 127 L125 127 Q130 127 130 121 L130 79 Q130 74 125 74"
+            stroke-width="1.4" opacity="0.5"/>
+      <path d="M68 84 Q67 98 68 114" stroke-width="1.3" opacity="0.5"/>
+      <path d="M132 86 Q133 102 131 118" stroke-width="1.3" opacity="0.5"/>
+      <path d="M67 116 L133 114 L134 124 Q134 131 127 131 L73 131 Q66 131 66 124 Z"
+            fill="url(#hatchEspresso)" stroke="none" opacity="0.5"/>
+      <circle cx="78" cy="124" r="1.6" fill="#432818" stroke="none" opacity="0.7"/>
+      <circle cx="122" cy="124" r="1.6" fill="#432818" stroke="none" opacity="0.7"/>
+    </g>
+
+    <!-- ═════════ SINGLE CENTER LENS (Espresso + Maroon + Ivory catch-light) ═════════ -->
+    <g id="wc-lens" style="transform-origin: 100px 98px;">
+      <circle cx="100" cy="98" r="17" stroke-width="2.8"/>
+      <circle cx="101" cy="99" r="15.5" stroke-width="1.3" opacity="0.45"/>
+      <circle cx="100" cy="98" r="13" fill="#432818" stroke="none"/>
+      <circle cx="100" cy="98" r="7" fill="#6F1D1B" stroke="none"/>
+      <circle cx="94" cy="92" r="2.4" fill="#EFE3D2" stroke="none" opacity="0.9"/>
+    </g>
+
+    <!-- ═════════ STATUS LED (optional animated accent) ═════════ -->
+    <circle id="wc-led" cx="126" cy="80" r="2.4" fill="#EFE3D2" stroke="none" opacity="0.85"/>
+
+  </g>
+
+</svg>

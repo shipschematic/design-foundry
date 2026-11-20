@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — PROP LIBRARY v1.0 · CHART LINE
+  ═══════════════════════════════════════════════════════════════════════════
+
+  PROP: chart-line
+    Story use: upward trend, momentum, "it is working" growth narrative.
+
+  BRAND PALETTE (from _brand-design-guidelines.html — use ONLY these five)
+    Espresso        #432818   line art / outline
+    Harvest Gold    #BB9457   feature fill / hero
+    Rust Clay       #99582A   mid warm fill
+    Deep Maroon     #6F1D1B   shadow / depth
+    Ivory Porcelain #EFE3D2   highlight / exposed paper
+
+  GRIP / PIVOT
+    #chart-line-prop pivot at (104px, 104px) — plot center, aligning the trend
+    draw-on reveal with the arrowhead exit.
+
+  ANIMATION NOTES
+    #cl-line — optional: stroke-dashoffset draw-on left to right;
+    #cl-dots — pop in scale 0 → 1 as the line reaches each vertex.
+
+  TECHNICAL NOTES
+    • viewBox 0 0 200 200, prop centered
+    • Espresso line art, sketchy double-pass (main 3.4 + 2nd pass 1.4 opacity 0.5)
+    • fills restricted to the 5-color brand set; 4 colors max
+    • hatch patterns shared in <defs>
+  ═══════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <g id="chart-line-prop" style="transform-origin: 104px 104px;"
+     fill="none" stroke="#432818" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+
+    <!-- ═════════ L AXIS (Espresso) ═════════ -->
+    <g id="cl-axis">
+      <path d="M50 42 L50 160 L164 160" stroke-width="3.4"/>
+      <path d="M48 46 L48 158 L160 158" stroke-width="1.4" opacity="0.5"/>
+    </g>
+
+    <!-- ═════════ TREND POLYLINE (Harvest Gold hero) ═════════ -->
+    <g id="cl-line">
+      <path d="M62 138 L88 116 L112 124 L138 88 L156 66" stroke="#BB9457" stroke-width="3.4"/>
+      <path d="M62 141 L88 119 L112 127 L138 91 L156 69" stroke-width="1.4" opacity="0.5" stroke="#BB9457"/>
+    </g>
+
+    <!-- ═════════ DOT MARKERS (Gold with Espresso ring) ═════════ -->
+    <g id="cl-dots" stroke="#432818" stroke-width="1.8">
+      <circle cx="62" cy="138" r="4" fill="#BB9457"/>
+      <circle cx="88" cy="116" r="4" fill="#BB9457"/>
+      <circle cx="112" cy="124" r="4" fill="#BB9457"/>
+      <circle cx="138" cy="88" r="4" fill="#BB9457"/>
+    </g>
+
+    <!-- ═════════ ARROWHEAD (Rust Clay, trend exit) ═════════ -->
+    <g id="cl-arrow" stroke="#99582A">
+      <path d="M156 66 L162 62" stroke-width="3"/>
+      <path d="M166 70 L164 60 L154 60" stroke-width="3"/>
+    </g>
+
+  </g>
+
+</svg>

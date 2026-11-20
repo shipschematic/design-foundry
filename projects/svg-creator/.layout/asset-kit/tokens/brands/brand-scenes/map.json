@@ -1,0 +1,43 @@
+{
+  "$description": "Maps the archived/context-window reference onto the semantic contract. Monochrome black/white surfaces and system type, with rainbow segment accents. Derived tints use color-mix().",
+  "color": {
+    "surface": "{color.bg.dark}",
+    "surfaceTop": "{color.bg.surface}",
+    "surfaceBottom": "{color.bg.surface}",
+    "cardTop": "{color.bg.surface}",
+    "cardBottom": "{color.bg.surface}",
+    "surfaceRaised": "{color.bg.raised}",
+    "deep": "{color.track.deep}",
+    "ink": "{color.text.inverse}",
+    "track": "{color.track.deep}",
+    "text": "{color.text.primary}",
+    "textBright": "{color.text.primary}",
+    "textMuted": "{color.text.muted}",
+    "accent": "{color.accent.default}",
+    "onAccent": "{color.text.inverse}",
+    "cta": "{color.cta.primary}",
+    "ctaHover": "{color.cta.hover}",
+    "border": "{color.border.default}",
+    "borderSoft": "{color.border.default}",
+    "borderMid": "{color.border.strong}",
+    "borderAccent": "{color.border.accent}",
+    "success": "{color.state.success}",
+    "warning": "{color.state.warning}",
+    "danger": "{color.state.danger}",
+    "segment-1": "{color.segment.1}",
+    "segment-2": "{color.segment.2}",
+    "segment-3": "{color.segment.3}",
+    "segment-4": "{color.segment.4}",
+    "segment-5": "{color.segment.5}"
+  },
+  "font": {
+    "display": "{font.display}",
+    "ui": "{font.ui}",
+    "mono": "{font.mono}"
+  },
+  "opacity": {
+    "muted": 0.7,
+    "soft": 0.8,
+    "faint": 0.5
+  }
+}

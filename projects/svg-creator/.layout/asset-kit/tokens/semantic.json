@@ -1,0 +1,198 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Semantic contract every brand kit must satisfy. Values here are the canonical slot names consumed by components as CSS custom properties (kebab-case, no prefix). Per-brand mappings live in tokens/brands/<id>/map.json. Slots marked required have no safe fallback.",
+  "color": {
+    "surface": {
+      "$type": "color",
+      "$description": "Base page / stage background.",
+      "required": true
+    },
+    "surfaceTop": {
+      "$type": "color",
+      "$description": "Panel gradient start.",
+      "required": true
+    },
+    "surfaceBottom": {
+      "$type": "color",
+      "$description": "Panel gradient end.",
+      "required": true
+    },
+    "cardTop": {
+      "$type": "color",
+      "$description": "Feature card gradient start.",
+      "required": false,
+      "fallback": "surfaceTop"
+    },
+    "cardBottom": {
+      "$type": "color",
+      "$description": "Feature card gradient end.",
+      "required": false,
+      "fallback": "surfaceBottom"
+    },
+    "surfaceRaised": {
+      "$type": "color",
+      "$description": "Raised surface between panel and card.",
+      "required": false,
+      "fallback": "surfaceTop"
+    },
+    "deep": {
+      "$type": "color",
+      "$description": "Terminal / well background.",
+      "required": true
+    },
+    "ink": {
+      "$type": "color",
+      "$description": "Darkest brand ink.",
+      "required": false,
+      "fallback": "deep"
+    },
+    "track": {
+      "$type": "color",
+      "$description": "Bar track, inset rails.",
+      "required": true
+    },
+    "text": {
+      "$type": "color",
+      "$description": "Primary text on dark surfaces.",
+      "required": true
+    },
+    "textBright": {
+      "$type": "color",
+      "$description": "High-emphasis text.",
+      "required": false,
+      "fallback": "text"
+    },
+    "textMuted": {
+      "$type": "color",
+      "$description": "De-emphasized text and paper edges.",
+      "required": false,
+      "fallback": "text"
+    },
+    "accent": {
+      "$type": "color",
+      "$description": "Primary accent, active data.",
+      "required": true
+    },
+    "onAccent": {
+      "$type": "color",
+      "$description": "Text on accent fills.",
+      "required": true
+    },
+    "cta": {
+      "$type": "color",
+      "$description": "Call-to-action fill, destructive emphasis.",
+      "required": true
+    },
+    "ctaHover": {
+      "$type": "color",
+      "$description": "CTA hover.",
+      "required": false,
+      "fallback": "cta"
+    },
+    "border": {
+      "$type": "color",
+      "$description": "Default border.",
+      "required": true
+    },
+    "borderSoft": {
+      "$type": "color",
+      "$description": "Low-contrast border.",
+      "required": false,
+      "fallback": "border"
+    },
+    "borderMid": {
+      "$type": "color",
+      "$description": "Mid-contrast border.",
+      "required": false,
+      "fallback": "border"
+    },
+    "borderAccent": {
+      "$type": "color",
+      "$description": "Accent-tinted border.",
+      "required": false,
+      "fallback": "border"
+    },
+    "success": {
+      "$type": "color",
+      "$description": "Success state. Rare.",
+      "required": false,
+      "fallback": "accent"
+    },
+    "warning": {
+      "$type": "color",
+      "$description": "Warning state. Rare.",
+      "required": false,
+      "fallback": "accent"
+    },
+    "danger": {
+      "$type": "color",
+      "$description": "Danger, waste, destructive.",
+      "required": false,
+      "fallback": "accent"
+    },
+    "segment-1": {
+      "$type": "color",
+      "$description": "Segment 1 fill for context bars and annotation pills.",
+      "required": false,
+      "fallback": "accent"
+    },
+    "segment-2": {
+      "$type": "color",
+      "$description": "Segment 2 fill for context bars and annotation pills.",
+      "required": false,
+      "fallback": "accent"
+    },
+    "segment-3": {
+      "$type": "color",
+      "$description": "Segment 3 fill for context bars and annotation pills.",
+      "required": false,
+      "fallback": "accent"
+    },
+    "segment-4": {
+      "$type": "color",
+      "$description": "Segment 4 fill for context bars and annotation pills.",
+      "required": false,
+      "fallback": "accent"
+    },
+    "segment-5": {
+      "$type": "color",
+      "$description": "Segment 5 fill for context bars and annotation pills.",
+      "required": false,
+      "fallback": "accent"
+    }
+  },
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$description": "Headlines.",
+      "required": true
+    },
+    "ui": {
+      "$type": "fontFamily",
+      "$description": "Body and UI.",
+      "required": true
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$description": "Metadata, numbers, code.",
+      "required": true
+    }
+  },
+  "opacity": {
+    "muted": {
+      "$type": "number",
+      "required": false,
+      "fallback": 0.7
+    },
+    "soft": {
+      "$type": "number",
+      "required": false,
+      "fallback": 0.8
+    },
+    "faint": {
+      "$type": "number",
+      "required": false,
+      "fallback": 0.5
+    }
+  }
+}

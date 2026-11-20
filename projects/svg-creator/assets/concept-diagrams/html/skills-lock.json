@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "skills": {
+    "concept-diagrams": {
+      "source": "NousResearch/hermes-agent",
+      "ref": "main",
+      "sourceType": "github",
+      "skillPath": "optional-skills/creative/concept-diagrams/SKILL.md",
+      "computedHash": "136feee6c538d5d4a43c7c6e78f24caf04a14358e99d5371ca7f9f36c56a82ed"
+    }
+  }
+}

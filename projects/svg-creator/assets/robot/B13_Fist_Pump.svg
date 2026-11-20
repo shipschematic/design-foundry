@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — ANIMATION RIG v1.0  ·  VARIANT B13: FIST PUMP
+  ═══════════════════════════════════════════════════════════════════════════════
+
+  POSE VARIANT: B13 — Fist Pump
+    Front arm bent ~90°, hand clenched into a fist, punched upward. Wins / motivation.
+    Delta from A1 (Filming):
+      • #camera-prop REMOVED — no prop, just a clenched fist
+      • #arm-front REDRAWN — bent ~90° around left shoulder (elbow low-front, forearm up)
+        Hand REPLACED with a FIST — rounded knuckle mass, NO fingers extended, thumb wrapped across
+      • #head stays neutral (no tilt)
+      • #arm-back stays neutral (rests at side)
+      • Small motion-arc above the fist hinting the upward pump (optional flourish, subtle)
+
+  BRAND PALETTE
+    Espresso        #432818   outlines · foot fills · eye sockets · knuckle detail
+    Harvest Gold    #BB9457   feature fill · antenna bulb · chest gauge · pump arc
+    Rust Clay       #99582A   mid-warm fill · chest panel · arms · legs · neck · fist
+    Deep Maroon     #6F1D1B   shadows · mouth grille · finger-crease detail
+    Ivory Porcelain #EFE3D2   body fill · highlights · specks · knuckle highlight
+
+  RIG MAP — top-level groups (z-order back → front)
+  ─────────────────────────────────────────────────────
+    #ground-shadow       Ground contact shadow (anchored, never animates)
+    #robot               Root group — apply global position / scale here
+      ├ #legs
+      │   ├ #leg-left
+      │   └ #leg-right
+      ├ #feet
+      │   ├ #foot-left
+      │   └ #foot-right
+      ├ #arm-back        Pivot at right shoulder → idle swing (opposite of front arm)
+      ├ #torso           Pivot at hip center → breathing / squash-stretch
+      │   ├ #chest-panel Pivot at gauge center → subtle bob
+      │   │   ├ #gauge   Pivot at needle base → needle sweep
+      │   │   └ #buttons
+      │   └ #torso-hatch (static texture, locks to torso)
+      ├ #head            Pivot at neck base → NEUTRAL (no baked tilt)
+      │   ├ #face-panel  Pivot at head center → slight forward/back
+      │   ├ #eye-left    Pivot at eye center → blink (scaleY 1 → 0.1 → 1)
+      │   ├ #eye-right   Pivot at eye center → blink (synced with eye-left)
+      │   ├ #mouth       Pivot at mouth center → open/close (vertical bars grow)
+      │   └ #antenna     Pivot at antenna base → springy sway
+      └ #arm-front       Pivot at left shoulder → bent ~90°, hand REPLACED with a clenched fist
+          ├ #arm-front (limb — elbow low, forearm up)
+          ├ #hand-fist       Rounded knuckle mass + wrapped thumb (no extended fingers)
+          └ #pump-arc        Subtle Harvest Gold up-arrow arc above the fist (optional flourish)
+
+  ANIMATION NOTES FOR MOTION TEAM
+  ─────────────────────────────────────────────────────
+    Idle loop (3s):
+      • #head       — NEUTRAL (no baked tilt). Excited Y bob ±4px + tilt ±1.5° around neck pivot
+      • #antenna    — springy sway ±4° around (220, 92), 0.5s lag behind head
+      • #arm-back   — counter-swing ±3° around right shoulder, opposite phase to head
+      • #arm-front  — PUMP: translateY 0 → -14 → 0 (forearm drives up) every 1.2s, punchy ease
+      • #pump-arc   — flash in on the up-beat (opacity 0 → 0.7 → 0) synced with the pump
+      • #gauge      — needle sweep 220→230° every 4s, ease-in-out
+      • #eye-left / #eye-right — quick blink (120ms) every 4.5s, scaleY 1→0.08→1
+      • #mouth     — open wide on each pump apex (the "yes!" shout)
+
+    Wave / greet (one-shot, 1.5s):
+      • #arm-front — 3 fast pumps (translateY -14 each) then hold the top
+
+    Look-at (mouse / cursor):
+      • #head + #face-panel + #eye-left + #eye-right — translate ±4px toward target
+
+    Squash-stretch on land (one-shot, 600ms):
+      • #robot — scaleY 1.0 → 0.92 → 1.08 → 1.0 around hip center (220, 320)
+      • #ground-shadow — scaleX 1.0 → 1.12 → 0.94 → 1.0 around (220, 402)
+
+  TECHNICAL NOTES
+  ─────────────────────────────────────────────────────
+    • Each riggable <g> carries: id, transform-origin (CSS attr), and inline comment
+    • Use CSS transform: rotate() / scaleY() with transform-origin set on the group
+    • transform-origin is expressed in SVG user-space px (viewBox = 440×440)
+    • All strokes share stroke="#432818" stroke-linejoin="round" stroke-linecap="round"
+      (inherited from the #robot-root-stroke group)
+    • Hatch patterns live in <defs>; can be globally re-tinted by editing the <pattern> defs
+    • #head is NEUTRAL (no transform baked in)
+    • #arm-front bent ~90° via path geometry (elbow ~(180, 210), fist centred ~(210, 160))
+    • #hand-fist replaces the original grip with a clenched fist: rounded knuckle mass with a
+      wrapped thumb and Maroon crease lines — NO fingers extend out
+  ═══════════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <!-- Dense cross-hatch patterns for sketchy pencil shading -->
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+
+  <!-- ═════════ GROUND SHADOW ═════════ -->
+  <g id="ground-shadow" style="transform-origin: 220px 402px;">
+    <ellipse cx="220" cy="402" rx="118" ry="9"  fill="#6F1D1B" opacity="0.32"/>
+    <ellipse cx="222" cy="404" rx="108" ry="7"  fill="#6F1D1B" opacity="0.18"/>
+  </g>
+
+
+  <!-- ═════════ ROBOT ROOT ═════════ -->
+  <g id="robot"
+     style="transform-origin: 220px 320px;"
+     fill="none"
+     stroke="#432818"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     stroke-width="4.2">
+
+
+    <!-- ═════════ LEGS ═════════ -->
+    <g id="legs">
+      <g id="leg-left" style="transform-origin: 193px 320px;">
+        <path d="M183 320 Q181 318 184 316 L202 316 Q205 317 204 320 L204 372 Q206 376 202 376 L184 376 Q181 375 182 372 Z"
+              fill="#99582A"/>
+        <path d="M186 322 L186 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+      <g id="leg-right" style="transform-origin: 248px 320px;">
+        <path d="M238 320 Q236 318 239 316 L257 316 Q260 317 259 320 L259 372 Q261 376 257 376 L239 376 Q236 375 237 372 Z"
+              fill="#99582A"/>
+        <path d="M241 322 L241 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ FEET ═════════ -->
+    <g id="feet">
+      <g id="foot-left" style="transform-origin: 193px 378px;">
+        <path d="M170 378 Q160 376 162 384 Q163 392 175 391 L198 391 Q207 392 208 386 Q209 378 200 378 Z"
+              fill="#432818"/>
+        <path d="M173 381 L198 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+      <g id="foot-right" style="transform-origin: 248px 378px;">
+        <path d="M228 378 Q218 376 220 384 Q221 392 233 391 L256 391 Q265 392 266 386 Q267 378 258 378 Z"
+              fill="#432818"/>
+        <path d="M231 381 L256 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ BACK ARM ═════════
+         Restored to A1 idle pose (hanging down-back behind torso). -->
+    <g id="arm-back" style="transform-origin: 290px 215px;">
+      <path d="M287 218 Q302 224 320 236 Q334 246 342 268" stroke-width="4.4"/>
+      <path d="M285 220 Q300 226 318 238 Q332 248 340 270" stroke-width="1.6" opacity="0.5"/>
+      <path d="M290 214 Q296 213 294 220 Q292 226 286 224 Q281 222 283 216 Q284 213 290 214 Z"
+            fill="#99582A"/>
+      <path d="M344 272 Q356 270 354 282 Q352 291 342 290 Q332 290 332 282 Q332 273 344 272 Z"
+            fill="#99582A"/>
+    </g>
+
+
+    <!-- ═════════ TORSO ═════════ -->
+    <g id="torso" style="transform-origin: 220px 320px;">
+      <path d="M152 205 Q149 203 153 201 L289 201 Q294 202 293 207 L293 300 Q295 318 287 320 Q278 322 269 320 L171 320 Q160 322 153 317 Q148 311 152 302 Z"
+            fill="#EFE3D2"/>
+      <path d="M155 208 Q153 206 156 204 L286 204 Q291 205 290 209 L290 298 Q292 314 284 316 Q277 318 269 316 L173 316 Q163 318 156 314"
+            stroke-width="2.2" opacity="0.7"/>
+      <path d="M155 220 Q153 245 156 275" stroke-width="1.6" opacity="0.55"/>
+      <path d="M291 230 Q293 260 290 290" stroke-width="1.6" opacity="0.55"/>
+      <path d="M175 316 Q220 318 260 316" stroke-width="1.6" opacity="0.5"/>
+
+      <g id="torso-hatch">
+        <path d="M155 286 Q154 286 158 285 L288 285 Q292 286 291 290 L291 298 Q293 314 285 316 Q277 318 269 316 L173 316 Q163 318 156 314 Q150 308 154 298 Z"
+              fill="url(#hatchEspresso)" stroke="none"/>
+        <path d="M170 295 L185 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M185 295 L200 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M200 295 L215 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M215 295 L230 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M230 295 L245 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M245 295 L260 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M260 295 L275 308" stroke-width="1.4" opacity="0.65"/>
+      </g>
+
+      <g id="chest-panel" style="transform-origin: 222px 249px;">
+        <path d="M182 220 Q180 218 183 217 L261 217 Q265 218 264 222 L264 278 Q266 281 261 281 L183 281 Q179 280 180 276 Z"
+              fill="#99582A"/>
+        <path d="M183 250 L262 250 L262 278 Q263 280 260 280 L184 280 Q181 279 181 276 Z"
+              fill="url(#hatchMaroon)" stroke="none" opacity="0.55"/>
+
+        <g id="gauge" style="transform-origin: 220px 250px;">
+          <path d="M220 234 Q205 234 207 250 Q209 265 220 264 Q234 264 234 250 Q234 234 220 234 Z"
+                fill="#BB9457"/>
+          <path d="M222 236 Q209 236 211 250 Q213 262 222 262 Q232 262 232 250 Q232 236 222 236"
+                stroke-width="1.5" opacity="0.5"/>
+          <g id="gauge-needle" style="transform-origin: 220px 250px;">
+            <path d="M220 250 L229 244" stroke-width="3.2"/>
+            <path d="M218 252 L227 246" stroke-width="1.4" opacity="0.5"/>
+          </g>
+        </g>
+
+        <g id="buttons">
+          <circle id="btn-left"   cx="198" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+          <circle id="btn-center" cx="220" cy="272" r="3.4" fill="#BB9457" stroke-width="1.8"/>
+          <circle id="btn-right"  cx="242" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+        </g>
+      </g>
+    </g>
+
+
+    <!-- ═════════ HEAD ═════════
+         Neutral (no tilt baked in). -->
+    <g id="head" style="transform-origin: 220px 200px;">
+
+      <g id="antenna" style="transform-origin: 220px 92px;">
+        <path d="M222 60 Q220 70 223 80 Q221 88 220 94" stroke-width="3.6"/>
+        <path d="M224 62 Q226 72 222 82 Q224 90 222 96" stroke-width="2" opacity="0.55"/>
+        <path d="M220 46 Q210 46 211 56 Q213 64 220 64 Q228 64 229 56 Q230 46 220 46 Z"
+              fill="#BB9457"/>
+        <path id="antenna-spark" d="M216 50 Q218 48 219 51" stroke-width="1.8" opacity="0.7" stroke="#EFE3D2"/>
+      </g>
+
+      <path d="M156 94 Q154 92 156 90 Q160 88 165 89 L285 89 Q292 88 293 94 Q294 100 293 106 L293 184 Q294 190 288 191 Q280 192 270 191 L172 191 Q162 192 157 188 Q154 184 156 178 Z"
+            fill="#EFE3D2"/>
+      <path d="M162 96 Q160 94 163 92 L283 91 Q289 92 290 97 L290 183 Q291 188 286 188 L172 188 Q162 189 158 184"
+            stroke-width="2.2" opacity="0.7"/>
+      <path d="M157 100 Q156 110 158 120" stroke-width="1.6" opacity="0.55"/>
+      <path d="M292 105 Q293 130 291 160" stroke-width="1.6" opacity="0.55"/>
+      <path d="M170 187 Q200 188 240 187" stroke-width="1.6" opacity="0.5"/>
+
+      <g id="face-panel" style="transform-origin: 222px 132px;">
+        <path d="M172 108 Q170 106 173 104 L269 104 Q273 105 272 110 L272 156 Q273 160 268 160 L174 160 Q170 159 171 154 Z"
+              fill="#99582A"/>
+        <path d="M175 110 Q174 108 176 107 L266 107 Q269 108 268 112 L268 153 Q269 156 265 156 L176 156 Q173 155 174 152"
+              stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <g id="eyes">
+        <g id="eye-left" style="transform-origin: 200px 133px;">
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="#432818"/>
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M196 124 Q199 122 202 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+        <g id="eye-right" style="transform-origin: 242px 133px;">
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="#432818"/>
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M238 124 Q241 122 244 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+      </g>
+
+      <g id="mouth" style="transform-origin: 221px 174px;">
+        <path d="M196 168 Q194 167 196 165 L246 165 Q250 166 249 169 L249 179 Q250 182 246 182 L196 182 Q192 181 193 178 Z"
+              fill="#6F1D1B"/>
+        <g id="mouth-bars">
+          <path d="M204 168 L204 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M214 168 L214 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M224 168 L224 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M234 168 L234 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M244 168 L244 181" stroke="#BB9457" stroke-width="2.2"/>
+        </g>
+      </g>
+
+      <g id="neck">
+        <path d="M209 192 Q207 191 209 189 L233 189 Q236 190 234 192 L234 200 Q236 202 232 203 L210 203 Q207 202 209 200 Z"
+              fill="#99582A"/>
+        <path d="M211 194 L231 194" stroke-width="1.5" opacity="0.5"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ FRONT ARM (left side) — BENT ~90°, CLENCHED FIST PUMPED UP ═════════
+         A1: arm reached down-left to (98, 282) to hold camera at hip level.
+         B13: arm bent ~90° — elbow low-front ~(180, 210), forearm up, fist centred ~(212, 162).
+         Hand REPLACED with a clenched fist (no extended fingers). -->
+    <g id="arm-front" style="transform-origin: 155px 215px;">
+      <!-- upper arm (shoulder → elbow, double-pass) -->
+      <path d="M155 218 Q166 208 180 210" stroke-width="4.4"/>
+      <path d="M157 220 Q168 211 181 213" stroke-width="1.6" opacity="0.5"/>
+      <!-- forearm (elbow → fist, double-pass) -->
+      <path d="M180 210 Q198 200 205 182 Q209 172 211 164" stroke-width="4.4"/>
+      <path d="M182 212 Q200 202 207 184 Q211 174 213 166" stroke-width="1.6" opacity="0.5"/>
+      <!-- elbow joint (Rust Clay) -->
+      <path d="M178 206 Q174 208 176 214 Q179 218 184 215 Q187 211 184 207 Q181 204 178 206 Z"
+            fill="#99582A"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M152 214 Q147 213 148 220 Q150 226 156 224 Q161 222 159 216 Q158 213 152 214 Z"
+            fill="#99582A"/>
+
+      <!-- ═════════ HAND (REPLACED — clenched fist, no fingers extended) ═════════ -->
+      <g id="hand-fist">
+
+        <!-- Fist mass (Rust Clay) — rounded knuckle block -->
+        <path d="M204 156 Q192 156 189 167 Q188 179 202 182 Q218 183 222 170 Q223 157 212 154 Q208 153 204 156 Z"
+              fill="#99582A"/>
+        <!-- 2nd-pass sketchy outline -->
+        <path d="M206 158 Q195 158 192 168 Q192 178 203 180" stroke-width="1.3" opacity="0.5" fill="none"/>
+
+        <!-- Knuckle bumps along the top (the 4 knuckles, no fingers extending) -->
+        <g id="fist-knuckles">
+          <path d="M194 159 Q192 156 195 155 L199 155 Q201 157 199 160 Z" fill="#99582A" stroke="none"/>
+          <path d="M200 157 Q199 154 202 154 L206 154 Q208 156 206 159 Z" fill="#99582A" stroke="none"/>
+          <path d="M206 157 Q206 154 209 154 L213 155 Q215 157 212 160 Z" fill="#99582A" stroke="none"/>
+          <path d="M213 160 Q214 157 217 158 L219 161 Q219 164 216 163 Z" fill="#99582A" stroke="none"/>
+        </g>
+
+        <!-- Knuckle highlight (Ivory) -->
+        <path d="M200 156 Q205 154 210 157" stroke="#EFE3D2" stroke-width="1.5" opacity="0.85" fill="none" stroke-linecap="round"/>
+
+        <!-- Finger-crease lines (Maroon) across the fist -->
+        <path d="M192 168 Q201 166 210 169" stroke="#6F1D1B" stroke-width="1.2" opacity="0.55" fill="none"/>
+        <path d="M194 174 Q203 172 212 175" stroke="#6F1D1B" stroke-width="1.2" opacity="0.55" fill="none"/>
+
+        <!-- Thumb (wrapped across the front of the fist) -->
+        <g id="thumb-wrap">
+          <path d="M200 178 Q206 181 214 178 Q218 176 216 172 Q211 171 205 173 Q200 175 200 178 Z"
+                fill="#99582A" stroke="none"/>
+          <path d="M205 176 Q210 176 214 175" stroke="#6F1D1B" stroke-width="1.1" opacity="0.55" fill="none"/>
+        </g>
+
+        <!-- Wrist connector (Rust Clay) into the forearm -->
+        <path d="M207 182 Q209 189 211 193 L203 193 Q203 188 202 182 Z" fill="#99582A" stroke="none"/>
+
+      </g>
+      <!-- /hand-fist -->
+
+
+      <!-- ═════════ PUMP ARC (upward motion flourish above the fist) ═════════
+           Two short up-chevrons hinting the fist drives upward. Flashes on the pump beat. Optional. -->
+      <g id="pump-arc" stroke="#BB9457" fill="none" stroke-linecap="round">
+        <path d="M202 144 L211 136 L220 144" stroke-width="2.2" opacity="0.7"/>
+        <path d="M205 132 L211 126 L217 132" stroke-width="1.6" opacity="0.5"/>
+      </g>
+
+    </g>
+    <!-- /arm-front -->
+
+  </g>
+  <!-- /robot -->
+
+</svg>

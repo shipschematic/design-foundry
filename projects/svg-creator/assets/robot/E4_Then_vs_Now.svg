@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — ANIMATION RIG v1.0  ·  VARIANT E4: THEN VS NOW — KEY FRAME (CONFIDENT NOW)
+  ═══════════════════════════════════════════════════════════════════════════════
+
+  POSE VARIANT: E4 — Then vs Now (representative frame: current confident robot)
+This SVG is ONE representative slide of the carousel series; full arc = young / small "then" robot vs current confident "now" robot.
+    Key frame chosen: "NOW — Confident" (maps to catalog F6 Confident: normal eyes, slight smile, standing tall).
+    Delta from A1 (Filming):
+      • #camera-prop REMOVED.
+      • #arm-front REDRAWN — relaxed at side (no grip, natural hang), matching #arm-back idle.
+      • #mouth REPLACED — grille swapped for a slight UP-CURVE smile (F6 signature).
+      • #head upright (no tilt) — standing tall / chest out.
+      • Added #then-silhouette — faint smaller robot drawn BEHIND the live robot (low-opacity
+        #6F1D1B fill) to convey the "then vs now" comparison in a single frame.
+      • NOTE: other slides (the origin-story beat) reuse the rig; this file is the merged key frame.
+
+  BRAND PALETTE
+    Espresso        #432818   outlines · foot fills · eye sockets
+    Harvest Gold    #BB9457   feature fill · antenna bulb · chest gauge · smile stroke · foot trim
+    Rust Clay       #99582A   mid-warm fill · chest panel · arms · legs · neck
+    Deep Maroon     #6F1D1B   shadows · smile base · buttons · ground shadow · then-silhouette fill
+    Ivory Porcelain #EFE3D2   body fill · highlights · specks
+
+  RIG MAP — top-level groups (z-order back → front)
+  ─────────────────────────────────────────────────────
+    #then-silhouette     BACKGROUND ghost — faint small past-robot (low opacity, static)
+    #ground-shadow       Ground contact shadow (anchored, never animates)
+    #robot               Root group — apply global position / scale here
+      ├ #legs
+      │   ├ #leg-left
+      │   └ #leg-right
+      ├ #feet
+      │   ├ #foot-left
+      │   └ #foot-right
+      ├ #torso           Pivot at hip center → breathing / squash-stretch
+      │   ├ #chest-panel Pivot at gauge center → subtle bob
+      │   │   ├ #gauge   Pivot at needle base → needle sweep
+      │   │   └ #buttons
+      │   └ #torso-hatch (static texture, locks to torso)
+      ├ #arm-back        Pivot at right shoulder → idle swing (rests at side)
+      ├ #head            Pivot at neck base → UPRIGHT (no tilt), confident
+      │   ├ #face-panel · #eye-left · #eye-right
+      │   ├ #mouth       REPLACED with slight smile curve (no grille bars)
+      │   └ #antenna     Pivot at antenna base → springy sway
+      └ #arm-front       REDRAWN — relaxed hang at left side · no prop
+
+  ANIMATION NOTES FOR MOTION TEAM
+  ─────────────────────────────────────────────────────
+    Idle loop (3s):
+      • #head       — upright; gentle Y bob ±4px + tilt ±1.5° around neck pivot.
+      • #mouth      — hold smile; no grille animation needed (static up-curve).
+      • #antenna    — springy sway ±3° around (220, 92), 0.5s lag behind head.
+      • #arm-front / #arm-back — relaxed, gentle counter-swing ±2° around shoulders.
+      • #gauge      — needle sweep 220→230° every 4s, ease-in-out.
+      • #eye-left / #eye-right — blink 120ms every 4.5s, scaleY 1→0.08→1.
+      • #then-silhouette — STATIC ghost (faint). Optional very slow opacity breathe 0.08→0.14.
+
+    Carousel context (this = "now" merged frame):
+      • The "then" ghost is a low-opacity companion in the SAME file to show the comparison;
+        motion team may fade it OUT as the swipe lands on the confident "now" pose.
+
+    Squash-stretch on land (one-shot, 600ms):
+      • #robot — scaleY 1.0 → 0.92 → 1.06 → 1.0 around hip center (220, 320)
+      • #ground-shadow — scaleX 1.0 → 1.1 → 0.95 → 1.0 around (220, 402)
+
+  TECHNICAL NOTES
+  ─────────────────────────────────────────────────────
+    • Each riggable <g> carries: id, transform-origin (CSS attr), and inline comment
+    • Use CSS transform: rotate() / scaleY() with transform-origin set on the group
+    • transform-origin is expressed in SVG user-space px (viewBox = 440×440)
+    • All strokes share stroke="#432818" stroke-linejoin="round" stroke-linecap="round"
+      (inherited from the #robot-root-stroke group)
+    • Hatch patterns live in <defs>; can be globally re-tinted by editing the <pattern> defs
+    • #then-silhouette drawn FIRST (before #ground-shadow), filled #6F1D1B opacity 0.13,
+      stroke none — a ghosted past-self behind the live robot
+    • #mouth smile = two stacked curves (Maroon base + Gold highlight); grille bars removed
+    • Representative frame only — this is a multi-slide CAROUSEL SERIES (see header arc).
+  ═══════════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <!-- Dense cross-hatch patterns for sketchy pencil shading -->
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+
+  <!-- ═════════ THEN-SILHOUETTE (background ghost, drawn first) ═════════
+       A faint, smaller past-robot standing behind the confident "now" robot.
+       Low-opacity Deep-Maroon silhouette, no strokes — reads as memory / "before". -->
+  <g id="then-silhouette" fill="#6F1D1B" opacity="0.13" stroke="none">
+    <!-- antenna -->
+    <circle cx="104" cy="188" r="6"/>
+    <rect x="102" y="192" width="4" height="18"/>
+    <!-- head -->
+    <rect x="80" y="208" width="48" height="40" rx="8"/>
+    <!-- torso -->
+    <rect x="76" y="250" width="56" height="70" rx="10"/>
+    <!-- legs -->
+    <rect x="86" y="320" width="16" height="52" rx="6"/>
+    <rect x="110" y="320" width="16" height="52" rx="6"/>
+    <!-- feet -->
+    <rect x="78" y="368" width="28" height="10" rx="5"/>
+    <rect x="106" y="368" width="28" height="10" rx="5"/>
+    <!-- arms -->
+    <rect x="66" y="256" width="12" height="52" rx="6"/>
+    <rect x="130" y="256" width="12" height="52" rx="6"/>
+  </g>
+
+
+  <!-- ═════════ GROUND SHADOW ═════════ -->
+  <g id="ground-shadow" style="transform-origin: 220px 402px;">
+    <ellipse cx="220" cy="402" rx="118" ry="9"  fill="#6F1D1B" opacity="0.32"/>
+    <ellipse cx="222" cy="404" rx="108" ry="7"  fill="#6F1D1B" opacity="0.18"/>
+  </g>
+
+
+  <!-- ═════════ ROBOT ROOT ═════════ -->
+  <g id="robot"
+     style="transform-origin: 220px 320px;"
+     fill="none"
+     stroke="#432818"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     stroke-width="4.2">
+
+
+    <!-- ═════════ LEGS ═════════ -->
+    <g id="legs">
+      <g id="leg-left" style="transform-origin: 193px 320px;">
+        <path d="M183 320 Q181 318 184 316 L202 316 Q205 317 204 320 L204 372 Q206 376 202 376 L184 376 Q181 375 182 372 Z"
+              fill="#99582A"/>
+        <path d="M186 322 L186 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+      <g id="leg-right" style="transform-origin: 248px 320px;">
+        <path d="M238 320 Q236 318 239 316 L257 316 Q260 317 259 320 L259 372 Q261 376 257 376 L239 376 Q236 375 237 372 Z"
+              fill="#99582A"/>
+        <path d="M241 322 L241 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ FEET ═════════ -->
+    <g id="feet">
+      <g id="foot-left" style="transform-origin: 193px 378px;">
+        <path d="M170 378 Q160 376 162 384 Q163 392 175 391 L198 391 Q207 392 208 386 Q209 378 200 378 Z"
+              fill="#432818"/>
+        <path d="M173 381 L198 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+      <g id="foot-right" style="transform-origin: 248px 378px;">
+        <path d="M228 378 Q218 376 220 384 Q221 392 233 391 L256 391 Q265 392 266 386 Q267 378 258 378 Z"
+              fill="#432818"/>
+        <path d="M231 381 L256 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ BACK ARM ═════════ -->
+    <g id="arm-back" style="transform-origin: 290px 215px;">
+      <path d="M287 218 Q302 224 320 236 Q334 246 342 268" stroke-width="4.4"/>
+      <path d="M285 220 Q300 226 318 238 Q332 248 340 270" stroke-width="1.6" opacity="0.5"/>
+      <path d="M290 214 Q296 213 294 220 Q292 226 286 224 Q281 222 283 216 Q284 213 290 214 Z"
+            fill="#99582A"/>
+      <path d="M344 272 Q356 270 354 282 Q352 291 342 290 Q332 290 332 282 Q332 273 344 272 Z"
+            fill="#99582A"/>
+    </g>
+
+
+    <!-- ═════════ TORSO ═════════ -->
+    <g id="torso" style="transform-origin: 220px 320px;">
+      <path d="M152 205 Q149 203 153 201 L289 201 Q294 202 293 207 L293 300 Q295 318 287 320 Q278 322 269 320 L171 320 Q160 322 153 317 Q148 311 152 302 Z"
+            fill="#EFE3D2"/>
+      <path d="M155 208 Q153 206 156 204 L286 204 Q291 205 290 209 L290 298 Q292 314 284 316 Q277 318 269 316 L173 316 Q163 318 156 314"
+            stroke-width="2.2" opacity="0.7"/>
+      <path d="M155 220 Q153 245 156 275" stroke-width="1.6" opacity="0.55"/>
+      <path d="M291 230 Q293 260 290 290" stroke-width="1.6" opacity="0.55"/>
+      <path d="M175 316 Q220 318 260 316" stroke-width="1.6" opacity="0.5"/>
+
+      <g id="torso-hatch">
+        <path d="M155 286 Q154 286 158 285 L288 285 Q292 286 291 290 L291 298 Q293 314 285 316 Q277 318 269 316 L173 316 Q163 318 156 314 Q150 308 154 298 Z"
+              fill="url(#hatchEspresso)" stroke="none"/>
+        <path d="M170 295 L185 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M185 295 L200 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M200 295 L215 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M215 295 L230 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M230 295 L245 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M245 295 L260 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M260 295 L275 308" stroke-width="1.4" opacity="0.65"/>
+      </g>
+
+      <g id="chest-panel" style="transform-origin: 222px 249px;">
+        <path d="M182 220 Q180 218 183 217 L261 217 Q265 218 264 222 L264 278 Q266 281 261 281 L183 281 Q179 280 180 276 Z"
+              fill="#99582A"/>
+        <path d="M183 250 L262 250 L262 278 Q263 280 260 280 L184 280 Q181 279 181 276 Z"
+              fill="url(#hatchMaroon)" stroke="none" opacity="0.55"/>
+
+        <g id="gauge" style="transform-origin: 220px 250px;">
+          <path d="M220 234 Q205 234 207 250 Q209 265 220 264 Q234 264 234 250 Q234 234 220 234 Z"
+                fill="#BB9457"/>
+          <path d="M222 236 Q209 236 211 250 Q213 262 222 262 Q232 262 232 250 Q232 236 222 236"
+                stroke-width="1.5" opacity="0.5"/>
+          <g id="gauge-needle" style="transform-origin: 220px 250px;">
+            <path d="M220 250 L229 244" stroke-width="3.2"/>
+            <path d="M218 252 L227 246" stroke-width="1.4" opacity="0.5"/>
+          </g>
+        </g>
+
+        <g id="buttons">
+          <circle id="btn-left"   cx="198" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+          <circle id="btn-center" cx="220" cy="272" r="3.4" fill="#BB9457" stroke-width="1.8"/>
+          <circle id="btn-right"  cx="242" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+        </g>
+      </g>
+    </g>
+
+
+    <!-- ═════════ HEAD — UPRIGHT (no tilt), confident ═════════ -->
+    <g id="head" style="transform-origin: 220px 200px;">
+
+      <g id="antenna" style="transform-origin: 220px 92px;">
+        <path d="M222 60 Q220 70 223 80 Q221 88 220 94" stroke-width="3.6"/>
+        <path d="M224 62 Q226 72 222 82 Q224 90 222 96" stroke-width="2" opacity="0.55"/>
+        <path d="M220 46 Q210 46 211 56 Q213 64 220 64 Q228 64 229 56 Q230 46 220 46 Z"
+              fill="#BB9457"/>
+        <path id="antenna-spark" d="M216 50 Q218 48 219 51" stroke-width="1.8" opacity="0.7" stroke="#EFE3D2"/>
+      </g>
+
+      <path d="M156 94 Q154 92 156 90 Q160 88 165 89 L285 89 Q292 88 293 94 Q294 100 293 106 L293 184 Q294 190 288 191 Q280 192 270 191 L172 191 Q162 192 157 188 Q154 184 156 178 Z"
+            fill="#EFE3D2"/>
+      <path d="M162 96 Q160 94 163 92 L283 91 Q289 92 290 97 L290 183 Q291 188 286 188 L172 188 Q162 189 158 184"
+            stroke-width="2.2" opacity="0.7"/>
+      <path d="M157 100 Q156 110 158 120" stroke-width="1.6" opacity="0.55"/>
+      <path d="M292 105 Q293 130 291 160" stroke-width="1.6" opacity="0.55"/>
+      <path d="M170 187 Q200 188 240 187" stroke-width="1.6" opacity="0.5"/>
+
+      <g id="face-panel" style="transform-origin: 222px 132px;">
+        <path d="M172 108 Q170 106 173 104 L269 104 Q273 105 272 110 L272 156 Q273 160 268 160 L174 160 Q170 159 171 154 Z"
+              fill="#99582A"/>
+        <path d="M175 110 Q174 108 176 107 L266 107 Q269 108 268 112 L268 153 Q269 156 265 156 L176 156 Q173 155 174 152"
+              stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <g id="eyes">
+        <g id="eye-left" style="transform-origin: 200px 133px;">
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="#432818"/>
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M196 124 Q199 122 202 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+        <g id="eye-right" style="transform-origin: 242px 133px;">
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="#432818"/>
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M238 124 Q241 122 244 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+      </g>
+
+      <!-- ═════════ MOUTH — REPLACED with slight SMILE curve (F6 confident) ═════════ -->
+      <g id="mouth" style="transform-origin: 221px 174px;">
+        <path d="M199 169 Q221 186 243 169" stroke="#6F1D1B" stroke-width="3.6" fill="none"/>
+        <path d="M202 170 Q221 184 240 170" stroke="#BB9457" stroke-width="1.4" fill="none" opacity="0.6"/>
+      </g>
+
+      <g id="neck">
+        <path d="M209 192 Q207 191 209 189 L233 189 Q236 190 234 192 L234 200 Q236 202 232 203 L210 203 Q207 202 209 200 Z"
+              fill="#99582A"/>
+        <path d="M211 194 L231 194" stroke-width="1.5" opacity="0.5"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ FRONT ARM — REDRAWN, relaxed hang at left side · no prop ═════════ -->
+    <g id="arm-front" style="transform-origin: 155px 215px;">
+      <path d="M155 218 Q143 240 136 265 Q132 288 138 305" stroke-width="4.4"/>
+      <path d="M157 220 Q145 242 138 267 Q134 290 140 307" stroke-width="1.6" opacity="0.5"/>
+      <path d="M156 224 Q144 246 138 268" stroke-width="1.4" opacity="0.5"/>
+      <path d="M152 214 Q147 213 148 220 Q150 226 156 224 Q161 222 159 216 Q158 213 152 214 Z"
+            fill="#99582A"/>
+      <path d="M138 306 Q126 305 126 316 Q127 325 138 325 Q149 325 150 316 Q150 306 138 306 Z"
+            fill="#99582A"/>
+      <path d="M130 316 Q138 314 146 316" stroke-width="1.2" opacity="0.5" fill="none"/>
+    </g>
+
+  </g>
+  <!-- /robot -->
+
+</svg>

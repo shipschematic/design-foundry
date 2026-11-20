@@ -1,0 +1,396 @@
+@import "./themes.generated.css";
+
+:root {
+  /* Legacy aliases. New code should use the semantic vars from themes.generated.css. */
+  --brand-harvest: var(--accent);
+  --brand-espresso: var(--surface);
+  --brand-rust: var(--border);
+  --brand-maroon: var(--cta);
+  --brand-maroon-hover: var(--cta-hover);
+  --brand-wheat: var(--text);
+  --brand-ivory: var(--text-bright);
+  --brand-ink: var(--ink);
+  --brand-bg: var(--surface);
+  --brand-surface: var(--surface-bottom);
+  --brand-cta: var(--cta);
+
+  --brand-color-primary: var(--accent);
+  --brand-color-secondary: var(--surface);
+  --brand-color-accent: var(--cta);
+  --brand-color-surface: var(--text);
+  --brand-color-text: var(--ink);
+
+  --color-bg: var(--surface);
+  --color-surface: var(--surface-bottom);
+  --color-text: var(--text);
+  --color-muted: var(--accent);
+  --color-border: var(--border);
+  --color-primary: var(--accent);
+  --color-secondary: var(--surface-bottom);
+  --color-accent: var(--cta);
+  --color-harvest: var(--accent);
+  --color-espresso: var(--surface);
+  --color-rust: var(--border);
+  --color-maroon: var(--cta);
+  --color-wheat: var(--text);
+  --color-ink: var(--text);
+  --color-panel: var(--surface-bottom);
+  --color-track: var(--track);
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-ui);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.demo {
+  width: 100%;
+  max-width: 960px;
+  padding: 64px 40px;
+  position: relative;
+}
+
+.title {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 64px;
+  letter-spacing: -0.03em;
+  font-family: var(--font-serif);
+  color: var(--brand-harvest);
+  line-height: 1.1;
+}
+
+.context-window {
+  background: linear-gradient(
+    180deg,
+    var(--card-top) 0%,
+    var(--card-bottom) 100%
+  );
+  border: 1px solid var(--brand-rust);
+  border-radius: 20px;
+  padding: 24px 28px 28px;
+  margin-bottom: 48px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  color: var(--brand-wheat);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+#percentage {
+  color: var(--brand-harvest);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.bar-track {
+  display: flex;
+  height: 64px;
+  background: var(--color-track);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.segment {
+  height: 100%;
+  width: 0%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-wheat);
+  white-space: nowrap;
+  overflow: hidden;
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.6),
+    0 0 8px color-mix(in srgb, var(--text) 10%, transparent);
+  letter-spacing: 0.02em;
+}
+
+.annotations {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 200px;
+}
+
+.annotation {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(12px);
+  padding: 4px 0;
+}
+
+.annotation-pill {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--brand-ink);
+  white-space: nowrap;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 color-mix(in srgb, var(--text) 20%, transparent);
+  letter-spacing: 0.01em;
+}
+
+.annotation-text {
+  font-size: 1.12rem;
+  color: var(--brand-wheat);
+  line-height: 1.5;
+}
+
+.annotation-text strong {
+  color: var(--brand-harvest);
+  font-weight: 700;
+}
+
+.final-x {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.x-mark {
+  width: 110px;
+  height: 110px;
+  position: relative;
+}
+
+.x-mark::before,
+.x-mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  height: 14px;
+  background: var(--color-maroon);
+  border-radius: 8px;
+}
+
+.x-mark::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.x-mark::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 40px 80px;
+}
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.dashboard-title {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--brand-harvest);
+  margin: 0 0 12px;
+}
+.dashboard-subtitle {
+  color: var(--brand-wheat);
+  opacity: 0.9;
+  margin: 0;
+}
+.brand-switch {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-bottom) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.brand-option {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.brand-option.active {
+  background: linear-gradient(90deg, var(--accent), var(--border));
+  color: var(--on-accent);
+}
+.brand-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+html[data-capture="1"] .brand-switch,
+html[data-capture="1"] .back {
+  display: none;
+}
+html[data-capture="1"] .view {
+  width: 100%;
+}
+html[data-capture="1"] .app {
+  width: 100%;
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: linear-gradient(
+    180deg,
+    var(--card-top) 0%,
+    var(--card-bottom) 100%
+  );
+  border: 1px solid var(--brand-rust);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  margin: 0;
+  color: var(--brand-wheat);
+}
+.card-desc {
+  margin: 0;
+  color: var(--brand-wheat);
+  opacity: 0.9;
+  line-height: 1.6;
+}
+.card-status {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.card-btn {
+  align-self: flex-start;
+  background: var(--brand-harvest);
+  color: var(--brand-ink);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.view {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px;
+}
+.back {
+  background: transparent;
+  border: 1px solid var(--brand-rust);
+  color: var(--brand-wheat);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+
+.demo-category {
+  margin-bottom: 24px;
+}
+
+.demo-grid-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 8px;
+}
+
+.card-compact {
+  padding: 0.6rem 0.8rem;
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card-compact .card-title {
+  font-size: 0.98rem;
+  margin: 0;
+}
+
+.card-soon {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.cat-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.cat-tab {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  background: transparent;
+  color: var(--brand-wheat);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cat-tab.active {
+  background: linear-gradient(90deg, var(--brand-harvest), var(--brand-rust));
+  color: var(--brand-bg);
+  border-color: transparent;
+}

@@ -1,0 +1,483 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — ANIMATION RIG v1.0  ·  VARIANT A9: WHITEBOARDING
+  ═══════════════════════════════════════════════════════════════════════════════
+
+  POSE VARIANT: A9 — Whiteboarding
+    Holds marker, points at board. Strategy / framework breakdowns.
+    Delta from A1 (Filming):
+      • #camera-prop + #arm-front REMOVED — replaced by marker prop
+      • Added #whiteboard-prop (background whiteboard with framework sketch) — behind robot
+      • Added #marker-prop (marker with cap, held by #arm-front)
+      • #arm-front REDRAWN — left hand reaches forward-UP toward whiteboard (pointing/writing pose)
+      • #head tilt applied — rotated +2° around neck pivot (looking UP at board, opposite of A4-A8)
+      • #arm-back stays neutral (rests at side, holds marker cap optionally)
+
+  BRAND PALETTE
+    Espresso        #432818   outlines · foot fills · eye sockets · marker body · whiteboard frame
+    Harvest Gold    #BB9457   feature fill · antenna bulb · chest gauge · marker cap · board accent
+    Rust Clay       #99582A   mid-warm fill · chest panel · arms · legs · neck · marker grip
+    Deep Maroon     #6F1D1B   shadows · mouth grille · marker tip · board shadow
+    Ivory Porcelain #EFE3D2   body fill · highlights · specks · whiteboard surface
+
+  RIG MAP — top-level groups (z-order back → front)
+  ─────────────────────────────────────────────────────
+    #whiteboard-prop     BACKGROUND — sits behind robot, anchored to ground
+      ├ #board-frame           Espresso wooden frame
+      ├ #board-surface         Ivory Porcelain whiteboard surface
+      ├ #board-framework-sketch  Harvest Gold strategy/framework diagram (boxes + arrows)
+      ├ #board-text            Espresso handwritten labels
+      └ #board-tray            Rust Clay marker tray at bottom of board
+    #ground-shadow       Ground contact shadow (anchored, never animates)
+    #robot               Root group — apply global position / scale here
+      ├ #legs
+      │   ├ #leg-left
+      │   └ #leg-right
+      ├ #feet
+      │   ├ #foot-left
+      │   └ #foot-right
+      ├ #arm-back        Pivot at right shoulder → idle swing (opposite of front arm)
+      ├ #torso           Pivot at hip center → breathing / squash-stretch
+      │   ├ #chest-panel Pivot at gauge center → subtle bob
+      │   │   ├ #gauge   Pivot at needle base → needle sweep
+      │   │   └ #buttons
+      │   └ #torso-hatch (static texture, locks to torso)
+      ├ #head            Pivot at neck base → STATIC TILT +2° (looking UP at board)
+      │   ├ #face-panel  Pivot at head center → slight forward/back
+      │   ├ #eye-left    Pivot at eye center → blink (scaleY 1 → 0.1 → 1)
+      │   ├ #eye-right   Pivot at eye center → blink (synced with eye-left)
+      │   ├ #mouth       Pivot at mouth center → open/close (vertical bars grow)
+      │   └ #antenna     Pivot at antenna base → springy sway
+      └ #arm-front + #marker-prop  Pivot at left shoulder → reaches UP toward board
+          ├ #arm-front (hand grips marker body)
+          └ #marker-prop  Pivot at hand grip → held by #arm-front; subtle bob
+              ├ #marker-body   Marker barrel (Espresso)
+              ├ #marker-cap    Harvest Gold cap (off, in other hand or pocket)
+              ├ #marker-tip    Deep Maroon felt tip (writing contact)
+              └ #marker-grip   Rust Clay grip accent
+
+  ANIMATION NOTES FOR MOTION TEAM
+  ─────────────────────────────────────────────────────
+    Idle loop (3s):
+      • #head       — STATIC tilt +2° (already rotated in markup). Tiny Y bob ±2px only.
+      • #antenna    — springy sway ±3° around (220, 92), 0.5s lag behind head
+      • #arm-back   — counter-swing ±3° around right shoulder, opposite phase to head
+      • #arm-front  — "presenting" motion: small oscillation ±2° around left shoulder every 1.2s
+                     (slow, deliberate — pointing at different parts of the framework)
+      • #marker-prop — follows arm oscillation; tip can leave subtle "ink" dots on board
+      • #gauge      — needle sweep 220→230° every 4s, ease-in-out
+      • #eye-left / #eye-right — quick blink (120ms) every 4s, scaleY 1→0.08→1
+      • #mouth     — subtle open on "explaining" beats (every 2s, brief)
+
+    Wave / greet (one-shot, 1.5s):
+      • #arm-front — raise marker 25° around left shoulder (marker in air, "ta-da"),
+                     hold 200ms, return with ease-out
+
+    Look-at (mouse / cursor):
+      • Disabled by default in A9 (eyes locked to board).
+      • If enabled: #head + #face-panel translate ±2px max
+
+    Squash-stretch on land (one-shot, 600ms):
+      • #robot — scaleY 1.0 → 0.92 → 1.06 → 1.0 around hip center (220, 320)
+      • #ground-shadow — scaleX 1.0 → 1.1 → 0.95 → 1.0 around (220, 402)
+      • #whiteboard-prop — STATIC (does not squash; it's a background element, not parented to robot)
+
+  TECHNICAL NOTES
+  ─────────────────────────────────────────────────────
+    • Each riggable <g> carries: id, transform-origin (CSS attr), and inline comment
+    • Use CSS transform: rotate() / scaleY() with transform-origin set on the group
+    • transform-origin is expressed in SVG user-space px (viewBox = 440×440)
+    • All strokes share stroke="#432818" stroke-linejoin="round" stroke-linecap="round"
+      (inherited from the #robot-root-stroke group)
+    • Hatch patterns live in <defs>; can be globally re-tinted by editing the <pattern> defs
+    • #head uses transform="rotate(2 220 200)" inline to bake the tilt directly into the markup
+    • #whiteboard-prop is drawn FIRST (before #ground-shadow and #robot) so it sits behind everything
+  ═══════════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <!-- Dense cross-hatch patterns for sketchy pencil shading -->
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+
+  <!-- ═════════ WHITEBOARD PROP (background element, drawn first) ═════════
+       Sits behind the robot, anchored to ground (does NOT move with robot).
+       Framework sketch already on board — strategy diagram with boxes + arrows + labels.
+       Position: upper-right area of canvas, partially visible behind robot's head/shoulder. -->
+  <g id="whiteboard-prop">
+
+    <!-- Board frame (Espresso) — wooden border around whiteboard -->
+    <g id="board-frame">
+      <path d="M278 28 Q274 26 280 24 L420 24 Q426 26 422 28 L422 220 Q426 222 420 222 L280 222 Q274 222 278 220 Z"
+            fill="#432818"/>
+      <!-- 2nd-pass outline (sketchy) -->
+      <path d="M281 30 Q277 28 282 27 L419 27 Q423 28 420 30 L420 218 Q423 220 419 220 L282 220 Q278 219 281 218"
+            stroke="#432818" stroke-width="1.6" opacity="0.5" fill="none"/>
+      <!-- frame corner details (sketchy incomplete strokes) -->
+      <path d="M280 32 Q280 120 280 218" stroke="#432818" stroke-width="1.4" opacity="0.55" fill="none"/>
+      <path d="M420 35 Q420 120 420 215" stroke="#432818" stroke-width="1.4" opacity="0.55" fill="none"/>
+    </g>
+
+    <!-- Board surface (Ivory Porcelain) — whiteboard canvas -->
+    <g id="board-surface">
+      <path d="M288 36 Q285 34 290 33 L412 33 Q416 34 414 36 L414 210 Q416 212 412 212 L290 212 Q286 211 288 209 Z"
+            fill="#EFE3D2"/>
+      <!-- subtle surface shadow at top (Maroon hatch) -->
+      <path d="M288 36 Q285 34 290 33 L412 33 Q416 34 414 36 L414 42 Q350 40 288 42 Z"
+              fill="url(#hatchMaroon)" stroke="none" opacity="0.15"/>
+      <!-- 2nd-pass outline (sketchy) -->
+      <path d="M290 38 Q287 36 291 35 L411 35 Q414 36 412 38 L412 208 Q414 210 411 210 L291 210 Q288 209 290 208"
+            stroke="#432818" stroke-width="1.2" opacity="0.5" fill="none"/>
+    </g>
+
+    <!-- Framework sketch on board (Harvest Gold) — strategy diagram with boxes + arrows -->
+    <g id="board-framework-sketch" stroke="#BB9457" fill="none" stroke-linecap="round">
+
+      <!-- Title at top of board (bigger Harvest Gold strokes) -->
+      <path d="M298 48 L358 48" stroke-width="2.4"/>
+      <path d="M298 53 L340 53" stroke-width="1.6"/>
+
+      <!-- Box 1 (top-left of diagram) — "INPUT" -->
+      <path d="M298 70 L328 70 L328 88 L298 88 Z" stroke-width="2"/>
+      <!-- box label lines inside -->
+      <path d="M303 76 L323 76" stroke-width="1.4"/>
+      <path d="M303 81 L318 81" stroke-width="1.4"/>
+
+      <!-- Arrow from Box 1 → Box 2 (right) -->
+      <path d="M328 79 L348 79" stroke-width="2"/>
+      <!-- arrowhead -->
+      <path d="M344 76 L348 79 L344 82" stroke-width="1.6"/>
+
+      <!-- Box 2 (top-right of diagram) — "PROCESS" -->
+      <path d="M348 70 L388 70 L388 88 L348 88 Z" stroke-width="2"/>
+      <path d="M353 76 L383 76" stroke-width="1.4"/>
+      <path d="M353 81 L378 81" stroke-width="1.4"/>
+
+      <!-- Arrow from Box 2 → Box 3 (down) -->
+      <path d="M368 88 L368 108" stroke-width="2"/>
+      <path d="M365 104 L368 108 L371 104" stroke-width="1.6"/>
+
+      <!-- Box 3 (bottom-right of diagram) — "OUTPUT" -->
+      <path d="M348 108 L388 108 L388 126 L348 126 Z" stroke-width="2"/>
+      <path d="M353 114 L383 114" stroke-width="1.4"/>
+      <path d="M353 119 L378 119" stroke-width="1.4"/>
+
+      <!-- Arrow from Box 3 → Box 4 (left) -->
+      <path d="M348 117 L328 117" stroke-width="2"/>
+      <path d="M332 114 L328 117 L332 120" stroke-width="1.6"/>
+
+      <!-- Box 4 (bottom-left of diagram) — "FEEDBACK" -->
+      <path d="M298 108 L328 108 L328 126 L298 126 Z" stroke-width="2"/>
+      <path d="M303 114 L323 114" stroke-width="1.4"/>
+      <path d="M303 119 L318 119" stroke-width="1.4"/>
+
+      <!-- Feedback loop arrow (Box 4 → Box 1, curved up-left side) -->
+      <path d="M298 108 Q288 100 290 88 Q292 78 298 75" stroke-width="1.8" opacity="0.85"/>
+      <path d="M295 78 L298 75 L301 78" stroke-width="1.4" opacity="0.85"/>
+
+      <!-- Highlight circle around Box 2 (currently being pointed at) -->
+      <ellipse cx="368" cy="79" rx="26" ry="16" stroke-width="2.2" opacity="0.9" stroke-dasharray="3 2"/>
+
+      <!-- Bullet points below diagram (3 short lines) -->
+      <path d="M298 145 L308 145" stroke-width="1.8"/>
+      <path d="M312 145 L388 145" stroke-width="1.4"/>
+      <path d="M298 153 L308 153" stroke-width="1.8"/>
+      <path d="M312 153 L380 153" stroke-width="1.4"/>
+      <path d="M298 161 L308 161" stroke-width="1.8"/>
+      <path d="M312 161 L385 161" stroke-width="1.4"/>
+
+      <!-- Small note in bottom-right (Espresso annotation) -->
+      <path d="M360 195 L408 195" stroke="#432818" stroke-width="1.4" opacity="0.7"/>
+      <path d="M360 200 L400 200" stroke="#432818" stroke-width="1.4" opacity="0.7"/>
+
+      <!-- Underline accent (Harvest Gold) under title -->
+      <path d="M298 58 L320 58" stroke-width="2"/>
+    </g>
+
+    <!-- Board text labels (Espresso) — handwritten-style annotations -->
+    <g id="board-text" stroke="#432818" fill="none" stroke-linecap="round">
+      <!-- tiny circles at bullet points -->
+      <circle cx="298" cy="145" r="1.4" fill="#432818" stroke="none"/>
+      <circle cx="298" cy="153" r="1.4" fill="#432818" stroke="none"/>
+      <circle cx="298" cy="161" r="1.4" fill="#432818" stroke="none"/>
+      <!-- "v2.0" version tag bottom-right -->
+      <path d="M403 205 L408 205" stroke-width="1.3" opacity="0.7"/>
+    </g>
+
+    <!-- Marker tray (Rust Clay) — at bottom of board frame -->
+    <g id="board-tray">
+      <path d="M286 222 L414 222 L414 228 L286 228 Z"
+            fill="#99582A" stroke="none"/>
+      <path d="M288 224 L412 224" stroke="#432818" stroke-width="1.2" opacity="0.5"/>
+      <!-- markers resting on tray (2 small markers, Espresso + Maroon) -->
+      <rect x="296" y="219" width="14" height="3" rx="1" fill="#432818" stroke="none"/>
+      <rect x="312" y="219" width="14" height="3" rx="1" fill="#6F1D1B" stroke="none"/>
+      <!-- eraser resting on tray (Ivory Porcelain) -->
+      <rect x="396" y="219" width="14" height="3" rx="1" fill="#EFE3D2" stroke="none"/>
+    </g>
+
+  </g>
+  <!-- /whiteboard-prop -->
+
+
+  <!-- ═════════ GROUND SHADOW ═════════ -->
+  <g id="ground-shadow" style="transform-origin: 220px 402px;">
+    <ellipse cx="220" cy="402" rx="118" ry="9"  fill="#6F1D1B" opacity="0.32"/>
+    <ellipse cx="222" cy="404" rx="108" ry="7"  fill="#6F1D1B" opacity="0.18"/>
+  </g>
+
+
+  <!-- ═════════ ROBOT ROOT ═════════ -->
+  <g id="robot"
+     style="transform-origin: 220px 320px;"
+     fill="none"
+     stroke="#432818"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     stroke-width="4.2">
+
+
+    <!-- ═════════ LEGS ═════════ -->
+    <g id="legs">
+      <g id="leg-left" style="transform-origin: 193px 320px;">
+        <path d="M183 320 Q181 318 184 316 L202 316 Q205 317 204 320 L204 372 Q206 376 202 376 L184 376 Q181 375 182 372 Z"
+              fill="#99582A"/>
+        <path d="M186 322 L186 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+      <g id="leg-right" style="transform-origin: 248px 320px;">
+        <path d="M238 320 Q236 318 239 316 L257 316 Q260 317 259 320 L259 372 Q261 376 257 376 L239 376 Q236 375 237 372 Z"
+              fill="#99582A"/>
+        <path d="M241 322 L241 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ FEET ═════════ -->
+    <g id="feet">
+      <g id="foot-left" style="transform-origin: 193px 378px;">
+        <path d="M170 378 Q160 376 162 384 Q163 392 175 391 L198 391 Q207 392 208 386 Q209 378 200 378 Z"
+              fill="#432818"/>
+        <path d="M173 381 L198 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+      <g id="foot-right" style="transform-origin: 248px 378px;">
+        <path d="M228 378 Q218 376 220 384 Q221 392 233 391 L256 391 Q265 392 266 386 Q267 378 258 378 Z"
+              fill="#432818"/>
+        <path d="M231 381 L256 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ BACK ARM ═════════
+         Restored to A1 idle pose (hanging down-back behind torso). -->
+    <g id="arm-back" style="transform-origin: 290px 215px;">
+      <path d="M287 218 Q302 224 320 236 Q334 246 342 268" stroke-width="4.4"/>
+      <path d="M285 220 Q300 226 318 238 Q332 248 340 270" stroke-width="1.6" opacity="0.5"/>
+      <path d="M290 214 Q296 213 294 220 Q292 226 286 224 Q281 222 283 216 Q284 213 290 214 Z"
+            fill="#99582A"/>
+      <path d="M344 272 Q356 270 354 282 Q352 291 342 290 Q332 290 332 282 Q332 273 344 272 Z"
+            fill="#99582A"/>
+    </g>
+
+
+    <!-- ═════════ TORSO ═════════ -->
+    <g id="torso" style="transform-origin: 220px 320px;">
+      <path d="M152 205 Q149 203 153 201 L289 201 Q294 202 293 207 L293 300 Q295 318 287 320 Q278 322 269 320 L171 320 Q160 322 153 317 Q148 311 152 302 Z"
+            fill="#EFE3D2"/>
+      <path d="M155 208 Q153 206 156 204 L286 204 Q291 205 290 209 L290 298 Q292 314 284 316 Q277 318 269 316 L173 316 Q163 318 156 314"
+            stroke-width="2.2" opacity="0.7"/>
+      <path d="M155 220 Q153 245 156 275" stroke-width="1.6" opacity="0.55"/>
+      <path d="M291 230 Q293 260 290 290" stroke-width="1.6" opacity="0.55"/>
+      <path d="M175 316 Q220 318 260 316" stroke-width="1.6" opacity="0.5"/>
+
+      <g id="torso-hatch">
+        <path d="M155 286 Q154 286 158 285 L288 285 Q292 286 291 290 L291 298 Q293 314 285 316 Q277 318 269 316 L173 316 Q163 318 156 314 Q150 308 154 298 Z"
+              fill="url(#hatchEspresso)" stroke="none"/>
+        <path d="M170 295 L185 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M185 295 L200 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M200 295 L215 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M215 295 L230 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M230 295 L245 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M245 295 L260 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M260 295 L275 308" stroke-width="1.4" opacity="0.65"/>
+      </g>
+
+      <g id="chest-panel" style="transform-origin: 222px 249px;">
+        <path d="M182 220 Q180 218 183 217 L261 217 Q265 218 264 222 L264 278 Q266 281 261 281 L183 281 Q179 280 180 276 Z"
+              fill="#99582A"/>
+        <path d="M183 250 L262 250 L262 278 Q263 280 260 280 L184 280 Q181 279 181 276 Z"
+              fill="url(#hatchMaroon)" stroke="none" opacity="0.55"/>
+
+        <g id="gauge" style="transform-origin: 220px 250px;">
+          <path d="M220 234 Q205 234 207 250 Q209 265 220 264 Q234 264 234 250 Q234 234 220 234 Z"
+                fill="#BB9457"/>
+          <path d="M222 236 Q209 236 211 250 Q213 262 222 262 Q232 262 232 250 Q232 236 222 236"
+                stroke-width="1.5" opacity="0.5"/>
+          <g id="gauge-needle" style="transform-origin: 220px 250px;">
+            <path d="M220 250 L229 244" stroke-width="3.2"/>
+            <path d="M218 252 L227 246" stroke-width="1.4" opacity="0.5"/>
+          </g>
+        </g>
+
+        <g id="buttons">
+          <circle id="btn-left"   cx="198" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+          <circle id="btn-center" cx="220" cy="272" r="3.4" fill="#BB9457" stroke-width="1.8"/>
+          <circle id="btn-right"  cx="242" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+        </g>
+      </g>
+    </g>
+
+
+    <!-- ═════════ HEAD ═════════
+         TILT BAKED IN: rotate(2 220 200) — head tilted UP 2° toward whiteboard
+         (opposite direction from A4-A8 which tilted down). -->
+    <g id="head" style="transform-origin: 220px 200px;" transform="rotate(2 220 200)">
+
+      <g id="antenna" style="transform-origin: 220px 92px;">
+        <path d="M222 60 Q220 70 223 80 Q221 88 220 94" stroke-width="3.6"/>
+        <path d="M224 62 Q226 72 222 82 Q224 90 222 96" stroke-width="2" opacity="0.55"/>
+        <path d="M220 46 Q210 46 211 56 Q213 64 220 64 Q228 64 229 56 Q230 46 220 46 Z"
+              fill="#BB9457"/>
+        <path id="antenna-spark" d="M216 50 Q218 48 219 51" stroke-width="1.8" opacity="0.7" stroke="#EFE3D2"/>
+      </g>
+
+      <path d="M156 94 Q154 92 156 90 Q160 88 165 89 L285 89 Q292 88 293 94 Q294 100 293 106 L293 184 Q294 190 288 191 Q280 192 270 191 L172 191 Q162 192 157 188 Q154 184 156 178 Z"
+            fill="#EFE3D2"/>
+      <path d="M162 96 Q160 94 163 92 L283 91 Q289 92 290 97 L290 183 Q291 188 286 188 L172 188 Q162 189 158 184"
+            stroke-width="2.2" opacity="0.7"/>
+      <path d="M157 100 Q156 110 158 120" stroke-width="1.6" opacity="0.55"/>
+      <path d="M292 105 Q293 130 291 160" stroke-width="1.6" opacity="0.55"/>
+      <path d="M170 187 Q200 188 240 187" stroke-width="1.6" opacity="0.5"/>
+
+      <g id="face-panel" style="transform-origin: 222px 132px;">
+        <path d="M172 108 Q170 106 173 104 L269 104 Q273 105 272 110 L272 156 Q273 160 268 160 L174 160 Q170 159 171 154 Z"
+              fill="#99582A"/>
+        <path d="M175 110 Q174 108 176 107 L266 107 Q269 108 268 112 L268 153 Q269 156 265 156 L176 156 Q173 155 174 152"
+              stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <g id="eyes">
+        <g id="eye-left" style="transform-origin: 200px 133px;">
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="#432818"/>
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M196 124 Q199 122 202 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+        <g id="eye-right" style="transform-origin: 242px 133px;">
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="#432818"/>
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M238 124 Q241 122 244 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+      </g>
+
+      <g id="mouth" style="transform-origin: 221px 174px;">
+        <path d="M196 168 Q194 167 196 165 L246 165 Q250 166 249 169 L249 179 Q250 182 246 182 L196 182 Q192 181 193 178 Z"
+              fill="#6F1D1B"/>
+        <g id="mouth-bars">
+          <path d="M204 168 L204 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M214 168 L214 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M224 168 L224 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M234 168 L234 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M244 168 L244 181" stroke="#BB9457" stroke-width="2.2"/>
+        </g>
+      </g>
+
+      <g id="neck">
+        <path d="M209 192 Q207 191 209 189 L233 189 Q236 190 234 192 L234 200 Q236 202 232 203 L210 203 Q207 202 209 200 Z"
+              fill="#99582A"/>
+        <path d="M211 194 L231 194" stroke-width="1.5" opacity="0.5"/>
+      </g>
+    </g>
+
+
+    <!-- ═════════ FRONT ARM (left side) — REDRAWN, reaches FORWARD-UP toward whiteboard ═════════
+         A1: arm reached down-left to (98, 282) to hold camera at hip level.
+         A9: arm reaches UP-RIGHT from shoulder (155, 215) to hand at ~ (200, 130),
+         so marker tip points at the whiteboard content around (240, 100).
+         The arm crosses in front of the chest/face area (presenting gesture). -->
+    <g id="arm-front" style="transform-origin: 155px 215px;">
+      <!-- upper + lower limb (double-pass sketchy) — curves up-right toward board -->
+      <path d="M155 218 Q170 200 185 180 Q195 160 200 135" stroke-width="4.4"/>
+      <path d="M157 220 Q172 202 187 182 Q197 162 202 137" stroke-width="1.6" opacity="0.5"/>
+      <!-- 3rd-pass partial sketch edges -->
+      <path d="M156 224 Q172 206 184 188" stroke-width="1.4" opacity="0.5"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M152 214 Q147 213 148 220 Q150 226 156 224 Q161 222 159 216 Q158 213 152 214 Z"
+            fill="#99582A"/>
+      <!-- hand (grips marker, angled upward) -->
+      <path d="M205 132 Q196 128 192 134 Q188 142 196 146 Q204 148 208 142 Q210 136 205 132 Z"
+            fill="#99582A"/>
+      <!-- finger crease detail -->
+      <path d="M200 137 Q195 138 197 142" stroke-width="1.3" opacity="0.5"/>
+    </g>
+
+
+    <!-- ═════════ MARKER PROP (parented to #arm-front) ═════════
+         Held up at ~ (210, 120), pointing toward the whiteboard.
+         Marker is angled up-right, tip extends toward the board content.
+         "Presenting" state: subtle bob synced with arm oscillation. -->
+    <g id="marker-prop" style="transform-origin: 215px 120px;">
+
+      <!-- Marker body (Espresso) — diagonal barrel, angled up-right -->
+      <g id="marker-body">
+        <path d="M205 132 Q203 130 206 128 L222 116 Q225 114 227 116 Q229 119 226 121 L210 133 Q207 134 205 132 Z"
+              fill="#432818"/>
+        <!-- 2nd-pass outline (sketchy) -->
+        <path d="M207 131 Q205 129 208 128 L222 117 Q224 116 225 118 Q226 119 224 120 L209 132"
+              stroke-width="1.3" opacity="0.5" fill="none"/>
+        <!-- marker body facet line (Gold thin) -->
+        <path d="M210 128 L222 119" stroke="#BB9457" stroke-width="0.9" opacity="0.5"/>
+      </g>
+
+      <!-- Marker grip accent (Rust Clay) — band near where fingers grip -->
+      <g id="marker-grip">
+        <path d="M203 132 Q201 130 204 129 L209 125 Q212 124 213 126 Q214 128 211 129 L206 133 Q204 134 203 132 Z"
+              fill="#99582A" stroke="none"/>
+        <!-- grip ridges (subtle horizontal lines) -->
+        <path d="M205 130 L208 127" stroke="#432818" stroke-width="0.9" opacity="0.6"/>
+        <path d="M207 131 L210 128" stroke="#432818" stroke-width="0.9" opacity="0.6"/>
+      </g>
+
+      <!-- Marker cap (Harvest Gold) — at back end of marker (opposite tip) -->
+      <g id="marker-cap">
+        <path d="M222 116 Q220 114 223 113 L228 108 Q231 107 232 109 Q233 111 230 113 L225 118 Q223 119 222 116 Z"
+              fill="#BB9457" stroke="none"/>
+        <!-- cap top highlight (Ivory speck) -->
+        <path d="M224 110 Q226 109 227 111" stroke="#EFE3D2" stroke-width="1.3" opacity="0.7" fill="none"/>
+      </g>
+
+      <!-- Marker tip (Deep Maroon) — felt tip pointing toward board -->
+      <g id="marker-tip">
+        <!-- tip cone (Maroon) -->
+        <path d="M205 132 L201 137 L199 139 Q197 139 198 137 L202 132 Q204 131 205 132 Z"
+              fill="#6F1D1B" stroke="none"/>
+        <!-- tip point (Espresso thin) — fine tip detail -->
+        <path d="M199 139 L198 141" stroke="#432818" stroke-width="1.4" opacity="0.8"/>
+        <!-- ink dot at contact point (Maroon, hovering near board) -->
+        <circle cx="198" cy="140" r="1.3" fill="#6F1D1B" stroke="none" opacity="0.7"/>
+      </g>
+
+    </g>
+    <!-- /marker-prop -->
+
+  </g>
+  <!-- /robot -->
+
+</svg>

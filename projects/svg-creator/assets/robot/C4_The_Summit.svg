@@ -1,0 +1,440 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — ANIMATION RIG v1.0  ·  VARIANT C4: THE SUMMIT
+  ═══════════════════════════════════════════════════════════════════════════════
+
+  POSE VARIANT: C4 — The Summit
+    Robot standing tall at the top, both arms thrown into the sky — the achievement beat.
+    Story beat 4 (the payoff for C3's climb).
+    Delta from A1 (Filming):
+      • #camera-prop REMOVED — both hands are open and empty, raised in victory
+      • #arm-front REDRAWN — raised ~60° around the left shoulder (155, 215), limb reaches UP and
+        slightly OUT to an open hand at ~(124, 96); fist REPLACED by a spread-finger hand
+      • #arm-back REDRAWN — mirrored raise ~60° around the right shoulder (290, 215), open hand at
+        ~(320, 96). Both arms are now raised, which is the whole point of the beat
+      • #torso STANDING TALL baked — transform="scaleY(1.02)" around the hip pivot (220, 320):
+        the inverse of C2's slump, chest lifts ~2px, no path edits
+      • #head LIFT baked — transform="translate(0 -3) rotate(-4 220 200)": chin up, gaze to the sky
+      • #antenna-spark UPGRADED — stroke-width 2.4, opacity 0.95 (was 1.8 / 0.7) and now PULSES
+      • #summit-spark ADDED — Harvest Gold ray burst + Ivory specks around the antenna bulb, drawn
+        last inside #robot and carrying the SAME baked transform as #head so it tracks the tilt
+      • #legs / #feet verbatim from A1 — planted, weight centred, both feet flat on the summit
+
+  BRAND PALETTE
+    Espresso        #432818   outlines · foot fills · eye sockets
+    Harvest Gold    #BB9457   feature fill · antenna bulb · chest gauge · summit-spark rays
+    Rust Clay       #99582A   mid-warm fill · chest panel · arms · legs · neck · open hands
+    Deep Maroon     #6F1D1B   shadows · mouth grille · buttons
+    Ivory Porcelain #EFE3D2   body fill · highlights · specks · antenna-spark flare · spark cores
+
+  RIG MAP — top-level groups (z-order back → front)
+  ─────────────────────────────────────────────────────
+    #ground-shadow       Ground contact shadow (anchored, never animates)
+    #robot               Root group — apply global position / scale here
+      ├ #legs
+      │   ├ #leg-left
+      │   └ #leg-right
+      ├ #feet
+      │   ├ #foot-left
+      │   └ #foot-right
+      ├ #arm-back        Pivot at right shoulder → REDRAWN, raised ~60° (open hand)
+      ├ #torso           Pivot at hip center → STANDING TALL baked: scaleY(1.02)
+      │   ├ #chest-panel Pivot at gauge center → subtle bob
+      │   │   ├ #gauge   Pivot at needle base → needle sweep (full-scale swing on this beat)
+      │   │   └ #buttons
+      │   └ #torso-hatch (static texture, locks to torso)
+      ├ #head            Pivot at neck base → LIFT baked: translate(0 -3) rotate(-4 220 200)
+      │   ├ #face-panel  Pivot at head center → slight forward/back
+      │   ├ #eye-left    Pivot at eye center → blink (scaleY 1 → 0.1 → 1)
+      │   ├ #eye-right   Pivot at eye center → blink (synced with eye-left)
+      │   ├ #mouth       Pivot at mouth center → open wide (cheer) via grille-bar scaleY
+      │   └ #antenna     Pivot at antenna base → springy sway ±6° (excited)
+      │       └ #antenna-spark  PULSES opacity 0.35 → 1.0 → 0.35 every 1.2s (achievement glow)
+      ├ #arm-front       Pivot at left shoulder → REDRAWN, raised ~60° (open hand)
+      │   ├ #arm-front (limb, redrawn — shoulder → elbow → wrist straight up)
+      │   └ #hand-open   Spread fingers + thumb, victory hand at ~(124, 96)
+      └ #summit-spark    Ray burst around the bulb — shares #head's baked transform, z: front
+
+  ANIMATION NOTES FOR MOTION TEAM
+  ─────────────────────────────────────────────────────
+    Beat entry (one-shot, 600ms):
+      • #arm-front / #arm-back — swing up from the sides to the baked 60° raises, ease-out, with a
+        40ms offset between them (not perfectly symmetrical — feels more human)
+      • #robot — translateY 0 → -6 → 0 (a small hop on arrival at the summit)
+      • #summit-spark — scale 0.6 → 1.0 with opacity 0 → 1, timed to the arms' peak
+
+    Idle loop (2.4s — triumphant, faster than the A1 idle):
+      • #arm-front / #arm-back — ±4° wave around their shoulder pivots, IN PHASE (both sway right)
+      • #head — STATIC lift baked; bob ±3px, tilt ±2° (looking around at the view)
+      • #antenna — springy sway ±6° around (220, 92), 0.3s lag (very bouncy)
+      • #antenna-spark — pulse opacity 0.35 → 1.0 → 0.35 every 1.2s, synced with #summit-spark
+      • #summit-spark — pulse opacity 0.3 → 0.95 → 0.3 and scale 1.0 → 1.06 → 1.0 every 1.2s,
+        same clock as #antenna-spark (the bulb is the source, the rays are the spill)
+      • #torso — proud breathing: scaleY 1.02 → 1.035 → 1.02 every 2.4s
+      • #gauge — needle sweeps the full dial 200 → 270° every 2.4s, ease-in-out (redline celebration)
+      • #eye-left / #eye-right — quick blink (120ms) every 4s
+      • #mouth — held open for the cheer: grille bars scaleY 1.0 → 1.4, ±1px wobble
+
+    Wave / greet (one-shot, 1.5s):
+      • #arm-front — raise another 10° and shake (the "we did it!" wave), then settle back
+
+    Look-at (mouse / cursor):
+      • #face-panel + #eye-left + #eye-right — translate ±5px toward target (surveying the view)
+
+    Squash-stretch on land (one-shot, 600ms):
+      • #robot — scaleY 1.0 → 0.92 → 1.06 → 1.0 around hip center (220, 320)
+      • #ground-shadow — scaleX 1.0 → 1.1 → 0.95 → 1.0 around (220, 402)
+
+  TECHNICAL NOTES
+  ─────────────────────────────────────────────────────
+    • Each riggable <g> carries: id, transform-origin (CSS attr), and inline comment
+    • Use CSS transform: rotate() / scaleY() with transform-origin set on the group
+    • transform-origin is expressed in SVG user-space px (viewBox = 440×440)
+    • All strokes share stroke="#432818" stroke-linejoin="round" stroke-linecap="round"
+      (inherited from the #robot-root-stroke group)
+    • Hatch patterns live in <defs>; can be globally re-tinted by editing the <pattern> defs
+    • Both arms are redrawn (path data differs from A1); shoulder joints keep A1's exact shapes so
+      the pivot points (155, 215) and (290, 215) are unchanged and existing rig code still works
+    • #summit-spark duplicates #head's baked transform ("translate(0 -3) rotate(-4 220 200)")
+      instead of being nested inside #head — it must stay on top of the raised arms, so it is drawn
+      after #arm-front. Animate #head and #summit-spark together if the tilt is ever re-tuned
+    • #antenna-spark is the same path as A1 with stroke-width 2.4 / opacity 0.95 (was 1.8 / 0.7)
+    • Raised-hand extremes: fingertips reach y ≈ 78, widest reach x ≈ 104 → 340 — all inside 440×440
+  ═══════════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <!-- Dense cross-hatch patterns for sketchy pencil shading -->
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+
+  <!-- ═════════ GROUND SHADOW ═════════
+       Anchored to ground; never translates.
+       Squash-stretch on land: animate rx (118 → 130 → 110 → 118). -->
+  <g id="ground-shadow" style="transform-origin: 220px 402px;">
+    <ellipse cx="220" cy="402" rx="118" ry="9"  fill="#6F1D1B" opacity="0.32"/>
+    <ellipse cx="222" cy="404" rx="108" ry="7"  fill="#6F1D1B" opacity="0.18"/>
+  </g>
+
+
+  <!-- ═════════ ROBOT ROOT ═════════
+       Apply global position / scale / squash-stretch here.
+       Pivot at hip center (220, 320) — center of mass. -->
+  <g id="robot"
+     style="transform-origin: 220px 320px;"
+     fill="none"
+     stroke="#432818"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     stroke-width="4.2">
+
+
+    <!-- ═════════ LEGS (z: back, drawn before torso) ═════════
+         Subtle idle sway: alternate ±1° rotation around hip (200 / 245, 320). -->
+    <g id="legs">
+
+      <!-- Left leg — pivot at hip joint -->
+      <g id="leg-left" style="transform-origin: 193px 320px;">
+        <path d="M183 320 Q181 318 184 316 L202 316 Q205 317 204 320 L204 372 Q206 376 202 376 L184 376 Q181 375 182 372 Z"
+              fill="#99582A"/>
+        <path d="M186 322 L186 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <!-- Right leg — pivot at hip joint -->
+      <g id="leg-right" style="transform-origin: 248px 320px;">
+        <path d="M238 320 Q236 318 239 316 L257 316 Q260 317 259 320 L259 372 Q261 376 257 376 L239 376 Q236 375 237 372 Z"
+              fill="#99582A"/>
+        <path d="M241 322 L241 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+    </g>
+
+
+    <!-- ═════════ FEET ═════════
+         Follow #legs; slight lift on tip-toe poses.
+         Each foot pivots at its ankle (where leg meets foot). -->
+    <g id="feet">
+
+      <!-- Left foot — pivot at ankle -->
+      <g id="foot-left" style="transform-origin: 193px 378px;">
+        <path d="M170 378 Q160 376 162 384 Q163 392 175 391 L198 391 Q207 392 208 386 Q209 378 200 378 Z"
+              fill="#432818"/>
+        <path d="M173 381 L198 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+
+      <!-- Right foot — pivot at ankle -->
+      <g id="foot-right" style="transform-origin: 248px 378px;">
+        <path d="M228 378 Q218 376 220 384 Q221 392 233 391 L256 391 Q265 392 266 386 Q267 378 258 378 Z"
+              fill="#432818"/>
+        <path d="M231 381 L256 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+
+    </g>
+
+
+    <!-- ═════════ BACK ARM (right side, behind torso) ═════════
+         C4: REDRAWN — raised ~60° around the right shoulder, open hand at ~(320, 96).
+         Drawn BEFORE torso so it sits behind. -->
+    <g id="arm-back" style="transform-origin: 290px 215px;">
+      <!-- upper + lower limb (double-pass) — raised ~60°, reaches UP and slightly OUT -->
+      <path d="M290 216 Q299 186 307 152 Q313 122 318 100" stroke-width="4.4"/>
+      <path d="M288 218 Q297 188 305 154 Q311 124 316 102" stroke-width="1.6" opacity="0.5"/>
+      <!-- 3rd-pass partial sketch edge on the inner side of the limb -->
+      <path d="M293 214 Q301 186 308 156" stroke-width="1.4" opacity="0.5"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M290 214 Q296 213 294 220 Q292 226 286 224 Q281 222 283 216 Q284 213 290 214 Z"
+            fill="#99582A"/>
+      <!-- ═════════ OPEN HAND (right side, victory) ═════════ -->
+      <g id="hand-open-back">
+        <path d="M318 96 Q328 96 330 105 Q330 114 320 115 Q310 115 309 106 Q309 97 318 96 Z"
+              fill="#99582A"/>
+        <!-- spread fingers (Rust Clay, double-pass on the middle finger) -->
+        <path d="M326 96 L330 82" stroke-width="3.6"/>
+        <path d="M319 94 L319 78" stroke-width="3.6"/>
+        <path d="M312 96 L307 83" stroke-width="3.6"/>
+        <path d="M320 92 L320 80" stroke-width="1.3" opacity="0.5"/>
+        <!-- thumb -->
+        <path d="M330 104 L340 100" stroke-width="3.4"/>
+        <!-- palm crease (Maroon shadow) -->
+        <path d="M313 106 Q319 104 326 107" stroke="#6F1D1B" stroke-width="1.3" opacity="0.55" fill="none"/>
+      </g>
+      <!-- /hand-open-back -->
+    </g>
+    <!-- /arm-back -->
+
+
+    <!-- ═════════ TORSO ═════════
+         C4 DELTA: STANDING TALL baked — scaleY(1.02) around the hips (inverse of C2's slump).
+         Pivot at hip center. Idle: gentle breathing (scaleY 1.0 → 1.015 → 1.0, 4s loop). -->
+    <g id="torso" style="transform-origin: 220px 320px;" transform="scaleY(1.02)">
+
+      <!-- main torso body (Ivory Porcelain fill) -->
+      <path d="M152 205 Q149 203 153 201 L289 201 Q294 202 293 207 L293 300 Q295 318 287 320 Q278 322 269 320 L171 320 Q160 322 153 317 Q148 311 152 302 Z"
+            fill="#EFE3D2"/>
+      <!-- 2nd-pass outline (sketchy double-stroke) -->
+      <path d="M155 208 Q153 206 156 204 L286 204 Q291 205 290 209 L290 298 Q292 314 284 316 Q277 318 269 316 L173 316 Q163 318 156 314"
+            stroke-width="2.2" opacity="0.7"/>
+      <!-- 3rd-pass partial edges (incomplete sketch strokes) -->
+      <path d="M155 220 Q153 245 156 275" stroke-width="1.6" opacity="0.55"/>
+      <path d="M291 230 Q293 260 290 290" stroke-width="1.6" opacity="0.55"/>
+      <path d="M175 316 Q220 318 260 316" stroke-width="1.6" opacity="0.5"/>
+
+      <!-- Lower-torso sketchy hatch shading (static texture, locks to torso) -->
+      <g id="torso-hatch">
+        <path d="M155 286 Q154 286 158 285 L288 285 Q292 286 291 290 L291 298 Q293 314 285 316 Q277 318 269 316 L173 316 Q163 318 156 314 Q150 308 154 298 Z"
+              fill="url(#hatchEspresso)" stroke="none"/>
+        <!-- explicit hand-drawn diagonal hatch lines below chest panel -->
+        <path d="M170 295 L185 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M185 295 L200 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M200 295 L215 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M215 295 L230 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M230 295 L245 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M245 295 L260 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M260 295 L275 308" stroke-width="1.4" opacity="0.65"/>
+      </g>
+
+      <!-- ═════════ CHEST PANEL (child of torso) ═════════
+           Subtle bob relative to torso; pivot at gauge center. -->
+      <g id="chest-panel" style="transform-origin: 222px 249px;">
+        <!-- panel base (Rust Clay) -->
+        <path d="M182 220 Q180 218 183 217 L261 217 Q265 218 264 222 L264 278 Q266 281 261 281 L183 281 Q179 280 180 276 Z"
+              fill="#99582A"/>
+        <!-- hatch shading on lower half of panel -->
+        <path d="M183 250 L262 250 L262 278 Q263 280 260 280 L184 280 Q181 279 181 276 Z"
+              fill="url(#hatchMaroon)" stroke="none" opacity="0.55"/>
+
+        <!-- ═════════ GAUGE (child of chest-panel) ═════════
+             Needle sweeps 0° → 18° → 0° every 4s, ease-in-out. -->
+        <g id="gauge" style="transform-origin: 220px 250px;">
+          <!-- gauge dial (Harvest Gold) -->
+          <path d="M220 234 Q205 234 207 250 Q209 265 220 264 Q234 264 234 250 Q234 234 220 234 Z"
+                fill="#BB9457"/>
+          <path d="M222 236 Q209 236 211 250 Q213 262 222 262 Q232 262 232 250 Q232 236 222 236"
+                stroke-width="1.5" opacity="0.5"/>
+          <!-- gauge needle (animate rotation around 220,250) -->
+          <g id="gauge-needle" style="transform-origin: 220px 250px;">
+            <path d="M220 250 L229 244" stroke-width="3.2"/>
+            <path d="M218 252 L227 246" stroke-width="1.4" opacity="0.5"/>
+          </g>
+        </g>
+
+        <!-- ═════════ BUTTONS (child of chest-panel) ═════════
+             Status lights — can pulse opacity 0.6 → 1.0 → 0.6 with staggered timing. -->
+        <g id="buttons">
+          <circle id="btn-left"   cx="198" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+          <circle id="btn-center"  cx="220" cy="272" r="3.4" fill="#BB9457" stroke-width="1.8"/>
+          <circle id="btn-right"  cx="242" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+        </g>
+
+      </g>
+      <!-- /chest-panel -->
+
+    </g>
+    <!-- /torso -->
+
+
+    <!-- ═════════ HEAD ═════════
+         C4 DELTA: LIFT baked — translate(0 -3) rotate(-4 220 200): chin up, gaze on the sky.
+         Pivot at neck base (220, 200). Idle bob: translateY ±4px, rotate ±1.5°. -->
+    <g id="head" style="transform-origin: 220px 200px;" transform="translate(0 -3) rotate(-4 220 200)">
+
+      <!-- Antenna — child of head; springs behind head bob.
+           Pivot at antenna base (220, 92); sway ±3°, 0.5s lag after head. -->
+      <g id="antenna" style="transform-origin: 220px 92px;">
+        <!-- wobbly stalk (double-pass) -->
+        <path d="M222 60 Q220 70 223 80 Q221 88 220 94" stroke-width="3.6"/>
+        <path d="M224 62 Q226 72 222 82 Q224 90 222 96" stroke-width="2" opacity="0.55"/>
+        <!-- bulb (Harvest Gold) -->
+        <path d="M220 46 Q210 46 211 56 Q213 64 220 64 Q228 64 229 56 Q230 46 220 46 Z"
+              fill="#BB9457"/>
+        <!-- tiny highlight — C4: upgraded glow, pulses 0.35 → 1.0 → 0.35 every 1.2s -->
+        <path id="antenna-spark" d="M215 48 Q218 45 221 49" stroke-width="2.4" opacity="0.95" stroke="#EFE3D2"/>
+      </g>
+
+      <!-- Head outer shell (Ivory Porcelain) -->
+      <path d="M156 94 Q154 92 156 90 Q160 88 165 89 L285 89 Q292 88 293 94 Q294 100 293 106 L293 184 Q294 190 288 191 Q280 192 270 191 L172 191 Q162 192 157 188 Q154 184 156 178 Z"
+            fill="#EFE3D2"/>
+      <!-- 2nd-pass outline (sketchy double-stroke) -->
+      <path d="M162 96 Q160 94 163 92 L283 91 Q289 92 290 97 L290 183 Q291 188 286 188 L172 188 Q162 189 158 184"
+            stroke-width="2.2" opacity="0.7"/>
+      <!-- 3rd-pass partial edges (sketchy incomplete strokes) -->
+      <path d="M157 100 Q156 110 158 120" stroke-width="1.6" opacity="0.55"/>
+      <path d="M292 105 Q293 130 291 160" stroke-width="1.6" opacity="0.55"/>
+      <path d="M170 187 Q200 188 240 187" stroke-width="1.6" opacity="0.5"/>
+
+      <!-- ═════════ FACE PANEL (child of head) ═════════
+           Slight parallax forward/back when head tilts. Pivot at head center. -->
+      <g id="face-panel" style="transform-origin: 222px 132px;">
+        <!-- inner panel (Rust Clay) -->
+        <path d="M172 108 Q170 106 173 104 L269 104 Q273 105 272 110 L272 156 Q273 160 268 160 L174 160 Q170 159 171 154 Z"
+              fill="#99582A"/>
+        <path d="M175 110 Q174 108 176 107 L266 107 Q269 108 268 112 L268 153 Q269 156 265 156 L176 156 Q173 155 174 152"
+              stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <!-- ═════════ EYES (children of head) ═════════
+           Blink: scaleY 1.0 → 0.08 → 1.0 around eye center, 120ms.
+           Sync left + right. Loop every 4.5s. -->
+      <g id="eyes">
+        <!-- Left eye — pivot at eye center -->
+        <g id="eye-left" style="transform-origin: 200px 133px;">
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="#432818"/>
+          <!-- inner maroon shadow hatch -->
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <!-- highlight speck (offsets with eye) -->
+          <path d="M196 124 Q199 122 202 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+        <!-- Right eye — pivot at eye center -->
+        <g id="eye-right" style="transform-origin: 242px 133px;">
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="#432818"/>
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M238 124 Q241 122 244 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+      </g>
+
+      <!-- ═════════ MOUTH (child of head) ═════════
+           "Talk" animation: vertical grille bars translateY ±1.5px + scaleY 1.0 → 1.3.
+           Sync with VO waveform if available. -->
+      <g id="mouth" style="transform-origin: 221px 174px;">
+        <!-- mouth grille base (Deep Maroon) -->
+        <path d="M196 168 Q194 167 196 165 L246 165 Q250 166 249 169 L249 179 Q250 182 246 182 L196 182 Q192 181 193 178 Z"
+              fill="#6F1D1B"/>
+        <!-- vertical grille bars (Harvest Gold) — animate scaleY individually for "talk" -->
+        <g id="mouth-bars">
+          <path d="M204 168 L204 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M214 168 L214 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M224 168 L224 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M234 168 L234 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M244 168 L244 181" stroke="#BB9457" stroke-width="2.2"/>
+        </g>
+      </g>
+
+      <!-- Neck (Rust Clay) — static connector between head and torso -->
+      <g id="neck">
+        <path d="M209 192 Q207 191 209 189 L233 189 Q236 190 234 192 L234 200 Q236 202 232 203 L210 203 Q207 202 209 200 Z"
+              fill="#99582A"/>
+        <path d="M211 194 L231 194" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+    </g>
+    <!-- /head -->
+
+
+    <!-- ═════════ FRONT ARM (left side, in front of torso) ═════════
+         C4: REDRAWN — raised ~60° around the left shoulder, open hand at ~(124, 96).
+         Victory wave: another 10° around left shoulder (155, 215). -->
+    <g id="arm-front" style="transform-origin: 155px 215px;">
+      <!-- upper + lower limb (double-pass) — raised ~60°, reaches UP and slightly OUT -->
+      <path d="M155 216 Q146 186 138 152 Q132 122 127 100" stroke-width="4.4"/>
+      <path d="M157 218 Q148 188 140 154 Q134 124 129 102" stroke-width="1.6" opacity="0.5"/>
+      <!-- 3rd-pass partial sketch edge on the inner side of the limb -->
+      <path d="M152 214 Q144 186 137 156" stroke-width="1.4" opacity="0.5"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M152 214 Q147 213 148 220 Q150 226 156 224 Q161 222 159 216 Q158 213 152 214 Z"
+            fill="#99582A"/>
+      <!-- ═════════ OPEN HAND (left side, victory) ═════════ -->
+      <g id="hand-open-front">
+        <path d="M127 96 Q117 96 115 105 Q115 114 125 115 Q135 115 136 106 Q136 97 127 96 Z"
+              fill="#99582A"/>
+        <!-- spread fingers (Rust Clay, double-pass on the middle finger) -->
+        <path d="M119 96 L115 82" stroke-width="3.6"/>
+        <path d="M126 94 L126 78" stroke-width="3.6"/>
+        <path d="M133 96 L138 83" stroke-width="3.6"/>
+        <path d="M128 92 L128 80" stroke-width="1.3" opacity="0.5"/>
+        <!-- thumb -->
+        <path d="M115 104 L105 100" stroke-width="3.4"/>
+        <!-- palm crease (Maroon shadow) -->
+        <path d="M119 107 Q126 104 133 106" stroke="#6F1D1B" stroke-width="1.3" opacity="0.55" fill="none"/>
+      </g>
+      <!-- /hand-open-front -->
+    </g>
+    <!-- /arm-front -->
+
+
+    <!-- ═════════ SUMMIT SPARK (achievement flourish around the antenna bulb) ═════════
+         Drawn LAST inside #robot so the rays sit in front of the raised arms.
+         Carries #head's baked transform so the burst tracks the tipped-back bulb.
+         Pulse opacity 0.3 → 0.95 → 0.3 every 1.2s, synced with #antenna-spark. -->
+    <g id="summit-spark" style="transform-origin: 220px 55px;"
+       transform="translate(0 -3) rotate(-4 220 200)"
+       stroke="#BB9457" fill="none" stroke-linecap="round">
+      <!-- faint containment ring (Harvest Gold, sketchy) -->
+      <circle cx="220" cy="55" r="27" stroke-width="1.4" opacity="0.35"/>
+      <!-- rays fanning up + out only (never down through the head shell) -->
+      <path d="M220 24 L220 34" stroke-width="2.2" opacity="0.85"/>
+      <path d="M196 32 L202 41" stroke-width="2" opacity="0.75"/>
+      <path d="M244 32 L238 41" stroke-width="2" opacity="0.75"/>
+      <path d="M186 52 L196 52" stroke-width="1.8" opacity="0.6"/>
+      <path d="M254 52 L244 52" stroke-width="1.8" opacity="0.6"/>
+      <!-- 2nd-pass sketchy ray echoes -->
+      <path d="M222 26 L222 33" stroke-width="1.2" opacity="0.5"/>
+      <path d="M242 34 L237 42" stroke-width="1.2" opacity="0.45"/>
+      <!-- ivory spark cores (brightest points, pulse with the bulb) -->
+      <circle cx="208" cy="44" r="1.8" fill="#EFE3D2" stroke="none" opacity="0.9"/>
+      <circle cx="233" cy="46" r="1.6" fill="#EFE3D2" stroke="none" opacity="0.8"/>
+    </g>
+    <!-- /summit-spark -->
+
+  </g>
+  <!-- /robot -->
+
+</svg>

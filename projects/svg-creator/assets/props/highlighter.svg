@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — PROP LIBRARY v1.0 · HIGHLIGHTER
+  ═══════════════════════════════════════════════════════════════════════════
+
+  PROP: highlighter
+    Story use: emphasis beats, "mark the key line", study / annotation moments.
+
+  BRAND PALETTE (from _brand-design-guidelines.html — use ONLY these five)
+    Espresso        #432818   line art / outline
+    Harvest Gold    #BB9457   feature fill / hero (marker reads on-brand gold)
+    Rust Clay       #99582A   mid warm fill (cap)
+    Deep Maroon     #6F1D1B   shadow / depth (chisel tip)
+    Ivory Porcelain #EFE3D2   highlight (barrel band gleam)
+
+  GRIP / PIVOT
+    #highlighter-prop pivot at (104px, 92px) — barrel midpoint where a robot
+    hand grips the marker like a pen.
+
+  ANIMATION NOTES
+    #hl-tip — optional: small Maroon "ink dot" opacity pulse 0.6 → 1 on mark.
+
+  TECHNICAL NOTES
+    • viewBox 0 0 200 200, prop centered, cap drawn off to the lower side
+    • Espresso line art, sketchy double-pass (main 3.4 + 2nd pass 1.4 opacity 0.5)
+    • fills restricted to the 5-color brand set; 3–4 colors max
+    • hatch patterns shared in <defs>
+  ═══════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <g id="highlighter-prop" style="transform-origin: 104px 92px;"
+     fill="none" stroke="#432818" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+
+    <!-- ── BARREL (Harvest Gold thick marker body) ── -->
+    <g id="hl-barrel">
+      <path d="M74 74 Q72 71 78 70 L150 72 Q157 74 156 80 L156 104 Q156 110 150 110 L78 112 Q72 111 74 106 Z"
+            fill="#BB9457"/>
+      <path d="M78 74 Q76 73 81 72 L148 74 Q153 76 152 81 L152 103" stroke-width="1.4" opacity="0.5"/>
+      <path d="M152 80 Q154 92 152 104" stroke-width="1.3" opacity="0.5"/>
+      <path d="M80 108 L150 108" stroke-width="1.3" opacity="0.5"/>
+      <path d="M104 74 L104 110" stroke-width="1.5" opacity="0.6" stroke="#6F1D1B"/>
+      <path d="M108 74 L108 110" stroke-width="1.5" opacity="0.6" stroke="#6F1D1B"/>
+      <rect x="118" y="82" width="26" height="8" rx="3" fill="#EFE3D2" stroke-width="1.5"/>
+      <path d="M84 78 Q83 90 85 104" stroke-width="1.3" opacity="0.5"/>
+      <path d="M80 78 L96 78 L96 106 L80 106 Z" fill="url(#hatchEspresso)" stroke="none" opacity="0.5"/>
+    </g>
+
+    <!-- ── CHISEL TIP (Deep Maroon, angled left) ── -->
+    <g id="hl-tip">
+      <path d="M74 78 Q68 78 62 84 L52 92 Q49 95 53 98 L62 104 Q68 108 74 106 Z"
+            fill="#6F1D1B"/>
+      <path d="M72 82 Q66 82 60 88 L54 94" stroke-width="1.4" opacity="0.5" stroke="#EFE3D2"/>
+      <path d="M56 90 L60 96" stroke-width="1.6" opacity="0.6" stroke="#EFE3D2"/>
+    </g>
+
+    <!-- ── CAP (Rust Clay, drawn off to the lower side) ── -->
+    <g id="hl-cap">
+      <path d="M88 150 Q84 149 84 154 L84 168 Q84 173 90 173 L132 173 Q138 173 138 167 L138 154 Q138 149 133 150 Z"
+            fill="#99582A"/>
+      <path d="M88 154 Q87 153 90 152 L132 153 Q135 154 135 158" stroke-width="1.4" opacity="0.5"/>
+      <path d="M86 160 L136 160" stroke-width="1.3" opacity="0.5" stroke="#EFE3D2"/>
+      <path d="M92 150 L92 148 M128 150 L128 148" stroke-width="1.4" opacity="0.5"/>
+      <path d="M88 166 L134 166 L134 172 Q134 173 130 173 L92 173 Q88 173 88 169 Z"
+            fill="url(#hatchMaroon)" stroke="none" opacity="0.5"/>
+    </g>
+
+  </g>
+
+</svg>

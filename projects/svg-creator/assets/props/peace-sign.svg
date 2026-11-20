@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — PROP LIBRARY v1.0 · PEACE SIGN
+  ═══════════════════════════════════════════════════════════════════════════
+
+  PROP: peace-sign
+    Story use: victory, peace, playful "V" beats. Standalone hand (no robot arm);
+    mirrored from the #hand-pointing anatomy in B1 (palm + raised fingers + curled set).
+
+  BRAND PALETTE (from _brand-design-guidelines.html — use ONLY these five)
+    Espresso        #432818   line art / outline
+    Harvest Gold    #BB9457   feature fill / hero
+    Rust Clay       #99582A   hand fill (palm + fingers + thumb)
+    Deep Maroon     #6F1D1B   crease + knuckle lines
+    Ivory Porcelain #EFE3D2   highlight specks
+
+  GRIP / PIVOT
+    #peace-sign-prop pivot at (100px, 150px) · the wrist base of the fist;
+    the two raised fingers splay about this point for a light "V" flourish.
+
+  ANIMATION NOTES
+    #ps-v-fingers · optional: alternate ±6° scissor wiggle, 1.2s loop.
+    whole prop · optional: pop scale 0.92 → 1.06 → 1 on appear, spring one-shot.
+
+  TECHNICAL NOTES
+    • viewBox 0 0 200 200, hand centered ~100,100
+    • Rust Clay fills (like B1), Espresso outlines, Maroon creases, Ivory specks
+    • sketchy double-pass (main 3.4 + 2nd pass 1.4 opacity 0.5)
+    • fills restricted to the 5-color brand set; 3–4 colors max
+    • hatch patterns shared in <defs>
+  ═══════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <g id="peace-sign-prop" style="transform-origin: 100px 150px;"
+     fill="none" stroke="#432818" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+
+    <!-- ═════════ V FINGERS (index + middle raised) ═════════ -->
+    <g id="ps-v-fingers" style="transform-origin: 100px 108px;">
+      <!-- index (leans left) -->
+      <path d="M92 108 C90 92 84 68 80 52 C78 44 86 42 89 50 C94 66 100 90 100 106 Z" fill="#99582A"/>
+      <path d="M94 104 C92 90 87 70 84 56" stroke-width="1.3" opacity="0.5" fill="none"/>
+      <!-- middle (leans right) -->
+      <path d="M104 106 C106 90 112 66 116 52 C118 44 126 46 125 54 C122 70 118 92 118 108 Z" fill="#99582A"/>
+      <path d="M107 104 C109 90 113 70 116 58" stroke-width="1.3" opacity="0.5" fill="none"/>
+      <!-- knuckle creases at each base -->
+      <path d="M92 106 C96 104 99 104 101 106" stroke="#6F1D1B" stroke-width="1.3" opacity="0.6" fill="none"/>
+      <path d="M106 106 C110 104 114 104 117 107" stroke="#6F1D1B" stroke-width="1.3" opacity="0.6" fill="none"/>
+      <!-- fingertip ivory highlights -->
+      <path d="M82 52 C84 49 88 50 88 54" stroke="#EFE3D2" stroke-width="1.3" opacity="0.8" fill="none"/>
+      <path d="M117 53 C120 50 124 51 124 55" stroke="#EFE3D2" stroke-width="1.3" opacity="0.8" fill="none"/>
+    </g>
+
+    <!-- ═════════ CURLED (ring + pinky folded, held by the thumb) ═════════ -->
+    <g id="ps-curled">
+      <!-- ring finger folded (knuckle bump) -->
+      <path d="M100 108 C99 112 102 115 106 114 C110 113 112 109 111 106 C107 104 102 105 100 108 Z"
+            fill="#99582A" stroke="none"/>
+      <path d="M101 111 C105 113 109 112 111 109" stroke="#6F1D1B" stroke-width="1.2" opacity="0.55" fill="none"/>
+      <!-- pinky folded (smallest bump) -->
+      <path d="M112 110 C112 114 115 117 119 116 C123 115 125 111 124 108 C120 106 114 107 112 110 Z"
+            fill="#99582A" stroke="none"/>
+      <path d="M113 113 C117 115 121 114 123 111" stroke="#6F1D1B" stroke-width="1.2" opacity="0.55" fill="none"/>
+      <!-- thumb folded across the curled ring + pinky -->
+      <path d="M84 122 C96 118 112 118 122 122 C127 124 126 131 120 132 C108 129 96 129 86 132 C81 131 81 125 84 122 Z"
+            fill="#99582A"/>
+      <path d="M86 123 C98 120 110 120 120 123" stroke-width="1.3" opacity="0.5" fill="none"/>
+      <path d="M90 128 C100 126 110 126 118 128" stroke="#6F1D1B" stroke-width="1.2" opacity="0.5" fill="none"/>
+      <path d="M118 122 C121 122 122 125 121 127" stroke="#EFE3D2" stroke-width="1.2" opacity="0.7" fill="none"/>
+    </g>
+
+    <!-- ═════════ PALM / FIST MASS ═════════ -->
+    <g id="ps-palm">
+      <path d="M72 108 C70 108 68 112 68 120 L68 134 C68 146 76 150 88 149 L118 147 C130 146 136 140 136 130 L136 116 C136 110 132 108 126 108 Z"
+            fill="#99582A"/>
+      <!-- 2nd-pass sketchy outline -->
+      <path d="M74 111 C72 112 71 115 71 121 L71 133 C71 143 78 147 88 146 L116 144 C127 143 133 138 133 129 L133 117"
+            stroke-width="1.4" opacity="0.5" fill="none"/>
+      <!-- 3rd-pass partial edge (left flank) -->
+      <path d="M70 116 C70 128 72 140 80 147" stroke-width="1.4" opacity="0.5" fill="none"/>
+      <!-- maroon shadow pooled along the lower fist -->
+      <path d="M71 138 C82 147 112 147 133 138 L136 130 L136 132 C136 140 130 146 118 147 L88 149 C76 150 68 146 68 134 L68 128 Z"
+            fill="url(#hatchMaroon)" stroke="none" opacity="0.55"/>
+      <!-- wrist crease -->
+      <path d="M78 146 C90 151 112 150 124 145" stroke="#6F1D1B" stroke-width="1.4" opacity="0.6" fill="none"/>
+    </g>
+
+  </g>
+
+</svg>

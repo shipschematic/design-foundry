@@ -1,0 +1,446 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — ANIMATION RIG v1.0  ·  VARIANT C6: THE BLUEPRINT
+  ═══════════════════════════════════════════════════════════════════════════════
+
+  POSE VARIANT: C6 — The Blueprint
+    Robot head down, studying a rolled blueprint held at waist height — the planning beat.
+    Story beat 6 (vision has become a plan).
+    Delta from A1 (Filming):
+      • #camera-prop SWAPPED → #blueprint-prop — a rolled Harvest Gold tube (Rust Clay end cap +
+        spiral, Deep Maroon ribbon band, diagonal hatch along the paper), tilted -18° and gripped
+        at its centre by the existing A1 hand position
+      • #head STUDY TILT baked — transform="translate(0 6) rotate(-6 220 200)": the head sits 6px
+        lower on the neck AND tips toward the work (frame-left). C2 tips INTO the hand on the right;
+        C6 tips toward the object on the left — same device, mirrored intent
+      • #eyes lowered — #eyes carries transform="translate(0 3)" so the pupils drop inside the face
+        panel (the "reading" look) without touching the A1 eye paths
+      • #arm-front KEPT at A1 geometry (limb + shoulder + hand byte-identical) — the grip point
+        (98, 282) is exactly where the roll is centred, so only the comment text changes
+      • #arm-back baked transform="rotate(8 290 215)" — the free hand drifts in and down, steadying
+        the far end of the roll (path geometry untouched)
+      • #torso / #legs / #feet verbatim from A1 — standing still, weight even, nothing but looking
+
+  BRAND PALETTE
+    Espresso        #432818   outlines · foot fills · eye sockets · roll spiral line
+    Harvest Gold    #BB9457   feature fill · antenna bulb · chest gauge · rolled blueprint body
+    Rust Clay       #99582A   mid-warm fill · chest panel · arms · legs · neck · end cap · grip thumb
+    Deep Maroon     #6F1D1B   shadows · mouth grille · buttons · ribbon band · roll shadow hatch
+    Ivory Porcelain #EFE3D2   body fill · highlights · specks · paper edge catch-light
+
+  RIG MAP — top-level groups (z-order back → front)
+  ─────────────────────────────────────────────────────
+    #ground-shadow       Ground contact shadow (anchored, never animates)
+    #robot               Root group — apply global position / scale here
+      ├ #legs
+      │   ├ #leg-left
+      │   └ #leg-right
+      ├ #feet
+      │   ├ #foot-left
+      │   └ #foot-right
+      ├ #arm-back        Pivot at right shoulder → baked rotate(8 290 215), hand steadies the roll
+      ├ #torso           Pivot at hip center → breathing / squash-stretch
+      │   ├ #chest-panel Pivot at gauge center → subtle bob
+      │   │   ├ #gauge   Pivot at needle base → needle sweep (steady, mid-dial: planning)
+      │   │   └ #buttons
+      │   └ #torso-hatch (static texture, locks to torso)
+      ├ #head            Pivot at neck base → STUDY TILT baked: translate(0 6) rotate(-6 220 200)
+      │   ├ #face-panel  Pivot at head center → slight forward/back
+      │   ├ #eyes        Baked translate(0 3) — pupils dropped, reading the roll
+      │   │   ├ #eye-left   Pivot at eye center → slow blink, small X saccades
+      │   │   └ #eye-right  Pivot at eye center → synced with #eye-left
+      │   ├ #mouth       Pivot at mouth center → closed (thinking, no speech)
+      │   └ #antenna     Pivot at antenna base → slow sway ±2° (low, contemplative)
+      └ #blueprint-prop  Pivot at the grip (104, 268) → held by #arm-front; group tilted -18°
+          ├ #blueprint-roll      Harvest Gold tube + 2nd-pass outline + diagonal hatch
+          ├ #blueprint-endcap    Rust Clay end cap + Espresso spiral + Ivory paper catch-light
+          ├ #blueprint-ribbon    Deep Maroon band holding the roll shut
+          └ #blueprint-thumb     Rust Clay gripping thumb drawn OVER the roll (sells the hold)
+
+  ANIMATION NOTES FOR MOTION TEAM
+  ─────────────────────────────────────────────────────
+    Beat entry (one-shot, 500ms):
+      • #head — ease the baked tilt in: translateY 0 → 6 with rotate 0° → -6°, 80ms after the
+        #blueprint-prop rises into frame from below
+
+    Idle loop (4s — contemplative, slower than A1):
+      • #head       — STATIC study tilt baked; micro bob ±2px every 4s, no extra tilt
+      • #eyes       — reading saccades: translateX ±2px in 3 quick steps per loop (scanning the
+                      roll), on top of the baked translate(0 3); slow blink (160ms) every 6s
+      • #antenna    — dull sway ±2° around (220, 92), 0.7s lag (thinking, not alert)
+      • #arm-back   — ±2° around right shoulder (the steadying hand, tiny corrections)
+      • #arm-front  — minimal; the roll is braced against the hip
+      • #blueprint-prop — held-prop bob translateY ±1px every 2s; on the "ah" beat, rotate -18° →
+        -14° once (a small tilt to check the other end)
+      • #gauge      — needle holds 235° with a single 8° twitch per loop (calculating)
+      • #mouth      — closed, bars at rest width
+
+    Focus beat (one-shot, 700ms, optional):
+      • #blueprint-ribbon — opacity pulse 0.8 → 1 → 0.8 while #eyes do one saccade pair
+        (the "that's the problem" moment)
+
+    Look-at (mouse / cursor):
+      • Disabled in C6 (gaze locked to the roll). If enabled, cap at ±2px on #face-panel only.
+
+    Squash-stretch on land (one-shot, 600ms):
+      • #robot — scaleY 1.0 → 0.92 → 1.06 → 1.0 around hip center (220, 320)
+      • #ground-shadow — scaleX 1.0 → 1.1 → 0.95 → 1.0 around (220, 402)
+
+  TECHNICAL NOTES
+  ─────────────────────────────────────────────────────
+    • Each riggable <g> carries: id, transform-origin (CSS attr), and inline comment
+    • Use CSS transform: rotate() / scaleY() with transform-origin set on the group
+    • transform-origin is expressed in SVG user-space px (viewBox = 440×440)
+    • All strokes share stroke="#432818" stroke-linejoin="round" stroke-linecap="round"
+      (inherited from the #robot-root-stroke group)
+    • Hatch patterns live in <defs>; can be globally re-tinted by editing the <pattern> defs
+    • #blueprint-prop is drawn in a local axis-aligned space and rotated once at the group level
+      (transform="rotate(-18 104 268)") — easier to re-scale the roll without redrawing hatch lines
+    • Three baked transforms on this variant: #head translate(0 6) rotate(-6 220 200),
+      #eyes translate(0 3), #arm-back rotate(8 290 215). No path data was edited in #eyes or
+      #arm-back — offsets only, so both still match A1 byte-for-byte
+    • #arm-front keeps A1's exact geometry; only its comment text was re-labelled (grip → blueprint)
+    • Prop extents after the -18° tilt: x ≈ 50 → 162, y ≈ 246 → 292 — inside the 440×440 viewBox
+  ═══════════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <!-- Dense cross-hatch patterns for sketchy pencil shading -->
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+
+  <!-- ═════════ GROUND SHADOW ═════════
+       Anchored to ground; never translates.
+       Squash-stretch on land: animate rx (118 → 130 → 110 → 118). -->
+  <g id="ground-shadow" style="transform-origin: 220px 402px;">
+    <ellipse cx="220" cy="402" rx="118" ry="9"  fill="#6F1D1B" opacity="0.32"/>
+    <ellipse cx="222" cy="404" rx="108" ry="7"  fill="#6F1D1B" opacity="0.18"/>
+  </g>
+
+
+  <!-- ═════════ ROBOT ROOT ═════════
+       Apply global position / scale / squash-stretch here.
+       Pivot at hip center (220, 320) — center of mass. -->
+  <g id="robot"
+     style="transform-origin: 220px 320px;"
+     fill="none"
+     stroke="#432818"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     stroke-width="4.2">
+
+
+    <!-- ═════════ LEGS (z: back, drawn before torso) ═════════
+         Subtle idle sway: alternate ±1° rotation around hip (200 / 245, 320). -->
+    <g id="legs">
+
+      <!-- Left leg — pivot at hip joint -->
+      <g id="leg-left" style="transform-origin: 193px 320px;">
+        <path d="M183 320 Q181 318 184 316 L202 316 Q205 317 204 320 L204 372 Q206 376 202 376 L184 376 Q181 375 182 372 Z"
+              fill="#99582A"/>
+        <path d="M186 322 L186 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <!-- Right leg — pivot at hip joint -->
+      <g id="leg-right" style="transform-origin: 248px 320px;">
+        <path d="M238 320 Q236 318 239 316 L257 316 Q260 317 259 320 L259 372 Q261 376 257 376 L239 376 Q236 375 237 372 Z"
+              fill="#99582A"/>
+        <path d="M241 322 L241 372" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+    </g>
+
+
+    <!-- ═════════ FEET ═════════
+         Follow #legs; slight lift on tip-toe poses.
+         Each foot pivots at its ankle (where leg meets foot). -->
+    <g id="feet">
+
+      <!-- Left foot — pivot at ankle -->
+      <g id="foot-left" style="transform-origin: 193px 378px;">
+        <path d="M170 378 Q160 376 162 384 Q163 392 175 391 L198 391 Q207 392 208 386 Q209 378 200 378 Z"
+              fill="#432818"/>
+        <path d="M173 381 L198 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+
+      <!-- Right foot — pivot at ankle -->
+      <g id="foot-right" style="transform-origin: 248px 378px;">
+        <path d="M228 378 Q218 376 220 384 Q221 392 233 391 L256 391 Q265 392 266 386 Q267 378 258 378 Z"
+              fill="#432818"/>
+        <path d="M231 381 L256 381" stroke-width="1.6" opacity="0.45" stroke="#BB9457"/>
+      </g>
+
+    </g>
+
+
+    <!-- ═════════ BACK ARM (right side, behind torso) ═════════
+         C6: baked rotate(8 290 215) — free hand drifts in to steady the far end.
+         Drawn BEFORE torso so it sits behind. -->
+    <g id="arm-back" style="transform-origin: 290px 215px;" transform="rotate(8 290 215)">
+      <!-- upper + lower limb (double-pass for sketchy feel) -->
+      <path d="M287 218 Q302 224 320 236 Q334 246 342 268" stroke-width="4.4"/>
+      <path d="M285 220 Q300 226 318 238 Q332 248 340 270" stroke-width="1.6" opacity="0.5"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M290 214 Q296 213 294 220 Q292 226 286 224 Q281 222 283 216 Q284 213 290 214 Z"
+            fill="#99582A"/>
+      <!-- hand -->
+      <path d="M344 272 Q356 270 354 282 Q352 291 342 290 Q332 290 332 282 Q332 273 344 272 Z"
+            fill="#99582A"/>
+    </g>
+
+
+    <!-- ═════════ TORSO ═════════
+         Pivot at hip center. Idle: gentle breathing (scaleY 1.0 → 1.015 → 1.0, 4s loop). -->
+    <g id="torso" style="transform-origin: 220px 320px;">
+
+      <!-- main torso body (Ivory Porcelain fill) -->
+      <path d="M152 205 Q149 203 153 201 L289 201 Q294 202 293 207 L293 300 Q295 318 287 320 Q278 322 269 320 L171 320 Q160 322 153 317 Q148 311 152 302 Z"
+            fill="#EFE3D2"/>
+      <!-- 2nd-pass outline (sketchy double-stroke) -->
+      <path d="M155 208 Q153 206 156 204 L286 204 Q291 205 290 209 L290 298 Q292 314 284 316 Q277 318 269 316 L173 316 Q163 318 156 314"
+            stroke-width="2.2" opacity="0.7"/>
+      <!-- 3rd-pass partial edges (incomplete sketch strokes) -->
+      <path d="M155 220 Q153 245 156 275" stroke-width="1.6" opacity="0.55"/>
+      <path d="M291 230 Q293 260 290 290" stroke-width="1.6" opacity="0.55"/>
+      <path d="M175 316 Q220 318 260 316" stroke-width="1.6" opacity="0.5"/>
+
+      <!-- Lower-torso sketchy hatch shading (static texture, locks to torso) -->
+      <g id="torso-hatch">
+        <path d="M155 286 Q154 286 158 285 L288 285 Q292 286 291 290 L291 298 Q293 314 285 316 Q277 318 269 316 L173 316 Q163 318 156 314 Q150 308 154 298 Z"
+              fill="url(#hatchEspresso)" stroke="none"/>
+        <!-- explicit hand-drawn diagonal hatch lines below chest panel -->
+        <path d="M170 295 L185 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M185 295 L200 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M200 295 L215 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M215 295 L230 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M230 295 L245 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M245 295 L260 308" stroke-width="1.4" opacity="0.65"/>
+        <path d="M260 295 L275 308" stroke-width="1.4" opacity="0.65"/>
+      </g>
+
+      <!-- ═════════ CHEST PANEL (child of torso) ═════════
+           Subtle bob relative to torso; pivot at gauge center. -->
+      <g id="chest-panel" style="transform-origin: 222px 249px;">
+        <!-- panel base (Rust Clay) -->
+        <path d="M182 220 Q180 218 183 217 L261 217 Q265 218 264 222 L264 278 Q266 281 261 281 L183 281 Q179 280 180 276 Z"
+              fill="#99582A"/>
+        <!-- hatch shading on lower half of panel -->
+        <path d="M183 250 L262 250 L262 278 Q263 280 260 280 L184 280 Q181 279 181 276 Z"
+              fill="url(#hatchMaroon)" stroke="none" opacity="0.55"/>
+
+        <!-- ═════════ GAUGE (child of chest-panel) ═════════
+             Needle sweeps 0° → 18° → 0° every 4s, ease-in-out. -->
+        <g id="gauge" style="transform-origin: 220px 250px;">
+          <!-- gauge dial (Harvest Gold) -->
+          <path d="M220 234 Q205 234 207 250 Q209 265 220 264 Q234 264 234 250 Q234 234 220 234 Z"
+                fill="#BB9457"/>
+          <path d="M222 236 Q209 236 211 250 Q213 262 222 262 Q232 262 232 250 Q232 236 222 236"
+                stroke-width="1.5" opacity="0.5"/>
+          <!-- gauge needle (animate rotation around 220,250) -->
+          <g id="gauge-needle" style="transform-origin: 220px 250px;">
+            <path d="M220 250 L229 244" stroke-width="3.2"/>
+            <path d="M218 252 L227 246" stroke-width="1.4" opacity="0.5"/>
+          </g>
+        </g>
+
+        <!-- ═════════ BUTTONS (child of chest-panel) ═════════
+             Status lights — can pulse opacity 0.6 → 1.0 → 0.6 with staggered timing. -->
+        <g id="buttons">
+          <circle id="btn-left"   cx="198" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+          <circle id="btn-center"  cx="220" cy="272" r="3.4" fill="#BB9457" stroke-width="1.8"/>
+          <circle id="btn-right"  cx="242" cy="270" r="3.4" fill="#6F1D1B" stroke-width="1.8"/>
+        </g>
+
+      </g>
+      <!-- /chest-panel -->
+
+    </g>
+    <!-- /torso -->
+
+
+    <!-- ═════════ HEAD ═════════
+         C6 DELTA: STUDY TILT baked — translate(0 6) rotate(-6 220 200): sunk + tipped toward the roll.
+         Pivot at neck base (220, 200). Idle bob: translateY ±4px, rotate ±1.5°. -->
+    <g id="head" style="transform-origin: 220px 200px;" transform="translate(0 6) rotate(-6 220 200)">
+
+      <!-- Antenna — child of head; springs behind head bob.
+           Pivot at antenna base (220, 92); sway ±3°, 0.5s lag after head. -->
+      <g id="antenna" style="transform-origin: 220px 92px;">
+        <!-- wobbly stalk (double-pass) -->
+        <path d="M222 60 Q220 70 223 80 Q221 88 220 94" stroke-width="3.6"/>
+        <path d="M224 62 Q226 72 222 82 Q224 90 222 96" stroke-width="2" opacity="0.55"/>
+        <!-- bulb (Harvest Gold) -->
+        <path d="M220 46 Q210 46 211 56 Q213 64 220 64 Q228 64 229 56 Q230 46 220 46 Z"
+              fill="#BB9457"/>
+        <!-- tiny highlight (can pulse on "alert" state) -->
+        <path id="antenna-spark" d="M216 50 Q218 48 219 51" stroke-width="1.8" opacity="0.7" stroke="#EFE3D2"/>
+      </g>
+
+      <!-- Head outer shell (Ivory Porcelain) -->
+      <path d="M156 94 Q154 92 156 90 Q160 88 165 89 L285 89 Q292 88 293 94 Q294 100 293 106 L293 184 Q294 190 288 191 Q280 192 270 191 L172 191 Q162 192 157 188 Q154 184 156 178 Z"
+            fill="#EFE3D2"/>
+      <!-- 2nd-pass outline (sketchy double-stroke) -->
+      <path d="M162 96 Q160 94 163 92 L283 91 Q289 92 290 97 L290 183 Q291 188 286 188 L172 188 Q162 189 158 184"
+            stroke-width="2.2" opacity="0.7"/>
+      <!-- 3rd-pass partial edges (sketchy incomplete strokes) -->
+      <path d="M157 100 Q156 110 158 120" stroke-width="1.6" opacity="0.55"/>
+      <path d="M292 105 Q293 130 291 160" stroke-width="1.6" opacity="0.55"/>
+      <path d="M170 187 Q200 188 240 187" stroke-width="1.6" opacity="0.5"/>
+
+      <!-- ═════════ FACE PANEL (child of head) ═════════
+           Slight parallax forward/back when head tilts. Pivot at head center. -->
+      <g id="face-panel" style="transform-origin: 222px 132px;">
+        <!-- inner panel (Rust Clay) -->
+        <path d="M172 108 Q170 106 173 104 L269 104 Q273 105 272 110 L272 156 Q273 160 268 160 L174 160 Q170 159 171 154 Z"
+              fill="#99582A"/>
+        <path d="M175 110 Q174 108 176 107 L266 107 Q269 108 268 112 L268 153 Q269 156 265 156 L176 156 Q173 155 174 152"
+              stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <!-- ═════════ EYES (children of head) ═════════
+           Blink: scaleY 1.0 → 0.08 → 1.0 around eye center, 120ms.
+           Sync left + right. Loop every 4.5s. -->
+      <g id="eyes" transform="translate(0 3)">
+        <!-- Left eye — pivot at eye center -->
+        <g id="eye-left" style="transform-origin: 200px 133px;">
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="#432818"/>
+          <!-- inner maroon shadow hatch -->
+          <path d="M198 119 Q186 119 187 134 Q188 148 200 147 Q213 147 213 133 Q213 119 198 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <!-- highlight speck (offsets with eye) -->
+          <path d="M196 124 Q199 122 202 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+        <!-- Right eye — pivot at eye center -->
+        <g id="eye-right" style="transform-origin: 242px 133px;">
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="#432818"/>
+          <path d="M240 119 Q228 119 229 134 Q230 148 242 147 Q255 147 255 133 Q255 119 240 119 Z"
+                fill="url(#hatchMaroon)" stroke="none"/>
+          <path d="M238 124 Q241 122 244 125" stroke-width="2.4" stroke="#EFE3D2" opacity="0.85"/>
+        </g>
+      </g>
+
+      <!-- ═════════ MOUTH (child of head) ═════════
+           "Talk" animation: vertical grille bars translateY ±1.5px + scaleY 1.0 → 1.3.
+           Sync with VO waveform if available. -->
+      <g id="mouth" style="transform-origin: 221px 174px;">
+        <!-- mouth grille base (Deep Maroon) -->
+        <path d="M196 168 Q194 167 196 165 L246 165 Q250 166 249 169 L249 179 Q250 182 246 182 L196 182 Q192 181 193 178 Z"
+              fill="#6F1D1B"/>
+        <!-- vertical grille bars (Harvest Gold) — animate scaleY individually for "talk" -->
+        <g id="mouth-bars">
+          <path d="M204 168 L204 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M214 168 L214 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M224 168 L224 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M234 168 L234 181" stroke="#BB9457" stroke-width="2.2"/>
+          <path d="M244 168 L244 181" stroke="#BB9457" stroke-width="2.2"/>
+        </g>
+      </g>
+
+      <!-- Neck (Rust Clay) — static connector between head and torso -->
+      <g id="neck">
+        <path d="M209 192 Q207 191 209 189 L233 189 Q236 190 234 192 L234 200 Q236 202 232 203 L210 203 Q207 202 209 200 Z"
+              fill="#99582A"/>
+        <path d="M211 194 L231 194" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+    </g>
+    <!-- /head -->
+
+
+    <!-- ═════════ FRONT ARM (left side, in front of torso) ═════════
+         Holds the rolled blueprint. Geometry unchanged from A1 — grip point reused.
+         C6: braced; the roll is centred on this hand at (98, 282). -->
+    <g id="arm-front" style="transform-origin: 155px 215px;">
+      <!-- upper + lower limb (double-pass) -->
+      <path d="M155 218 Q140 224 122 236 Q108 246 100 268" stroke-width="4.4"/>
+      <path d="M157 220 Q142 226 124 238 Q110 248 102 270" stroke-width="1.6" opacity="0.5"/>
+      <!-- shoulder joint (Rust Clay) -->
+      <path d="M152 214 Q147 213 148 220 Q150 226 156 224 Q161 222 159 216 Q158 213 152 214 Z"
+            fill="#99582A"/>
+      <!-- hand (grips the rolled blueprint) -->
+      <path d="M98 272 Q86 270 88 282 Q90 291 100 290 Q110 290 110 282 Q110 273 98 272 Z"
+            fill="#99582A"/>
+    </g>
+
+
+    <!-- ═════════ BLUEPRINT PROP (rolled tube — feature fill, Harvest Gold paper) ═════════
+         Swapped in for #camera-prop; same slot, same grip point (98, 282 in rig space).
+         Drawn in a local axis-aligned space and tilted once at the group level (-18°), so the
+         hatch lines never need redrawing. Pivot at the grip → follows #arm-front; held-prop bob. -->
+    <g id="blueprint-prop" style="transform-origin: 104px 268px;" transform="rotate(-18 104 268)">
+
+      <!-- rolled paper body (Harvest Gold) -->
+      <g id="blueprint-roll">
+        <path d="M56 257 Q52 258 52 263 L52 273 Q52 278 56 279 L152 279 Q156 278 156 273 L156 263 Q156 258 152 257 Z"
+              fill="#BB9457"/>
+        <!-- 2nd-pass outline (sketchy double-stroke) -->
+        <path d="M58 259 Q55 260 55 264 L55 272 Q55 276 58 277 L150 277 Q153 276 153 272 L153 264 Q153 260 150 259"
+              stroke-width="1.6" opacity="0.5" fill="none"/>
+        <!-- 3rd-pass partial sketch edges -->
+        <path d="M62 257 Q60 268 62 279" stroke-width="1.3" opacity="0.5" fill="none"/>
+        <path d="M70 280 Q96 282 122 280" stroke-width="1.3" opacity="0.45" fill="none"/>
+        <path d="M55 260 Q52 268 55 276" stroke-width="1.4" opacity="0.5" fill="none"/>
+        <!-- gold hatch highlight along the top of the cylinder -->
+        <path d="M56 258 L152 258 L152 265 Q104 262 56 265 Z"
+              fill="url(#hatchGold)" stroke="none"/>
+        <!-- explicit diagonal hatch on the shadow side (matches A1 camera-prop) -->
+        <path d="M64 268 L72 278" stroke-width="1.3" opacity="0.6"/>
+        <path d="M74 268 L82 278" stroke-width="1.3" opacity="0.6"/>
+        <path d="M128 268 L136 278" stroke-width="1.3" opacity="0.6"/>
+        <path d="M138 268 L146 278" stroke-width="1.3" opacity="0.6"/>
+        <!-- paper edge catch-light (Ivory Porcelain) -->
+        <path d="M58 261 L148 261" stroke-width="1.6" stroke="#EFE3D2" opacity="0.55"/>
+      </g>
+      <!-- /blueprint-roll -->
+
+      <!-- ═════════ END CAP (the visible rolled spiral, Rust Clay) ═════════ -->
+      <g id="blueprint-endcap">
+        <path d="M150 257 Q162 259 162 268 Q162 277 150 279 Q145 268 150 257 Z" fill="#99582A"/>
+        <path d="M152 261 Q158 264 158 268 Q158 273 152 275" stroke-width="1.4" opacity="0.6" fill="none"/>
+        <path d="M153 265 Q156 266 156 268 Q156 271 153 272" stroke-width="1.2" opacity="0.7" fill="none"/>
+        <path d="M154 268 Q155 267 156 268" stroke-width="1.6" stroke="#EFE3D2" opacity="0.8" fill="none"/>
+      </g>
+      <!-- /blueprint-endcap -->
+
+      <!-- ═════════ RIBBON (Deep Maroon band keeping the roll shut) ═════════ -->
+      <g id="blueprint-ribbon">
+        <path d="M112 256 Q110 256 110 259 L110 277 Q110 280 113 280 L122 280 Q125 280 125 277 L125 259 Q125 256 122 256 Z"
+              fill="#6F1D1B" opacity="0.9"/>
+        <path d="M113 262 L122 262" stroke-width="1.2" opacity="0.5" stroke="#EFE3D2"/>
+        <path d="M113 274 L122 274" stroke-width="1.2" opacity="0.5" stroke="#EFE3D2"/>
+      </g>
+      <!-- /blueprint-ribbon -->
+
+      <!-- ═════════ GRIPPING THUMB (drawn OVER the roll so the hand reads as holding it) ═════════
+           Sits at the A1 hand position (98, 282) mapped back into this group's local space. -->
+      <g id="blueprint-thumb">
+        <path d="M86 268 Q94 265 101 268 Q104 272 100 275 Q93 277 86 274 Q83 271 86 268 Z"
+              fill="#99582A"/>
+        <path d="M89 270 Q94 268 99 270" stroke-width="1.3" opacity="0.5" fill="none"/>
+      </g>
+      <!-- /blueprint-thumb -->
+
+    </g>
+    <!-- /blueprint-prop -->
+
+  </g>
+  <!-- /robot -->
+
+</svg>
