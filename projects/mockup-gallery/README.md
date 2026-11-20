@@ -31,12 +31,24 @@ python3 -m http.server 8000
 
 Then visit <http://localhost:8000>.
 
-## Deploying to GitHub Pages
+## Deploying
 
-1. Commit and push to a public repository.
-2. Repository **Settings → Pages**.
-3. Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. The gallery is served at `https://<user>.github.io/<repo>/`.
+This source lives in the design monorepo. The public GitHub Pages repository is
+a deploy target, not the source of truth.
+
+From the monorepo root:
+
+```sh
+bash scripts/publish-mockup-gallery.sh --dry-run
+bash scripts/publish-mockup-gallery.sh
+```
+
+The script mirrors this folder into the public repository, commits, and pushes.
+GitHub Pages serves it from `main` root at:
+
+<https://shipschematic.github.io/mockup-gallery/>
+
+Do not set Pages to the monorepo root; that would publish the entire repository.
 
 ## Notes
 
