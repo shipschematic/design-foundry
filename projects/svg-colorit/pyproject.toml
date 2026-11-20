@@ -1,0 +1,6 @@
+[project]
+name = "svg-colorit"
+version = "0.1.0"
+description = "Batch SVG palette replacement"
+requires-python = ">=3.11"
+dependencies = []

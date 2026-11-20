@@ -8,7 +8,7 @@ A single Python script that batch-processes SVG files — replaces colors with a
 2. Run the script:
 
 ```bash
-python recolor_svgs.py
+uv run python recolor_svgs.py
 ```
 
 3. Processed SVGs are output to **`Outputs/`** with the same folder structure.
