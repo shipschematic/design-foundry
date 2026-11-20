@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — PROP LIBRARY v1.0 · NOTEBOOK (CLOSED)
+  ═══════════════════════════════════════════════════════════════════════════
+
+  PROP: notebook-closed
+    Story use: planning, note-taking beats, "idea captured" hold, desk dressing.
+
+  BRAND PALETTE (from _brand-design-guidelines.html — use ONLY these five)
+    Espresso        #432818   line art / outline
+    Harvest Gold    #BB9457   feature fill / hero (front cover)
+    Rust Clay       #99582A   mid warm fill (spine)
+    Deep Maroon     #6F1D1B   shadow / depth (elastic band)
+    Ivory Porcelain #EFE3D2   highlight / exposed paper (page block)
+
+  GRIP / PIVOT
+    #notebook-closed-prop pivot at (98px, 100px) — center of mass of the cover,
+    where a robot hand pinches the notebook edge-on.
+
+  ANIMATION NOTES
+    #nb-band — optional: subtle elastic "snap" scaleY 1 → 0.94 → 1 on grab.
+
+  TECHNICAL NOTES
+    • viewBox 0 0 200 200, prop centered
+    • Espresso line art, sketchy double-pass (main 3.4 + 2nd pass 1.4 opacity 0.5)
+    • fills restricted to the 5-color brand set; 3–4 colors max
+    • hatch patterns shared in <defs>
+  ═══════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <g id="notebook-closed-prop" style="transform-origin: 98px 100px;"
+     fill="none" stroke="#432818" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+
+    <!-- ── SPINE (Rust Clay, left strip seen 3/4) ── -->
+    <g id="nb-spine">
+      <path d="M66 58 Q62 57 60 62 L54 138 Q53 143 58 144 L66 146 Q70 147 71 142 L74 62 Q74 57 66 58 Z"
+            fill="#99582A"/>
+      <path d="M64 62 Q61 61 59 66 L55 136" stroke-width="1.4" opacity="0.5"/>
+      <path d="M58 74 L66 73 M58 90 L66 89 M58 106 L66 105 M58 122 L66 121"
+            stroke-width="1.3" opacity="0.45" stroke="#6F1D1B"/>
+    </g>
+
+    <!-- ── PAGE BLOCK (Ivory, exposed paper edge on right) ── -->
+    <g id="nb-pages">
+      <path d="M126 62 Q132 61 138 66 L142 138 Q142 144 136 144 L126 146 Q122 146 122 141 L122 66 Q122 62 126 62 Z"
+            fill="#EFE3D2"/>
+      <path d="M129 68 L135 71 L138 138" stroke-width="1.4" opacity="0.5"/>
+      <path d="M124 82 L140 85 M124 100 L141 103 M124 118 L140 121"
+            stroke-width="1.3" opacity="0.5" stroke="#99582A"/>
+      <path d="M124 130 L138 133" stroke-width="1.3" opacity="0.45" stroke="#99582A"/>
+    </g>
+
+    <!-- ── FRONT COVER (Harvest Gold hero, 3/4 face) ── -->
+    <g id="nb-cover">
+      <path d="M72 56 Q70 53 76 52 L120 58 Q126 60 125 66 L124 140 Q124 147 118 146 L78 142 Q72 141 73 135 Z"
+            fill="#BB9457"/>
+      <path d="M76 58 Q74 56 79 55 L118 61 Q122 62 121 67 L120 138" stroke-width="1.4" opacity="0.5"/>
+      <path d="M120 66 Q121 100 119 140" stroke-width="1.3" opacity="0.5"/>
+      <path d="M84 138 L114 141" stroke-width="1.3" opacity="0.5"/>
+      <path d="M80 62 Q78 100 82 138 L118 142 Q120 100 118 66 Z"
+            fill="url(#hatchGold)" stroke="none" opacity="0.5"/>
+    </g>
+
+    <!-- ── ELASTIC BAND (Deep Maroon, runs vertically over cover) ── -->
+    <g id="nb-band">
+      <path d="M98 52 L104 53 L103 147 L97 146 Z" fill="#6F1D1B"/>
+      <path d="M100 54 L99 145" stroke-width="1.4" opacity="0.5" stroke="#EFE3D2"/>
+      <path d="M96 52 Q94 51 96 50 L105 51 Q107 52 105 54" stroke-width="1.6" opacity="0.6"/>
+    </g>
+
+  </g>
+
+</svg>

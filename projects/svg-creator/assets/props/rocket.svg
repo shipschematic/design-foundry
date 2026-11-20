@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — PROP LIBRARY v1.0 · ROCKET
+  ═══════════════════════════════════════════════════════════════════════════
+
+  PROP: rocket
+    Story use: launch, ship it, big idea taking off, growth sprint.
+
+  BRAND PALETTE (from _brand-design-guidelines.html — use ONLY these five)
+    Espresso        #432818   line art / outline
+    Harvest Gold    #BB9457   feature fill / hero
+    Rust Clay       #99582A   mid warm fill
+    Deep Maroon     #6F1D1B   shadow / depth
+    Ivory Porcelain #EFE3D2   highlight / exposed paper
+
+  GRIP / PIVOT
+    #rocket-prop pivot at (100px, 96px) — body center of mass, so a launch
+    translate + tilt reads as liftoff rather than tumbling.
+
+  ANIMATION NOTES
+    #rk-flame — optional: taper scaleX + opacity flicker 0.7 → 1 loop;
+    whole #rocket-prop translateY -8 → 0 on a launch beat with slight tilt.
+
+  TECHNICAL NOTES
+    • viewBox 0 0 200 200, prop centered
+    • Espresso line art, sketchy double-pass (main 3.4 + 2nd pass 1.4 opacity 0.5)
+    • fills restricted to the 5-color brand set; 4 colors max
+    • hatch patterns shared in <defs>
+  ═══════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <g id="rocket-prop" style="transform-origin: 100px 96px;"
+     fill="none" stroke="#432818" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+
+    <!-- ═════════ NOSE CONE (Rust Clay) ═════════ -->
+    <g id="rk-nose">
+      <path d="M100 34 C90 46 82 60 80 76 C86 70 114 70 120 76 C118 60 110 46 100 34 Z"
+            fill="#99582A"/>
+      <path d="M100 38 C92 49 86 61 84 74"
+            stroke-width="1.4" opacity="0.5"/>
+    </g>
+
+    <!-- ═════════ ROUNDED BODY (Harvest Gold hero) ═════════ -->
+    <g id="rk-body">
+      <path d="M80 76 C76 102 80 130 90 154 L110 154 C120 130 124 102 120 76 C114 70 86 70 80 76 Z"
+            fill="#BB9457"/>
+      <path d="M83 78 C80 102 83 128 92 150"
+            stroke-width="1.4" opacity="0.5"/>
+      <path d="M117 78 C120 102 117 128 108 150"
+            stroke-width="1.4" opacity="0.5"/>
+      <path d="M84 96 C82 118 84 138 92 152 L100 152 C94 132 92 112 93 92 Z"
+            fill="url(#hatchEspresso)" stroke="none" opacity="0.5"/>
+    </g>
+
+    <!-- ═════════ PORTHOLE WINDOW (Ivory) ═════════ -->
+    <g id="rk-window">
+      <circle cx="100" cy="94" r="12" fill="#99582A"/>
+      <circle cx="100" cy="94" r="7.5" fill="#EFE3D2"/>
+      <path d="M95 90 Q99 87 103 90" stroke="#432818" stroke-width="1.4" opacity="0.5"/>
+    </g>
+
+    <!-- ═════════ FINS (Deep Maroon, 2 sides) ═════════ -->
+    <g id="rk-fins">
+      <path d="M82 120 C70 130 64 146 66 160 C76 152 84 142 88 130 Z"
+            fill="#6F1D1B"/>
+      <path d="M118 120 C130 130 136 146 134 160 C124 152 116 142 112 130 Z"
+            fill="#6F1D1B"/>
+      <path d="M80 126 C72 134 68 146 69 156" stroke-width="1.4" opacity="0.5"/>
+      <path d="M120 126 C128 134 132 146 131 156" stroke-width="1.4" opacity="0.5"/>
+    </g>
+
+    <!-- ═════════ EXHAUST FLAMES (Harvest Gold, tapering) ═════════ -->
+    <g id="rk-flame">
+      <path d="M90 154 C94 168 98 180 100 188 C102 180 106 168 110 154 C106 159 94 159 90 154 Z"
+            fill="#BB9457"/>
+      <path d="M96 154 C98 164 100 172 100 176 C100 172 102 164 104 154 C102 157 98 157 96 154 Z"
+            fill="#99582A"/>
+      <path d="M94 156 Q100 158 106 156" stroke-width="1.3" opacity="0.5"/>
+    </g>
+
+  </g>
+
+</svg>

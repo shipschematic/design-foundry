@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — PROP LIBRARY v1.0 · LAPTOP (CLOSED)
+  ═══════════════════════════════════════════════════════════════════════════
+
+  PROP: laptop-closed
+    Story use: closed-laptop punchline, "work is done" beat, mobile desk dressing.
+
+  ──────────────────────────────────────────────────────────────────────────
+  BRAND PALETTE (from _brand-design-guidelines.html — use ONLY these five)
+    Espresso        #432818   line art / outline
+    Harvest Gold    #BB9457   feature fill / hero
+    Rust Clay       #99582A   mid warm fill
+    Deep Maroon     #6F1D1B   shadow / accent
+    Ivory Porcelain #EFE3D2   highlight / paper
+
+  ──────────────────────────────────────────────────────────────────────────
+  GRIP / PIVOT
+    #laptop-closed-prop pivot at (148px, 96px) — the front-right corner of
+    the slab; a robot hand lifts the closed laptop from that edge, so the
+    wedge tilts nose-up around the grip.
+
+  ANIMATION NOTES
+    #lc-logo — optional accent: Ivory lid logo with a soft sheen sweep,
+    opacity 0.55 → 1 → 0.55 slide-glint every 4s.
+    Drop it for a clean static prop.
+
+  TECHNICAL NOTES
+    • viewBox 0 0 200 200, prop centered for small-size legibility
+    • Espresso line art, sketchy double-pass (main 3.4 + 2nd pass 1.4 opacity 0.5)
+    • fills restricted to the 5-color brand set; 3–4 colors max per prop
+    • hatch patterns shared in <defs>, globally re-tintable
+  ═══════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <g id="laptop-closed-prop" style="transform-origin: 148px 96px;"
+     fill="none" stroke="#432818" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+
+    <!-- ═════════ LID SLAB (tapered wedge, Harvest Gold hero) ═════════ -->
+    <g id="lc-lid" style="transform-origin: 100px 90px;">
+      <path d="M40 88 Q37 82 44 81 L156 76 Q163 76 162 82 L161 94 Q160 99 153 100 L45 104 Q40 104 40 98 Z"
+            fill="#BB9457"/>
+      <path d="M43 90 Q41 85 47 84 L154 80 Q159 80 158 85 L157 92 Q156 96 150 96 L47 100 Q43 100 43 96"
+            stroke-width="1.4" opacity="0.5"/>
+      <path d="M42 86 Q41 92 43 99" stroke-width="1.3" opacity="0.5"/>
+      <path d="M160 82 Q162 88 160 94" stroke-width="1.3" opacity="0.5"/>
+      <path d="M42 97 L156 92 L153 100 L45 104 Q40 104 40 98 Z"
+            fill="url(#hatchEspresso)" stroke="none" opacity="0.5"/>
+    </g>
+
+    <!-- ═════════ THIN BASE LINE (Maroon under-slab) ═════════ -->
+    <g id="lc-base">
+      <path d="M44 105 Q40 106 42 110 L44 113 Q46 116 52 115 L152 101 Q158 100 158 96 L157 92"
+            fill="#6F1D1B"/>
+      <path d="M46 109 Q45 111 49 111 L146 99" stroke-width="1.4" opacity="0.5"/>
+      <path d="M52 118 Q100 115 148 104" stroke-width="1.4" opacity="0.45"/>
+    </g>
+
+    <!-- ═════════ LID LOGO (subtle Ivory mark) ═════════ -->
+    <g id="lc-logo" style="transform-origin: 100px 90px;">
+      <circle cx="100" cy="90" r="6.5" fill="#EFE3D2" stroke-width="1.8"/>
+      <path d="M97 90 Q100 87 103 90 Q100 93 97 90" fill="#432818" stroke-width="1.2" opacity="0.8"/>
+    </g>
+
+  </g>
+
+</svg>

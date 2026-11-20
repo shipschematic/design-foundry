@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════
+    ROBOT MASCOT — PROP LIBRARY v1.0 · STICKY NOTES
+  ═══════════════════════════════════════════════════════════════════════════
+
+  PROP: sticky-notes
+    Story use: reminders, quick capture, "peel off and post" beats.
+
+  BRAND PALETTE (from _brand-design-guidelines.html — use ONLY these five)
+    Espresso        #432818   line art / outline
+    Harvest Gold    #BB9457   feature fill / hero (top sheet)
+    Rust Clay       #99582A   mid warm fill (pad stack)
+    Deep Maroon     #6F1D1B   shadow / depth (page-layer lines)
+    Ivory Porcelain #EFE3D2   highlight (peeled underside)
+
+  GRIP / PIVOT
+    #sticky-notes-prop pivot at (100px, 102px) — pad center where a robot
+    fingertip presses the top sheet.
+
+  ANIMATION NOTES
+    #sn-peel — optional: corner lift rotate -6° around its hinge, ease-out loop.
+
+  TECHNICAL NOTES
+    • viewBox 0 0 200 200, prop centered
+    • Espresso line art, sketchy double-pass (main 3.4 + 2nd pass 1.4 opacity 0.5)
+    • fills restricted to the 5-color brand set; 3–4 colors max
+    • hatch patterns shared in <defs>
+  ═══════════════════════════════════════════════════════════════════════════
+  -->
+
+  <defs>
+    <pattern id="hatchMaroon"   patternUnits="userSpaceOnUse" width="4"   height="4"   patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4"   stroke="#6F1D1B" stroke-width="1.1" opacity="0.85"/>
+    </pattern>
+    <pattern id="hatchGold"     patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#BB9457" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatchEspresso" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#432818" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchCross"    patternUnits="userSpaceOnUse" width="5"   height="5">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#6F1D1B" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <g id="sticky-notes-prop" style="transform-origin: 100px 102px;"
+     fill="none" stroke="#432818" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+
+    <!-- ── PAD (Rust Clay stack of sheets beneath) ── -->
+    <g id="sn-pad">
+      <path d="M60 120 Q58 122 60 126 L62 140 Q63 144 68 144 L138 145 Q143 144 142 139 L140 124 Q140 120 135 120 Z"
+            fill="#99582A"/>
+      <path d="M62 128 Q62 136 66 142 L136 143" stroke-width="1.4" opacity="0.5"/>
+      <path d="M63 133 L138 134" stroke-width="1.3" opacity="0.5" stroke="#EFE3D2"/>
+    </g>
+
+    <!-- ── TOP SHEET (Harvest Gold, slightly offset) ── -->
+    <g id="sn-top">
+      <path d="M58 60 Q56 57 62 56 L138 60 Q144 61 142 68 L138 126 Q138 132 132 131 L64 128 Q58 127 59 121 Z"
+            fill="#BB9457"/>
+      <path d="M62 62 Q60 60 65 60 L136 64 Q140 65 139 70 L136 122" stroke-width="1.4" opacity="0.5"/>
+      <path d="M64 124 Q100 128 134 128" stroke-width="1.3" opacity="0.5"/>
+      <path d="M74 74 Q92 72 118 76 M74 84 Q96 82 120 86"
+            stroke-width="1.4" opacity="0.55" stroke="#6F1D1B"/>
+      <path d="M64 68 Q62 100 66 126 L132 130 Q136 100 132 68 Z"
+            fill="url(#hatchGold)" stroke="none" opacity="0.45"/>
+    </g>
+
+    <!-- ── PEEL (Ivory underside lifted at lower-right corner) ── -->
+    <g id="sn-peel">
+      <path d="M142 68 Q144 66 146 70 L148 108 Q148 114 142 118 L138 126 Q136 120 139 114 L140 96 Q140 82 138 74 Z"
+            fill="#EFE3D2"/>
+      <path d="M143 76 Q145 96 141 114" stroke-width="1.4" opacity="0.5"/>
+      <path d="M120 128 Q132 126 140 118 L142 124 Q136 132 124 131 Z"
+            fill="#6F1D1B" stroke-width="1.6" opacity="0.85"/>
+      <path d="M126 130 Q135 128 141 121" stroke-width="1.3" opacity="0.6" stroke="#EFE3D2"/>
+    </g>
+
+    <!-- ── PAGE-LAYER LINES (Maroon, thin stacked edges) ── -->
+    <g id="sn-layers">
+      <path d="M60 136 L138 139" stroke-width="1.3" opacity="0.55" stroke="#6F1D1B"/>
+      <path d="M61 140 L139 143" stroke-width="1.3" opacity="0.45" stroke="#6F1D1B"/>
+    </g>
+
+  </g>
+
+</svg>

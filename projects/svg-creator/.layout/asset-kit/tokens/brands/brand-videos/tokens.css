@@ -1,0 +1,126 @@
+:root {
+  /* Brand palette */
+  --brand-harvest: #bb9457;
+  --brand-espresso: #432818;
+  --brand-rust: #99582a;
+  --brand-maroon: #6f1d1b;
+  --brand-maroon-hover: #9a3a2e;
+  --brand-wheat: #efe3d2;
+  --brand-ivory: #f5efe7;
+  --brand-ink: #2a1a10;
+
+  /* Scene surfaces */
+  --scene-bg: var(--brand-espresso);
+  --scene-surface-top: #2b2018;
+  --scene-surface-bottom: #231a14;
+  --scene-card-top: #553326;
+  --scene-card-bottom: #4a2f22;
+  --scene-deep: #15100b;
+  --scene-track: var(--brand-espresso);
+  --scene-surface-gradient: linear-gradient(
+    180deg,
+    var(--scene-surface-top) 0%,
+    var(--scene-surface-bottom) 100%
+  );
+  --scene-card-gradient: linear-gradient(
+    180deg,
+    var(--scene-card-top) 0%,
+    var(--scene-card-bottom) 100%
+  );
+  --scene-deep-gradient: linear-gradient(
+    180deg,
+    #1a1410 0%,
+    var(--scene-deep) 100%
+  );
+
+  /* Text */
+  --scene-text: var(--brand-wheat);
+  --scene-text-bright: var(--brand-ivory);
+  --scene-accent: var(--brand-harvest);
+  --scene-on-accent: var(--brand-ink);
+  --scene-opacity-muted: 0.7;
+  --scene-opacity-soft: 0.8;
+  --scene-opacity-faint: 0.5;
+
+  /* Borders */
+  --scene-border: var(--brand-rust);
+  --scene-border-soft: rgba(153, 88, 42, 0.4);
+  --scene-border-mid: rgba(153, 88, 42, 0.5);
+  --scene-border-accent: rgba(187, 148, 87, 0.4);
+
+  /* State (use sparingly) */
+  --scene-success: #9be7a5;
+  --scene-danger: #ffb4b4;
+  --scene-warning: var(--brand-harvest);
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-ui: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --text-display: 3rem;
+  --text-title: 2.8rem;
+  --text-heading: 1.6rem;
+  --text-card-title: 1.4rem;
+  --text-body: 1.12rem;
+  --text-body-sm: 0.98rem;
+  --text-meta: 0.85rem;
+  --text-micro: 0.75rem;
+
+  --tracking-display: -0.03em;
+  --tracking-title: -0.02em;
+  --tracking-meta: 0.12em;
+  --tracking-label: 0.14em;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --stage-padding: 64px 40px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-2xl: 20px;
+  --radius-track: 14px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-stage: 0 20px 60px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.4);
+  --shadow-track: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-highlight: inset 0 1px 0 rgba(187, 148, 87, 0.1);
+
+  /* Motion */
+  --dur-micro: 0.15s;
+  --dur-ui: 0.4s;
+  --dur-reveal: 0.6s;
+  --dur-value: 1s;
+  --dur-ambient: 3s;
+  --stagger: 0.08s;
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* GSAP power2.out */
+  --ease-inout: cubic-bezier(0.445, 0.05, 0.55, 0.95); /* GSAP sine.inOut */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* GSAP back.out */
+  --ease-reveal: cubic-bezier(0.165, 0.84, 0.44, 1); /* GSAP power3.out */
+
+  /* Repo compatibility aliases (styles/global.css names) */
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-ui);
+  --color-bg: var(--scene-bg);
+  --color-surface: var(--scene-bg);
+  --color-text: var(--scene-text);
+  --color-muted: var(--scene-accent);
+  --color-border: var(--scene-border);
+  --color-primary: var(--scene-accent);
+  --color-secondary: var(--scene-bg);
+  --color-accent: var(--brand-maroon);
+  --color-panel: var(--scene-bg);
+  --color-track: var(--scene-track);
+}
