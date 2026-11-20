@@ -1,0 +1,24 @@
+/* Brand Design Guidelines — Design Tokens */
+/* Source: brand-design-guidelines.html (cheat sheet, v1.0) */
+
+:root {
+  /* Colours */
+  --brand-harvest: #BB9457;
+  --brand-espresso: #432818;
+  --brand-rust: #99582A;
+  --brand-maroon: #6F1D1B;
+  --brand-wheat: #EFE3D2;
+  --brand-ink: #2A1A10;
+
+  /* Typography */
+  --brand-font-serif: "Playfair Display", Georgia, serif;
+  --brand-font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --brand-font-mono: "JetBrains Mono", monospace;
+
+  /* Semantic aliases */
+  --brand-color-primary: var(--brand-harvest);
+  --brand-color-secondary: var(--brand-espresso);
+  --brand-color-accent: var(--brand-maroon);
+  --brand-color-surface: var(--brand-wheat);
+  --brand-color-text: var(--brand-ink);
+}

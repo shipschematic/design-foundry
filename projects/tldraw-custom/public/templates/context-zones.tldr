@@ -1,0 +1,796 @@
+{
+  "tldrawFileFormatVersion": 1,
+  "schema": {
+    "schemaVersion": 2,
+    "sequences": {
+      "uiRealm": 1,
+      "documentStore": 1,
+      "user:6a5bbaa735d0adcc3519b1d0": 14
+    }
+  },
+  "records": [
+    {
+      "gridSize": 10,
+      "name": "",
+      "meta": {},
+      "id": "document:document",
+      "typeName": "document"
+    },
+    {
+      "id": "page:context-zones",
+      "name": "Context Zones: Smart Zone vs DMP Zone",
+      "index": "a1",
+      "typeName": "page",
+      "meta": {}
+    },
+    {
+      "x": 400,
+      "y": 80,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:title-heading",
+      "type": "text",
+      "props": {
+        "color": "claude",
+        "size": "xl",
+        "w": 880,
+        "text": "Context Zones: Smart Zone vs DMP Zone",
+        "font": "draw",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "Context Zones: Smart Zone vs DMP Zone" }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 400,
+      "y": 160,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:subtitle",
+      "type": "text",
+      "props": {
+        "color": "black",
+        "size": "m",
+        "w": 880,
+        "text": "How to budget context, hand off sessions, and avoid token waste.",
+        "font": "sans",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "How to budget context, hand off sessions, and avoid token waste." }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 80,
+      "y": 260,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:smart-zone-box",
+      "type": "geo",
+      "props": {
+        "geo": "rectangle",
+        "w": 540,
+        "h": 360,
+        "color": "claude",
+        "fill": "semi",
+        "dash": "draw",
+        "size": "m",
+        "text": "",
+        "align": "start",
+        "verticalAlign": "start",
+        "growY": 0,
+        "url": "",
+        "scale": 1
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 110,
+      "y": 280,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:smart-zone-title",
+      "type": "text",
+      "props": {
+        "color": "claude",
+        "size": "l",
+        "w": 480,
+        "text": "Smart Zone",
+        "font": "draw",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "marks": [{ "type": "bold" }], "text": "Smart Zone" }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 110,
+      "y": 330,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:smart-zone-desc",
+      "type": "text",
+      "props": {
+        "color": "black",
+        "size": "s",
+        "w": 480,
+        "text": "High-signal context the model must keep "active" to answer or act.\n\nExamples:\n• Current task + goal\n• User intent / constraints\n• Recent conversation turns\n• Critical files / schema\n\nRule: keep it lean. Every token here competes with reasoning.",
+        "font": "sans",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "High-signal context the model must keep "active" to answer or act." }
+              ]
+            },
+            { "type": "paragraph", "attrs": { "dir": "auto" } },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "marks": [{ "type": "bold" }], "text": "Examples:" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "• Current task + goal" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "• User intent / constraints" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "• Recent conversation turns" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "• Critical files / schema" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "• Reasoning trace (if needed)" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" }
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "marks": [{ "type": "bold" }], "text": "Rule: " },
+                { "type": "text", "text": "keep it lean. Every token here competes with reasoning." }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 680,
+      "y": 260,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:dmp-zone-box",
+      "type": "geo",
+      "props": {
+        "geo": "rectangle",
+        "w": 540,
+        "h": 360,
+        "color": "midtone",
+        "fill": "semi",
+        "dash": "draw",
+        "size": "m",
+        "text": "",
+        "align": "start",
+        "verticalAlign": "start",
+        "growY": 0,
+        "url": "",
+        "scale": 1
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 710,
+      "y": 280,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:dmp-zone-title",
+      "type": "text",
+      "props": {
+        "color": "midtone",
+        "size": "l",
+        "w": 480,
+        "text": "DMP Zone (Dump / Memory Pool)",
+        "font": "draw",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "marks": [{ "type": "bold" }], "text": "DMP Zone (Dump / Memory Pool)" }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 710,
+      "y": 330,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:dmp-zone-desc",
+      "type": "text",
+      "props": {
+        "color": "black",
+        "size": "s",
+        "w": 480,
+        "text": "Low-signal or reference context the model can "pull from" when asked, but does not need to hold in working memory.\n\nExamples:\n• Full codebases (summarized / indexed)\n• Documentation chunks\n• Previous session summaries\n• Conversation history (old)\n• Logs / artifacts\n\nRule: summarize, index, or retrieve. Don't dump it all into the prompt.",
+        "font": "sans",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "Low-signal or reference context the model can "pull from" when asked, but does not need to hold in working memory." }
+              ]
+            },
+            { "type": "paragraph", "attrs": { "dir": "auto" } },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "marks": [{ "type": "bold" }], "text": "Examples:" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "• Full codebases (summarized / indexed)" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "• Documentation chunks" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "• Previous session summaries" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "• Conversation history (old)" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "• Logs / artifacts" }
+              ]
+            },
+            { "type": "paragraph", "attrs": { "dir": "auto" } },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "marks": [{ "type": "bold" }], "text": "Rule: " },
+                { "type": "text", "text": "summarize, index, or retrieve. Don't dump it all into the prompt." }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 80,
+      "y": 660,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:handoff-box",
+      "type": "geo",
+      "props": {
+        "geo": "rectangle",
+        "w": 1140,
+        "h": 260,
+        "color": "container",
+        "fill": "semi",
+        "dash": "draw",
+        "size": "m",
+        "text": "",
+        "align": "start",
+        "verticalAlign": "start",
+        "growY": 0,
+        "url": "",
+        "scale": 1
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 110,
+      "y": 680,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:handoff-title",
+      "type": "text",
+      "props": {
+        "color": "black",
+        "size": "l",
+        "w": 1080,
+        "text": "Handoff Session",
+        "font": "draw",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "marks": [{ "type": "bold" }], "text": "Handoff Session" }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 110,
+      "y": 730,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:handoff-desc",
+      "type": "text",
+      "props": {
+        "color": "black",
+        "size": "s",
+        "w": 1080,
+        "text": "When one context window ends and another begins, you pass a compact summary — not the full chat.\n\nWhat to hand off:\n1. Goal state (what we were trying to do)\n2. Decisions made (architecture, naming, constraints)\n3. Open loops (what's still broken / uncertain)\n4. Next action (the very first step of the new session)\n\nPitfall: copying the entire conversation. That's a DMP dump into a Smart Zone.",
+        "font": "sans",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "When one context window ends and another begins, you pass a compact summary — not the full chat." }
+              ]
+            },
+            { "type": "paragraph", "attrs": { "dir": "auto" } },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "marks": [{ "type": "bold" }], "text": "What to hand off:" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "1. Goal state (what we were trying to do)" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "2. Decisions made (architecture, naming, constraints)" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "3. Open loops (what's still broken / uncertain)" }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "4. Next action (the very first step of the new session)" }
+              ]
+            },
+            { "type": "paragraph", "attrs": { "dir": "auto" } },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "marks": [{ "type": "bold" }], "text": "Pitfall: " },
+                { "type": "text", "text": "copying the entire conversation. That's a DMP dump into a Smart Zone." }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 80,
+      "y": 960,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:diagram-arrow",
+      "type": "arrow",
+      "props": {
+        "color": "claude",
+        "size": "m",
+        "dash": "draw",
+        "fill": "none",
+        "start": {
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "type": "point",
+          "x": 400,
+          "y": 0
+        },
+        "bend": 0,
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "text": "Smart Zone → DMP Zone (compress / summarize)",
+        "labelPosition": 0.5,
+        "font": "sans",
+        "scale": 1
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 560,
+      "y": 960,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:diagram-arrow-2",
+      "type": "arrow",
+      "props": {
+        "color": "midtone",
+        "size": "m",
+        "dash": "draw",
+        "fill": "none",
+        "start": {
+          "type": "point",
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "type": "point",
+          "x": 400,
+          "y": 0
+        },
+        "bend": 0,
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "text": "DMP Zone → Smart Zone (retrieve / inject)",
+        "labelPosition": 0.5,
+        "font": "sans",
+        "scale": 1
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 80,
+      "y": 1040,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:recap-box",
+      "type": "geo",
+      "props": {
+        "geo": "rectangle",
+        "w": 1140,
+        "h": 180,
+        "color": "divider",
+        "fill": "semi",
+        "dash": "draw",
+        "size": "m",
+        "text": "",
+        "align": "start",
+        "verticalAlign": "start",
+        "growY": 0,
+        "url": "",
+        "scale": 1
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 110,
+      "y": 1060,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:recap-title",
+      "type": "text",
+      "props": {
+        "color": "black",
+        "size": "l",
+        "w": 1080,
+        "text": "One-Sentence Takeaway",
+        "font": "draw",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "marks": [{ "type": "bold" }], "text": "One-Sentence Takeaway" }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 110,
+      "y": 1110,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:recap-text",
+      "type": "text",
+      "props": {
+        "color": "black",
+        "size": "m",
+        "w": 1080,
+        "text": "Treat the Smart Zone as your model's working memory and the DMP Zone as its filing cabinet — move things between them deliberately, or you waste tokens and lose focus.",
+        "font": "sans",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "Treat the Smart Zone as your model's working memory and the DMP Zone as its filing cabinet — move things between them deliberately, or you waste tokens and lose focus." }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 80,
+      "y": 1260,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:script-notes-title",
+      "type": "text",
+      "props": {
+        "color": "claude",
+        "size": "l",
+        "w": 1140,
+        "text": "Video Script Notes (fill before recording)",
+        "font": "draw",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "marks": [{ "type": "bold" }], "text": "Video Script Notes (fill before recording)" }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    },
+    {
+      "x": 80,
+      "y": 1320,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:script-notes-box",
+      "type": "note",
+      "props": {
+        "color": "canvas",
+        "size": "m",
+        "text": "Hook (10 sec): ________________________________\n\nProblem I'm solving: ____________________________\n\nLive demo / diagram walk: ________________________\n\nCommon mistake to call out: ______________________\n\nCTA: ___________________________________________",
+        "font": "sans",
+        "align": "start",
+        "verticalAlign": "start",
+        "growY": 0,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "Hook (10 sec): ________________________________" }
+              ]
+            },
+            { "type": "paragraph", "attrs": { "dir": "auto" } },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "Problem I'm solving: ____________________________" }
+              ]
+            },
+            { "type": "paragraph", "attrs": { "dir": "auto" } },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "Live demo / diagram walk: ________________________" }
+              ]
+            },
+            { "type": "paragraph", "attrs": { "dir": "auto" } },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "Common mistake to call out: ______________________" }
+              ]
+            },
+            { "type": "paragraph", "attrs": { "dir": "auto" } },
+            {
+              "type": "paragraph",
+              "attrs": { "dir": "auto" },
+              "content": [
+                { "type": "text", "text": "CTA: ___________________________________________" }
+              ]
+            }
+          ]
+        }
+      },
+      "parentId": "page:context-zones",
+      "typeName": "shape"
+    }
+  ]
+}
