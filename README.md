@@ -1,9 +1,41 @@
-# Design Kits TBD
+# Design Foundry
 
-Monorepo for four standalone design projects. `mockup-gallery`,
-`brand-svg-assets`, and `tldraw-custom` were extracted from the `design-kits`
-repository with their full Git history. `ico-creator` is a new single-file app.
-`svg-colorit` is archived; its ingest role is now part of `brand-svg-assets`.
+Monorepo for standalone design tools and brand asset applications.
+`mockup-gallery`, `brand-svg-assets`, and `tldraw-custom` were extracted from
+the `design-kits` repository with their history. `ico-creator` is a new
+single-file app. `svg-colorit` is archived; its ingest role is now part of
+`brand-svg-assets`.
+
+## Project previews
+
+### Mockup gallery
+
+Static HTML/CSS product mockups. Open any card from
+[the project](projects/mockup-gallery).
+
+![Mockup gallery showing After Effects, Premiere, mobile, and agent builder mockups](docs/screenshots/mockup-gallery.png)
+
+### Ico Creator
+
+Single-file icon studio with 160 built-in icons, custom SVG import, and PNG,
+SVG, and multi-size ICO export. Open [the app](projects/ico-creator) or read its
+[README](projects/ico-creator/README.md).
+
+![Ico Creator showing the Ship of Commits mark, color controls, and export panel](docs/screenshots/ico-creator.png)
+
+### Brand SVG assets
+
+Brand-aware SVG build with foreign SVG ingest and a review gate. Canonical
+source SVGs live under `projects/brand-svg-assets/assets/` in the working copy
+but are ignored by Git; generated brand output is tracked. See the
+[project README](projects/brand-svg-assets/README.md).
+
+### tldraw custom
+
+Vite-based tldraw app with a custom brand theme. See the
+[project README](projects/tldraw-custom/README.md).
+
+## Layout
 
 ```text
 projects/
@@ -14,10 +46,11 @@ projects/
 
 archived/
   svg-colorit/      superseded by brand-svg-assets ingest
+
+docs/screenshots/   README previews
 ```
 
-Each project keeps its own runtime, lockfile, dependencies, and release
-lifecycle.
+Each project keeps its own runtime and dependencies where applicable.
 
 ## Commands
 
