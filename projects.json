@@ -1,0 +1,31 @@
+{
+  "projects": {
+    "mockup-gallery": {
+      "path": "projects/mockup-gallery",
+      "type": "static",
+      "source": "https://github.com/shipschematic/mockup-gallery.git",
+      "description": "Static HTML/CSS product mockups"
+    },
+    "svg-colorit": {
+      "path": "projects/svg-colorit",
+      "type": "python",
+      "packageManager": "uv",
+      "source": "https://github.com/shipschematic/svg-colorit.git",
+      "description": "Batch SVG palette replacement"
+    },
+    "svg-creator": {
+      "path": "projects/svg-creator",
+      "type": "node",
+      "packageManager": "npm",
+      "source": "https://github.com/shipschematic/svg-creator.git",
+      "description": "Branded SVG asset generator"
+    },
+    "tldraw-custom": {
+      "path": "projects/tldraw-custom",
+      "type": "node",
+      "packageManager": "npm",
+      "source": "https://github.com/shipschematic/tldraw-custom.git",
+      "description": "tldraw Vite app with custom brand theme"
+    }
+  }
+}

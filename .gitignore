@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+exports/
+
+# dependencies and build output
+node_modules/
+dist/
+.venv/
+__pycache__/
+.codegraph/

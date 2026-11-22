@@ -1,0 +1,50 @@
+# Design Kits TBD
+
+Monorepo for four standalone design projects, extracted from the `design-kits`
+repository with their full Git history.
+
+```text
+projects/
+  mockup-gallery/   static HTML
+  svg-colorit/      Python, uv
+  svg-creator/      Node, npm
+  tldraw-custom/    Node, npm
+```
+
+Each project keeps its own runtime, lockfile, dependencies, and release
+lifecycle.
+
+## Commands
+
+```bash
+node scripts/check-projects.mjs          # verify every manifest path exists
+node scripts/export-app.mjs --list       # list exportable projects
+node scripts/export-app.mjs svg-creator  # export one project to exports/
+```
+
+Python projects use uv:
+
+```bash
+cd projects/svg-colorit
+uv sync
+uv run recolor_svgs.py
+```
+
+## Publish the mockup gallery
+
+The gallery deploys to the public GitHub Pages repository:
+
+```bash
+bash scripts/publish-mockup-gallery.sh --dry-run
+bash scripts/publish-mockup-gallery.sh
+```
+
+The source stays in `projects/mockup-gallery`. The script mirrors it into
+`https://github.com/shipschematic/mockup-gallery.git`, which GitHub Pages
+serves at https://shipschematic.github.io/mockup-gallery/.
+
+## History
+
+The project commits and merge history were filtered from `design-kits` with
+`git filter-repo`. Paths remain `projects/<name>/...`, so `git log --follow`
+works on any file.

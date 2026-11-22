@@ -1,0 +1,13 @@
+{
+  "name": "design-kits-tbd",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "export": "node scripts/export-app.mjs",
+    "export:list": "node scripts/export-app.mjs --list",
+    "check": "node scripts/check-projects.mjs",
+    "deploy:mockup": "bash scripts/publish-mockup-gallery.sh",
+    "deploy:mockup:dry": "bash scripts/publish-mockup-gallery.sh --dry-run"
+  }
+}
