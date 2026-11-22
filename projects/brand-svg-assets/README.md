@@ -1,4 +1,4 @@
-# SVG assets
+# Brand SVG assets
 
 A brand-aware SVG asset factory. Canonical sources live in `assets/`; brand
 output lives in `generated/`.

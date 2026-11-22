@@ -6,8 +6,8 @@
       "source": "https://github.com/shipschematic/mockup-gallery.git",
       "description": "Static HTML/CSS product mockups"
     },
-    "svg-creator": {
-      "path": "projects/svg-creator",
+    "brand-svg-assets": {
+      "path": "projects/brand-svg-assets",
       "type": "node",
       "packageManager": "npm",
       "source": "https://github.com/shipschematic/svg-creator.git",
