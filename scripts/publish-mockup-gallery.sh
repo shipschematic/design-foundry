@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Publish projects/mockup-gallery to the public GitHub Pages repository.
+# Maintainer script: publish projects/mockup-gallery to the public GitHub Pages
+# repository. Requires write access to the target repository.
 #
-# The design monorepo can stay private. The public repository remains the
-# deploy target because GitHub Pages serves it at:
+# GitHub Pages serves the deploy target at:
 #   https://shipschematic.github.io/mockup-gallery/
 #
 # Usage:

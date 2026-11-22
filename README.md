@@ -61,18 +61,11 @@ node scripts/export-app.mjs ico-creator  # export the single-file icon studio
 node scripts/export-app.mjs brand-svg-assets  # export one project to exports/
 ```
 
-## Publish the mockup gallery
+## Maintainers
 
-The gallery deploys to the public GitHub Pages repository:
-
-```bash
-bash scripts/publish-mockup-gallery.sh --dry-run
-bash scripts/publish-mockup-gallery.sh
-```
-
-The source stays in `projects/mockup-gallery`. The script mirrors it into
-`https://github.com/shipschematic/mockup-gallery.git`, which GitHub Pages
-serves at https://shipschematic.github.io/mockup-gallery/.
+This repository is public. Deployment and repository maintenance instructions
+are for maintainers with write access and live in
+[MAINTAINERS.md](MAINTAINERS.md).
 
 ## History
 

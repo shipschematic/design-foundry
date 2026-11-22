@@ -1,4 +1,5 @@
 #!/bin/bash
-cd <local-path>
+set -euo pipefail
+cd "$(dirname "$0")"
 npm install
 npm run dev
