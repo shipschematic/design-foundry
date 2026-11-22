@@ -2,20 +2,21 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import fg from "fast-glob";
+import { collectPaintColors, markupWarnings } from "./paint.mjs";
 import { loadBrands } from "./tokens.ts";
 import type { ThemeTokens } from "./types.ts";
 
 const kitDir = fileURLToPath(new URL("..", import.meta.url));
 const rootDir = path.resolve(kitDir, "../..");
 const errors: string[] = [];
+const warnings: string[] = [];
 
-const knownRawColors = new Set([
-  "#432818",
-  "#6f1d1b",
-  "#99582a",
-  "#bb9457",
-  "#efe3d2",
-]);
+const paletteData = JSON.parse(
+  await readFile(new URL("../paint-roles.json", import.meta.url), "utf8"),
+) as { roles: Record<string, { hex: string }> };
+const knownRawColors = new Set(
+  Object.values(paletteData.roles).map((role) => role.hex.toLowerCase()),
+);
 
 type RootAttrs = Partial<Record<"width" | "height" | "viewBox", string>>;
 
@@ -45,6 +46,7 @@ async function validateSources(): Promise<Map<string, RootAttrs>> {
   const files = await fg("assets/**/*.svg", {
     cwd: rootDir,
     absolute: true,
+    ignore: ["**/*.source.svg"],
   });
   const expected = new Map<string, RootAttrs>();
 
@@ -56,23 +58,50 @@ async function validateSources(): Promise<Map<string, RootAttrs>> {
       rootAttrs(markup),
     );
 
-    if (/var\(--brand-/.test(markup)) {
-      errors.push(`${relativePath}: canonical source was tokenized in place`);
+    if (relativePath.split(/[/\\]/).includes("imported")) {
+      for (const warning of markupWarnings(markup)) {
+        warnings.push(`${relativePath}: ${warning}`);
+      }
     }
 
-    const colors = [
-      ...markup.matchAll(
-        /\b(?:fill|stroke|stop-color|flood-color)="(#[0-9A-Fa-f]{6})"/g,
-      ),
-    ].map((match) => match[1]?.toLowerCase());
+    let colors: string[] = [];
+    if (/var\(--brand-/.test(markup)) {
+      errors.push(`${relativePath}: canonical source was tokenized in place`);
+    } else {
+      try {
+        colors = collectPaintColors(markup).map((color) =>
+          color.toLowerCase(),
+        );
+      } catch (error) {
+        errors.push(
+          `${relativePath}: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    }
 
     if (colors.length === 0) {
       errors.push(`${relativePath}: no raw palette colors`);
     }
 
     for (const color of colors) {
-      if (color && !knownRawColors.has(color)) {
+      if (!knownRawColors.has(color)) {
         errors.push(`${relativePath}: unknown raw color ${color}`);
+      }
+    }
+
+    if (relativePath.split(/[/\\]/).includes("imported")) {
+      const mapPath = file.replace(/\.svg$/i, ".roles.json");
+      try {
+        const map = JSON.parse(await readFile(mapPath, "utf8")) as {
+          reviewed?: boolean;
+        };
+        if (map.reviewed !== true) {
+          errors.push(
+            `${relativePath}: imported role map is not reviewed; set "reviewed": true after inspecting the generated preview`,
+          );
+        }
+      } catch {
+        errors.push(`${relativePath}: imported SVG is missing its role map`);
       }
     }
   }
@@ -134,6 +163,10 @@ const brands = await loadBrands(kitDir);
 validateBrands(brands);
 const expected = await validateSources();
 await validateGenerated(brands, expected);
+
+if (warnings.length > 0) {
+  for (const warning of warnings) console.warn(`[validate] warning: ${warning}`);
+}
 
 if (errors.length > 0) {
   for (const error of errors) console.error(`[validate] ${error}`);

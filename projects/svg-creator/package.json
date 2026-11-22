@@ -6,9 +6,13 @@
   "scripts": {
     "tokens": "node .layout/asset-kit/scripts/build-tokens.mjs",
     "build:assets": "npm run tokens && node .layout/asset-kit/scripts/render-svg.mjs",
-    "validate:assets": "tsx .layout/asset-kit/scripts/validate.ts"
+    "validate:assets": "tsx .layout/asset-kit/scripts/validate.ts",
+    "ingest": "node .layout/asset-kit/scripts/ingest.mjs",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "culori": "^4.0.2",
     "puppeteer": "^24.8.1"
   },
   "devDependencies": {

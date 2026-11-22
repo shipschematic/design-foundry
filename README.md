@@ -1,14 +1,17 @@
 # Design Kits TBD
 
-Monorepo for four standalone design projects, extracted from the `design-kits`
-repository with their full Git history.
+Monorepo for three standalone design projects, extracted from the `design-kits`
+repository with their full Git history. `svg-colorit` is archived; its ingest
+role is now part of `svg-creator`.
 
 ```text
 projects/
   mockup-gallery/   static HTML
-  svg-colorit/      Python, uv
   svg-creator/      Node, npm
   tldraw-custom/    Node, npm
+
+archived/
+  svg-colorit/      superseded by svg-creator ingest
 ```
 
 Each project keeps its own runtime, lockfile, dependencies, and release
@@ -20,14 +23,6 @@ lifecycle.
 node scripts/check-projects.mjs          # verify every manifest path exists
 node scripts/export-app.mjs --list       # list exportable projects
 node scripts/export-app.mjs svg-creator  # export one project to exports/
-```
-
-Python projects use uv:
-
-```bash
-cd projects/svg-colorit
-uv sync
-uv run recolor_svgs.py
 ```
 
 ## Publish the mockup gallery

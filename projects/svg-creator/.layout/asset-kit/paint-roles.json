@@ -1,0 +1,30 @@
+{
+  "$description": "Canonical illustration palette. Foreign SVGs are normalized into these five semantic roles before the brand build. Keep the hex values in sync with assets/; the CSS vars are legacy aliases resolved by styles/global.css.",
+  "roles": {
+    "ink": {
+      "hex": "#432818",
+      "cssVar": "--brand-espresso",
+      "description": "Outlines, darkest fills, and high-contrast marks."
+    },
+    "body": {
+      "hex": "#EFE3D2",
+      "cssVar": "--brand-wheat",
+      "description": "Ivory body fill and light shapes."
+    },
+    "accent": {
+      "hex": "#BB9457",
+      "cssVar": "--brand-harvest",
+      "description": "Gold accent and highlights."
+    },
+    "midtone": {
+      "hex": "#99582A",
+      "cssVar": "--brand-rust",
+      "description": "Warm midtone and secondary surfaces."
+    },
+    "shadow": {
+      "hex": "#6F1D1B",
+      "cssVar": "--brand-maroon",
+      "description": "Maroon shadow, depth, and CTA emphasis."
+    }
+  }
+}

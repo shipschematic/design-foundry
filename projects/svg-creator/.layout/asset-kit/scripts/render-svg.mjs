@@ -11,6 +11,9 @@ import { fileURLToPath } from "node:url";
 import fg from "fast-glob";
 import { optimize } from "svgo";
 
+import paletteData from "../paint-roles.json" with { type: "json" };
+import { tokenizePaints } from "./paint.mjs";
+
 const kitDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rootDir = path.resolve(kitDir, "../..");
 const assetsDir = path.join(rootDir, "assets");
@@ -22,42 +25,12 @@ const args = process.argv.slice(2);
 const brandIndex = args.indexOf("--brand");
 const onlyBrand = brandIndex === -1 ? null : args[brandIndex + 1];
 
-const COLOR_MAP = [
-  { hex: "#432818", cssVar: "--brand-espresso", fallback: "#432818" },
-  { hex: "#6f1d1b", cssVar: "--brand-maroon", fallback: "#6F1D1B" },
-  { hex: "#99582a", cssVar: "--brand-rust", fallback: "#99582A" },
-  { hex: "#bb9457", cssVar: "--brand-harvest", fallback: "#BB9457" },
-  { hex: "#efe3d2", cssVar: "--brand-wheat", fallback: "#EFE3D2" },
-];
-
-function colorVar(hex) {
-  const entry = COLOR_MAP.find((item) => item.hex === hex.toLowerCase());
-  return entry ? `var(${entry.cssVar}, ${entry.fallback})` : null;
-}
-
-function tokenizeMarkup(markup) {
-  const attributePattern =
-    /\b(fill|stroke|stop-color|flood-color|color)="(#[0-9A-Fa-f]{6})"/g;
-  const stylePattern =
-    /\b(fill|stroke|stop-color|flood-color)\s*:\s*(#[0-9A-Fa-f]{6})/g;
-
-  const swap = (part) =>
-    part
-      .replace(attributePattern, (match, attribute, hex) => {
-        const replacement = colorVar(hex);
-        return replacement ? `${attribute}="${replacement}"` : match;
-      })
-      .replace(stylePattern, (match, attribute, hex) => {
-        const replacement = colorVar(hex);
-        return replacement ? `${attribute}: ${replacement}` : match;
-      });
-
-  // Never touch comments: `var(--...)` would introduce `--` inside XML comments.
-  return markup
-    .split(/(<!--[\s\S]*?-->)/g)
-    .map((part, index) => (index % 2 === 1 ? part : swap(part)))
-    .join("");
-}
+const COLOR_MAP = new Map(
+  Object.values(paletteData.roles).map((role) => [
+    role.hex.toLowerCase(),
+    `var(${role.cssVar}, ${role.hex})`,
+  ]),
+);
 
 async function waitForReady() {
   if (existsSync(cssPath) && existsSync(globalCssPath)) return;
@@ -122,7 +95,8 @@ async function resolveCssVariables(page) {
       if (depth > 5) return value;
       return value.replace(pattern, (_match, name, fallback) => {
         const direct = rootStyle.getPropertyValue(name).trim();
-        const base = direct || String(fallback ?? "").trim();
+        const base = direct || (fallback == null ? "" : fallback.trim());
+        if (!base) return _match;
         return base.includes("var(") ? resolveValue(base, depth + 1) : base;
       });
     };
@@ -132,6 +106,10 @@ async function resolveCssVariables(page) {
         if (!attribute.value.includes("var(--")) continue;
         element.setAttribute(attribute.name, resolveValue(attribute.value));
       }
+    }
+
+    for (const style of document.querySelectorAll("svg style")) {
+      style.textContent = resolveValue(style.textContent);
     }
   });
 }
@@ -149,16 +127,37 @@ async function extractSvg(page, assetPath) {
   }, assetPath);
 }
 
+async function unreviewedImports(sources) {
+  const pending = [];
+  for (const source of sources) {
+    if (!source.relativePath.startsWith("imported/")) continue;
+    const mapPath = path.join(
+      assetsDir,
+      source.relativePath.replace(/\.svg$/i, ".roles.json"),
+    );
+    if (!existsSync(mapPath)) {
+      pending.push(`${source.relativePath} (missing role map)`);
+      continue;
+    }
+    const map = JSON.parse(await fs.readFile(mapPath, "utf8"));
+    if (map.reviewed !== true) pending.push(source.relativePath);
+  }
+  return pending;
+}
+
 async function main() {
   await waitForReady();
 
   const selectedBrands = await brands();
   if (selectedBrands.length === 0) throw new Error("No brands selected.");
 
-  const sourceFiles = await fg("assets/**/*.svg", {
-    cwd: rootDir,
-    absolute: true,
-  });
+  const sourceFiles = (
+    await fg("assets/**/*.svg", {
+      cwd: rootDir,
+      absolute: true,
+      ignore: ["**/*.source.svg"],
+    })
+  ).sort((a, b) => a.localeCompare(b));
   if (sourceFiles.length === 0) throw new Error("No source SVGs found.");
 
   const sources = await Promise.all(
@@ -167,6 +166,13 @@ async function main() {
       markup: await fs.readFile(file, "utf8"),
     })),
   );
+
+  const pendingReview = await unreviewedImports(sources);
+  if (pendingReview.length > 0) {
+    console.log(
+      `[render] ${pendingReview.length} imported SVG(s) still need review: ${pendingReview.join(", ")}`,
+    );
+  }
 
   const themesCss = await fs.readFile(cssPath, "utf8");
   const globalCss = (await fs.readFile(globalCssPath, "utf8")).replace(
@@ -189,7 +195,7 @@ async function main() {
     for (const brand of selectedBrands) {
       const html = `<!doctype html><html data-brand="${brand.id}"><head><meta charset="utf-8"><style>${css}</style></head><body style="margin:0">${sources
         .map((source) =>
-          tokenizeMarkup(source.markup).replace(
+          tokenizePaints(source.markup, COLOR_MAP).replace(
             /<svg\b/,
             `<svg data-asset="${source.relativePath}"`,
           ),

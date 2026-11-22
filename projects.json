@@ -6,19 +6,12 @@
       "source": "https://github.com/shipschematic/mockup-gallery.git",
       "description": "Static HTML/CSS product mockups"
     },
-    "svg-colorit": {
-      "path": "projects/svg-colorit",
-      "type": "python",
-      "packageManager": "uv",
-      "source": "https://github.com/shipschematic/svg-colorit.git",
-      "description": "Batch SVG palette replacement"
-    },
     "svg-creator": {
       "path": "projects/svg-creator",
       "type": "node",
       "packageManager": "npm",
       "source": "https://github.com/shipschematic/svg-creator.git",
-      "description": "Branded SVG asset generator"
+      "description": "Branded SVG build with foreign SVG ingest"
     },
     "tldraw-custom": {
       "path": "projects/tldraw-custom",
