@@ -3,6 +3,10 @@
 A brand-aware SVG asset factory. Canonical sources live in `assets/`; brand
 output lives in `generated/`.
 
+> `assets/` is local input data and is ignored by Git. A clone does not include
+> it; restore the canonical SVGs before running `build:assets` or
+> `validate:assets`.
+
 The build never draws new artwork. It applies the two Token Motion brand
 palettes to authored SVG geometry and writes standalone files:
 

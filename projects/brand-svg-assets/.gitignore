@@ -1,3 +1,6 @@
+# canonical source inputs are local-only
+assets/
+
 node_modules/
 dist/
 *.log

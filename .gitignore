@@ -2,6 +2,9 @@
 *.log
 exports/
 
+# local SVG input data
+projects/brand-svg-assets/assets/
+
 # dependencies and build output
 node_modules/
 dist/
