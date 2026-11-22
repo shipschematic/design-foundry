@@ -1,7 +1,7 @@
 # Maintainers
 
-These instructions are for repository maintainers with write access. They are
-not required to use any project in this monorepo.
+These instructions are for repository maintainers with write access. You do
+not need them to use any project in this monorepo.
 
 ## Publish the mockup gallery
 

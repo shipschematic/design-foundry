@@ -1,10 +1,8 @@
 # Design Foundry
 
-Monorepo for standalone design tools and brand asset applications.
-`mockup-gallery`, `brand-svg-assets`, and `tldraw-custom` were extracted from
-the `design-kits` repository with their history. `ico-creator` is a new
-single-file app. `svg-colorit` is archived; its ingest role is now part of
-`brand-svg-assets`.
+A monorepo for standalone design tools and brand asset applications. Each
+project keeps its own runtime, dependencies, and release lifecycle where
+applicable.
 
 ## Project previews
 
@@ -26,9 +24,10 @@ SVG, and multi-size ICO export. Open [the app](projects/ico-creator) or read its
 ### Brand SVG assets
 
 Brand-aware SVG build with foreign SVG ingest and a review gate. Canonical
-source SVGs live under `projects/brand-svg-assets/assets/` in the working copy
-but are ignored by Git; generated brand output is tracked. See the
-[project README](projects/brand-svg-assets/README.md).
+source SVGs are local inputs under `projects/brand-svg-assets/assets/` and are
+ignored by Git, so a clone does not include them. Generated brand output is
+tracked. See the [project README](projects/brand-svg-assets/README.md) before
+running the build.
 
 ### tldraw custom
 
@@ -44,21 +43,16 @@ projects/
   brand-svg-assets/ Node, npm
   tldraw-custom/    Node, npm
 
-archived/
-  svg-colorit/      superseded by brand-svg-assets ingest
-
 docs/screenshots/   README previews
 ```
-
-Each project keeps its own runtime and dependencies where applicable.
 
 ## Commands
 
 ```bash
-node scripts/check-projects.mjs          # verify every manifest path exists
-node scripts/export-app.mjs --list       # list exportable projects
-node scripts/export-app.mjs ico-creator  # export the single-file icon studio
-node scripts/export-app.mjs brand-svg-assets  # export one project to exports/
+node scripts/check-projects.mjs                 # verify every manifest path exists
+node scripts/export-app.mjs --list              # list exportable projects
+node scripts/export-app.mjs ico-creator         # export the single-file icon studio
+node scripts/export-app.mjs brand-svg-assets    # export one project to exports/
 ```
 
 ## Maintainers
@@ -69,6 +63,7 @@ are for maintainers with write access and live in
 
 ## History
 
-The migrated project commits and merge history were filtered from `design-kits`
-with `git filter-repo`. Paths remain `projects/<name>/...`, so `git log --follow`
-works on migrated files. `ico-creator` was added directly to this repository.
+The migrated project commits and merge history were filtered from the
+`design-kits` repository with `git filter-repo`. Paths remain
+`projects/<name>/...`, so `git log --follow` works on migrated files.
+`ico-creator` was added directly to this repository.
