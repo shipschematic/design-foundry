@@ -6,6 +6,11 @@
       "source": "https://github.com/shipschematic/mockup-gallery.git",
       "description": "Static HTML/CSS product mockups"
     },
+    "ico-creator": {
+      "path": "projects/ico-creator",
+      "type": "static",
+      "description": "Single-file icon studio with PNG, SVG, and ICO export"
+    },
     "brand-svg-assets": {
       "path": "projects/brand-svg-assets",
       "type": "node",

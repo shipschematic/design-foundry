@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f0d0b'/%3E%3Cpath d='M9 9h6v6H9zM17 9h6v6h-6zM9 17h6v6H9zM17 17h6v6h-6z' fill='none' stroke='%23e07a3d' stroke-width='1.6'/%3E%3C/svg%3E">
+<title>Ico Creator — Icon Studio</title>
+<style>
+  :root {
+    --bg: #0f0d0b;
+    --surface: #1a1612;
+    --surface-2: #211c17;
+    --border: #2e2820;
+    --border-strong: #4a3d30;
+    --ink: #f2ebe0;
+    --muted: #9a8b78;
+    --accent: #e07a3d;
+    --accent-soft: rgba(224, 122, 61, .14);
+    --rule: #c9a27a;
+    --green: #6bcb77;
+    --blue: #5b9fd4;
+    --purple: #a78bfa;
+    --danger: #f08a7a;
+    --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --focus: #f0a36d;
+    --radius: 10px;
+    --shadow: 0 18px 50px rgba(0, 0, 0, .38);
+  }
+
+  * { box-sizing: border-box; }
+  html { min-width: 320px; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1000px 500px at 12% -12%, rgba(224, 122, 61, .10), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, rgba(201, 162, 122, .06), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select { font: inherit; }
+  button { color: inherit; }
+  button, select, input[type="color"], input[type="range"] { cursor: pointer; }
+  button:disabled { cursor: wait; opacity: .65; }
+  svg { display: block; }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 16px;
+    top: 12px;
+    z-index: 100;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-150%);
+    transition: transform .15s ease;
+  }
+  .skip-link:focus { transform: translateY(0); }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 67px;
+    padding: 12px 22px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(15, 13, 11, .88);
+    backdrop-filter: blur(14px);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(242, 235, 224, .03);
+  }
+  .brand-mark svg { width: 22px; height: 22px; color: var(--accent); }
+  .brand-copy { display: grid; gap: 1px; min-width: 0; }
+  .brand-copy strong {
+    font-size: 15px;
+    letter-spacing: -.2px;
+    white-space: nowrap;
+  }
+  .brand-copy span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+  .count {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+
+  .btn {
+    min-height: 40px;
+    padding: 9px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn:hover { background: var(--surface-2); border-color: var(--rule); }
+  .btn.ghost { background: transparent; }
+  .btn.ghost:hover { background: rgba(242, 235, 224, .05); }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #211006;
+  }
+  .btn.primary:hover { background: #ef945f; border-color: #ef945f; }
+  .btn.small { min-height: 34px; padding: 7px 10px; font-size: 12px; }
+
+  .studio {
+    display: grid;
+    grid-template-columns: 304px minmax(0, 1fr) 320px;
+    height: calc(100dvh - 67px);
+    min-height: 620px;
+  }
+
+  .library, .controls {
+    min-height: 0;
+    background: rgba(26, 22, 18, .58);
+  }
+  .library {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+  }
+  .controls {
+    overflow-y: auto;
+    border-left: 1px solid var(--border);
+    padding: 20px 18px 28px;
+  }
+
+  .library-tools {
+    display: grid;
+    gap: 9px;
+    padding: 16px 14px 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search {
+    position: relative;
+    display: block;
+  }
+  .search svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search input, .filter-select {
+    width: 100%;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .search input { padding: 0 12px 0 36px; }
+  .filter-select { padding: 0 30px 0 11px; color: var(--muted); }
+  .search input::placeholder { color: #8d7c69; }
+  .search input:focus, .filter-select:focus { border-color: var(--rule); outline: none; }
+
+  .icon-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 5px;
+    padding: 11px;
+    scrollbar-color: var(--border-strong) transparent;
+    scrollbar-width: thin;
+    --icon-fg: #f2ebe0;
+    --accent: #e07a3d;
+  }
+
+  .lib-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    min-height: 50px;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+  }
+  .lib-item:hover { background: var(--surface); border-color: var(--border); }
+  .lib-item[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: rgba(224, 122, 61, .55);
+  }
+  .lib-preview {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #0c0a08;
+    color: var(--icon-fg);
+  }
+  .lib-preview svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .lib-label {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lib-item[aria-pressed="true"] .lib-label { color: var(--ink); }
+
+  .empty-state {
+    margin: 18px 14px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .stage {
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 30px 28px;
+  }
+
+  .stage-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .eyebrow {
+    margin: 0 0 5px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .065em;
+    text-transform: uppercase;
+  }
+  .stage h1 {
+    margin: 0;
+    font-size: clamp(24px, 3.2vw, 32px);
+    font-weight: 600;
+    letter-spacing: -.055em;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+  .stage-note {
+    max-width: 60ch;
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .preview-shell {
+    display: grid;
+    place-items: center;
+    min-height: 280px;
+    margin-top: 22px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background-color: #12100d;
+    background-image: radial-gradient(rgba(242, 235, 224, .075) 1px, transparent 1px);
+    background-size: 13px 13px;
+    box-shadow: var(--shadow);
+  }
+  .preview {
+    width: min(100%, 352px);
+    aspect-ratio: 1;
+  }
+  .preview svg { width: 100%; height: 100%; }
+
+  .size-wrap {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .size-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+  }
+  .size-strip {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    min-height: 90px;
+    flex-wrap: wrap;
+  }
+  .size-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+  }
+  .size-icon { display: grid; place-items: center; }
+  .size-icon svg { width: 100%; height: 100%; }
+
+  .export-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+  .export-size { display: grid; gap: 6px; }
+  .export-size label {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .export-size select {
+    height: 40px;
+    min-width: 102px;
+    padding: 0 30px 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .export-note {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .control-section {
+    min-width: 0;
+    margin: 0 0 25px;
+    padding: 0;
+    border: 0;
+  }
+  .control-section:last-child { margin-bottom: 0; }
+  .control-section legend {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--rule);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+
+  .color-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .color-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 7px 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .color-control input[type="color"] {
+    width: 33px;
+    height: 31px;
+    flex: 0 0 33px;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: transparent;
+  }
+  .preset-row { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; }
+  .preset {
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid rgba(242, 235, 224, .22);
+    border-radius: 50%;
+  }
+  .preset:hover { border-color: var(--ink); }
+  .preset[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+  }
+  .segmented button {
+    min-height: 34px;
+    padding: 7px 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .segmented button:hover { color: var(--ink); background: var(--surface); }
+  .segmented button[aria-pressed="true"] {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+
+  .range-row { display: grid; gap: 7px; margin-top: 14px; }
+  .range-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .range-label output {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+  input[type="range"]:disabled { opacity: .45; cursor: not-allowed; }
+
+  .export-summary {
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.65;
+  }
+  .hint {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 80;
+    max-width: min(92vw, 440px);
+    padding: 10px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 1180px) {
+    .studio { grid-template-columns: 270px minmax(0, 1fr) 292px; }
+    .stage { padding: 22px 22px 26px; }
+  }
+
+  @media (max-width: 980px) {
+    .studio {
+      grid-template-columns: 260px minmax(0, 1fr);
+      height: auto;
+      min-height: 0;
+    }
+    .library { max-height: 590px; }
+    .controls {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      border-top: 1px solid var(--border);
+      border-left: 0;
+      padding: 20px 18px;
+    }
+    .control-section { margin-bottom: 0; }
+    .export-summary { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 700px) {
+    .topbar { padding: 10px 14px; min-height: 61px; }
+    .brand-mark { width: 34px; height: 34px; }
+    .count { display: none; }
+    .studio { display: block; }
+    .library {
+      max-height: 318px;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .icon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lib-item { min-height: 44px; padding: 5px; gap: 6px; }
+    .lib-preview { width: 27px; height: 27px; flex-basis: 27px; }
+    .lib-label { font-size: 9.5px; }
+    .stage { padding: 20px 14px 26px; }
+    .preview-shell { min-height: 240px; padding: 16px; }
+    .size-strip { gap: 11px; }
+    .controls {
+      display: block;
+      padding: 18px 14px 28px;
+    }
+    .control-section { margin-bottom: 24px; }
+    .export-summary { margin-top: 0; }
+  }
+
+  @media (max-width: 390px) {
+    .icon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .brand-copy span { display: none; }
+    .top-actions .btn { padding-left: 10px; padding-right: 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+    }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#studio">Skip to studio</a>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"></rect>
+        <path d="M14 17.5h7M17.5 14v7"></path>
+      </svg>
+    </div>
+    <div class="brand-copy">
+      <strong>Ico Creator</strong>
+      <span>Single-file icon studio</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="count" id="count">160 icons</span>
+    <button class="btn ghost" id="importBtn" type="button">Import SVG</button>
+  </div>
+</header>
+
+<main class="studio" id="studio" tabindex="-1">
+  <aside class="library" aria-label="Icon library">
+    <div class="library-tools">
+      <label class="search">
+        <span class="sr-only">Search icons</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <input id="search" type="search" placeholder="Search icons…" autocomplete="off" spellcheck="false">
+      </label>
+      <label>
+        <span class="sr-only">Filter by category</span>
+        <select class="filter-select" id="category"></select>
+      </label>
+    </div>
+    <div class="icon-grid" id="libraryGrid" aria-label="Available icons"></div>
+    <p class="empty-state" id="emptyState" hidden>No icons match that search.</p>
+  </aside>
+
+  <section class="stage" aria-label="Icon preview">
+    <div class="stage-head">
+      <div>
+        <p class="eyebrow" id="iconCategory">Brand marks</p>
+        <h1 id="iconTitle" aria-live="polite">Ship of Commits</h1>
+        <p class="stage-note" id="iconNote"></p>
+      </div>
+      <button class="btn ghost small" id="resetBtn" type="button">Reset style</button>
+    </div>
+
+    <div class="preview-shell">
+      <div class="preview" id="preview"></div>
+    </div>
+
+    <div class="size-wrap">
+      <div class="size-head">
+        <span>Rendered sizes</span>
+        <span>Actual pixels</span>
+      </div>
+      <div class="size-strip" id="sizeStrip"></div>
+    </div>
+
+    <div class="export-bar" role="group" aria-label="Export icon">
+      <div class="export-size">
+        <label for="size">PNG size</label>
+        <select id="size">
+          <option value="16">16 px</option>
+          <option value="24">24 px</option>
+          <option value="32">32 px</option>
+          <option value="48">48 px</option>
+          <option value="64">64 px</option>
+          <option value="128">128 px</option>
+          <option value="256" selected>256 px</option>
+          <option value="512">512 px</option>
+        </select>
+      </div>
+      <button class="btn primary" id="pngBtn" type="button">Download PNG</button>
+      <button class="btn" id="icoBtn" type="button">Download ICO</button>
+      <button class="btn" id="svgBtn" type="button">Download SVG</button>
+    </div>
+    <p class="export-note">PNG exports the selected size. ICO bundles 16, 32, 48, 64, 128, and 256 px. SVG keeps the vector source.</p>
+  </section>
+
+  <aside class="controls" aria-label="Icon settings">
+    <fieldset class="control-section">
+      <legend>Color</legend>
+      <div class="color-grid">
+        <label class="color-control" for="fg">
+          <span>Icon</span>
+          <input id="fg" type="color" value="#f2ebe0" aria-label="Icon color">
+        </label>
+        <label class="color-control" for="accent">
+          <span>Accent</span>
+          <input id="accent" type="color" value="#e07a3d" aria-label="Accent color">
+        </label>
+      </div>
+      <div class="preset-row" id="presetRow" aria-label="Icon color presets"></div>
+    </fieldset>
+
+    <fieldset class="control-section">
+      <legend>Stroke</legend>
+      <div class="segmented" id="styleToggle" role="group" aria-label="Icon style">
+        <button type="button" data-style="stroke" aria-pressed="true">Stroke</button>
+        <button type="button" data-style="filled" aria-pressed="false">Filled</button>
+      </div>
+      <div class="range-row">
+        <label class="range-label" for="weight">
+          <span>Weight</span>
+          <output id="weightOut" for="weight">1.75</output>
+        </label>
+        <input id="weight" type="range" min="1" max="3" step="0.05" value="1.75">
+      </div>
+    </fieldset>
+
+    <fieldset class="control-section">
+      <legend>Background</legend>
+      <div class="segmented" id="bgToggle" role="group" aria-label="Background shape">
+        <button type="button" data-bg="none" aria-pressed="false">None</button>
+        <button type="button" data-bg="rounded" aria-pressed="true">Rounded</button>
+        <button type="button" data-bg="square" aria-pressed="false">Square</button>
+        <button type="button" data-bg="circle" aria-pressed="false">Circle</button>
+      </div>
+      <label class="color-control" for="bgColor" style="margin-top:10px">
+        <span>Background</span>
+        <input id="bgColor" type="color" value="#1a1612" aria-label="Background color">
+      </label>
+      <div class="range-row">
+        <label class="range-label" for="padding">
+          <span>Padding</span>
+          <output id="paddingOut" for="padding">10%</output>
+        </label>
+        <input id="padding" type="range" min="0" max="24" step="1" value="10">
+      </div>
+    </fieldset>
+
+    <fieldset class="control-section">
+      <legend>Export</legend>
+      <div class="export-summary" id="exportSummary"></div>
+      <p class="hint">Everything runs locally. Imported SVGs are sanitized before preview. Nothing is uploaded.</p>
+    </fieldset>
+  </aside>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input id="fileInput" type="file" accept=".svg,image/svg+xml" hidden>
+
+<script>
+const ICONS = [{"id":"brand-1","name":"Ship of Commits","category":"Brand marks","viewBox":"0 0 48 48","note":"The sail IS the contribution graph.","svg":"<path d=\"M8 33 Q24 40 40 33\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 37 H42\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M23 33 V10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"11\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"28\" y=\"11\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"32\" y=\"11\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"36\" y=\"11\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"24\" y=\"15\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"28\" y=\"15\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"32\" y=\"15\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"36\" y=\"15\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"24\" y=\"19\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"28\" y=\"19\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"32\" y=\"19\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"36\" y=\"19\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"24\" y=\"23\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"28\" y=\"23\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"32\" y=\"23\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"36\" y=\"23\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/>"},{"id":"brand-2","name":"Pixel Ship","category":"Brand marks","viewBox":"0 0 48 48","note":"A ship built out of commit cells.","svg":"<rect x=\"10\" y=\"10\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"14\" y=\"10\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"18\" y=\"10\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"22\" y=\"10\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"26\" y=\"10\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"30\" y=\"10\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"34\" y=\"10\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"10\" y=\"14\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"14\" y=\"14\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"18\" y=\"14\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"22\" y=\"14\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"26\" y=\"14\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"30\" y=\"14\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"34\" y=\"14\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"10\" y=\"18\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"14\" y=\"18\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"18\" y=\"18\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"22\" y=\"18\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"26\" y=\"18\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"30\" y=\"18\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"34\" y=\"18\" width=\"4\" height=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"10\" y=\"22\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"14\" y=\"22\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"18\" y=\"22\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"22\" y=\"22\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"26\" y=\"22\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"30\" y=\"22\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"34\" y=\"22\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"10\" y=\"26\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"14\" y=\"26\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"18\" y=\"26\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"22\" y=\"26\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"26\" y=\"26\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"30\" y=\"26\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"34\" y=\"26\" width=\"4\" height=\"4\" fill=\"var(--accent)\"/>"},{"id":"brand-3","name":"Ship on Commits","category":"Brand marks","viewBox":"0 0 48 48","note":"Sailing across a sea of commits.","svg":"<path d=\"M14 22 Q24 28 34 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 22 V6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 6 V18 L15 18 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10\" y=\"30\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"14\" y=\"30\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"18\" y=\"30\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"22\" y=\"30\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"26\" y=\"30\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"30\" y=\"30\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"34\" y=\"30\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"10\" y=\"34\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"14\" y=\"34\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"18\" y=\"34\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"22\" y=\"34\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"26\" y=\"34\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"30\" y=\"34\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"34\" y=\"34\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/>"},{"id":"brand-4","name":"Bow Into Grid","category":"Brand marks","viewBox":"0 0 48 48","note":"Shipping into the grid, one cell at a time.","svg":"<path d=\"M5 26 L16 22 L16 30 Z\" fill=\"var(--accent)\"/><path d=\"M12 22 V10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 22 L7 10 L12 10 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"14\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"24\" y=\"14\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"28\" y=\"14\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"32\" y=\"14\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"20\" y=\"18\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"24\" y=\"18\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"28\" y=\"18\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"32\" y=\"18\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"20\" y=\"22\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"24\" y=\"22\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"28\" y=\"22\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"32\" y=\"22\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"20\" y=\"26\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"24\" y=\"26\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"28\" y=\"26\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"32\" y=\"26\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/>"},{"id":"brand-5","name":"Shipping Trend","category":"Brand marks","viewBox":"0 0 48 48","note":"Commits trending up — that IS shipping.","svg":"<rect x=\"10\" y=\"10\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"14\" y=\"10\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"18\" y=\"10\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"22\" y=\"10\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"26\" y=\"10\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"10\" y=\"14\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"14\" y=\"14\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"18\" y=\"14\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"22\" y=\"14\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"26\" y=\"14\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"10\" y=\"18\" width=\"3\" height=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"14\" y=\"18\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"18\" y=\"18\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"22\" y=\"18\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"26\" y=\"18\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"10\" y=\"22\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"14\" y=\"22\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"18\" y=\"22\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"22\" y=\"22\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><rect x=\"26\" y=\"22\" width=\"3\" height=\"3\" fill=\"var(--accent)\"/><path d=\"M8 26 H32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M29 7 L35 10 L29 13 Z\" fill=\"var(--accent)\"/>"},{"id":"icon-1","name":"agent","category":"01 · Core Agent","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"16\" r=\"7\"/>\n            <path d=\"M10 38c0-7.7 6.3-14 14-14s14 6.3 14 14\"/>\n            <path d=\"M24 23v6M18 29h12\"/>"},{"id":"icon-2","name":"agent-loop","category":"01 · Core Agent","viewBox":"0 0 48 48","svg":"<path d=\"M12 24a12 12 0 1 1 4.2 9.2\"/>\n            <path d=\"M12 24l-4-1.5M12 24l1.5-4\"/>\n            <circle cx=\"24\" cy=\"24\" r=\"3\"/>"},{"id":"icon-3","name":"tool","category":"01 · Core Agent","viewBox":"0 0 48 48","svg":"<path d=\"M28 12l8 8-16 16-8-8 16-16z\"/>\n            <path d=\"M14 34l-4 4\"/>\n            <path d=\"M32 16l4-4\"/>"},{"id":"icon-4","name":"tool-call","category":"01 · Core Agent","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"12\" width=\"20\" height=\"24\" rx=\"2\"/>\n            <path d=\"M28 20h8l4 4v12a2 2 0 0 1-2 2H28\"/>\n            <path d=\"M14 20h8M14 26h6M14 32h4\"/>"},{"id":"icon-5","name":"reasoning","category":"01 · Core Agent","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"20\" r=\"10\"/>\n            <path d=\"M24 30v6M18 38h12\"/>\n            <path d=\"M20 17h8M20 23h5\"/>"},{"id":"icon-6","name":"planning","category":"01 · Core Agent","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"28\" height=\"28\" rx=\"2\"/>\n            <path d=\"M16 18h16M16 24h12M16 30h8\"/>\n            <circle cx=\"34\" cy=\"14\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-7","name":"memory","category":"01 · Core Agent","viewBox":"0 0 48 48","svg":"<rect x=\"12\" y=\"10\" width=\"24\" height=\"28\" rx=\"2\"/>\n            <path d=\"M18 16h12M18 22h12M18 28h8\"/>\n            <path d=\"M12 18h-3M12 24h-3M12 30h-3\"/>\n            <path d=\"M36 18h3M36 24h3M36 30h3\"/>"},{"id":"icon-8","name":"state","category":"01 · Core Agent","viewBox":"0 0 48 48","svg":"<circle cx=\"16\" cy=\"24\" r=\"6\"/>\n            <circle cx=\"32\" cy=\"16\" r=\"5\"/>\n            <circle cx=\"32\" cy=\"32\" r=\"5\"/>\n            <path d=\"M21.5 21.5l5-3M21.5 26.5l5 3\"/>"},{"id":"icon-9","name":"context-window","category":"02 · Context Engineering","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"12\" width=\"32\" height=\"24\" rx=\"2\"/>\n            <path d=\"M8 20h32\"/>\n            <path d=\"M14 28h8M14 32h12\"/>\n            <path d=\"M36 8v4M40 12h-4\"/>"},{"id":"icon-10","name":"rag","category":"02 · Context Engineering","viewBox":"0 0 48 48","svg":"<circle cx=\"18\" cy=\"20\" r=\"8\"/>\n            <path d=\"M24 26l8 8\"/>\n            <path d=\"M30 12h10v10\"/>\n            <path d=\"M30 22l10-10\"/>"},{"id":"icon-11","name":"embeddings","category":"02 · Context Engineering","viewBox":"0 0 48 48","svg":"<circle cx=\"14\" cy=\"16\" r=\"3\"/>\n            <circle cx=\"28\" cy=\"12\" r=\"3\"/>\n            <circle cx=\"36\" cy=\"22\" r=\"3\"/>\n            <circle cx=\"20\" cy=\"30\" r=\"3\"/>\n            <circle cx=\"32\" cy=\"34\" r=\"3\"/>\n            <path d=\"M16.5 18l9.5-4M30 15l5 5.5M34 25l-11 6M22.5 28.5l8.5 4\"/>"},{"id":"icon-12","name":"prompt","category":"02 · Context Engineering","viewBox":"0 0 48 48","svg":"<path d=\"M12 14h24v16H18l-6 6V14z\"/>\n            <path d=\"M18 20h12M18 26h8\"/>"},{"id":"icon-13","name":"chunk","category":"02 · Context Engineering","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"12\" height=\"12\" rx=\"1.5\"/>\n            <rect x=\"26\" y=\"10\" width=\"12\" height=\"12\" rx=\"1.5\"/>\n            <rect x=\"10\" y=\"26\" width=\"12\" height=\"12\" rx=\"1.5\"/>\n            <rect x=\"26\" y=\"26\" width=\"12\" height=\"12\" rx=\"1.5\"/>"},{"id":"icon-14","name":"retrieval","category":"02 · Context Engineering","viewBox":"0 0 48 48","svg":"<circle cx=\"22\" cy=\"22\" r=\"10\"/>\n            <path d=\"M30 30l8 8\"/>\n            <path d=\"M18 18l4 4M18 26l8-8\"/>"},{"id":"icon-15","name":"token","category":"02 · Context Engineering","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"16\" width=\"28\" height=\"16\" rx=\"2\"/>\n            <path d=\"M16 22h4M24 22h8\"/>\n            <path d=\"M16 28h16\"/>"},{"id":"icon-16","name":"context-inject","category":"02 · Context Engineering","viewBox":"0 0 48 48","svg":"<rect x=\"14\" y=\"10\" width=\"20\" height=\"28\" rx=\"2\"/>\n            <path d=\"M8 24h6M34 24h6\"/>\n            <path d=\"M6 20v8M42 20v8\"/>\n            <path d=\"M20 20h8M20 26h5\"/>"},{"id":"icon-17","name":"architecture","category":"03 · System Design","viewBox":"0 0 48 48","svg":"<rect x=\"16\" y=\"8\" width=\"16\" height=\"10\" rx=\"1.5\"/>\n            <rect x=\"8\" y=\"30\" width=\"12\" height=\"10\" rx=\"1.5\"/>\n            <rect x=\"28\" y=\"30\" width=\"12\" height=\"10\" rx=\"1.5\"/>\n            <path d=\"M24 18v6M14 30v-6h20v6\"/>"},{"id":"icon-18","name":"pipeline","category":"03 · System Design","viewBox":"0 0 48 48","svg":"<circle cx=\"12\" cy=\"24\" r=\"5\"/>\n            <circle cx=\"24\" cy=\"24\" r=\"5\"/>\n            <circle cx=\"36\" cy=\"24\" r=\"5\"/>\n            <path d=\"M17 24h2M29 24h2\"/>"},{"id":"icon-19","name":"orchestrator","category":"03 · System Design","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"6\"/>\n            <circle cx=\"12\" cy=\"12\" r=\"4\"/>\n            <circle cx=\"36\" cy=\"12\" r=\"4\"/>\n            <circle cx=\"12\" cy=\"36\" r=\"4\"/>\n            <circle cx=\"36\" cy=\"36\" r=\"4\"/>\n            <path d=\"M16 15l5 6M32 15l-5 6M16 33l5-6M32 33l-5-6\"/>"},{"id":"icon-20","name":"feedback-loop","category":"03 · System Design","viewBox":"0 0 48 48","svg":"<path d=\"M14 18c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10\"/>\n            <path d=\"M24 28v8l-5-4M24 36l5-4\"/>"},{"id":"icon-21","name":"branch","category":"03 · System Design","viewBox":"0 0 48 48","svg":"<path d=\"M16 10v28\"/>\n            <path d=\"M16 20h12l8-8\"/>\n            <path d=\"M28 20l8 8\"/>\n            <circle cx=\"16\" cy=\"10\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/>\n            <circle cx=\"36\" cy=\"12\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/>\n            <circle cx=\"36\" cy=\"28\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-22","name":"parallel","category":"03 · System Design","viewBox":"0 0 48 48","svg":"<path d=\"M12 12v24M20 12v24M28 12v24M36 12v24\"/>\n            <path d=\"M10 18h28M10 30h28\"/>"},{"id":"icon-23","name":"queue","category":"03 · System Design","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"16\" width=\"10\" height=\"16\" rx=\"1.5\"/>\n            <rect x=\"20\" y=\"16\" width=\"10\" height=\"16\" rx=\"1.5\"/>\n            <rect x=\"32\" y=\"16\" width=\"10\" height=\"16\" rx=\"1.5\"/>"},{"id":"icon-24","name":"gateway","category":"03 · System Design","viewBox":"0 0 48 48","svg":"<path d=\"M10 14h28v20H10z\"/>\n            <path d=\"M18 14v20M30 14v20\"/>\n            <path d=\"M10 24h8M30 24h8\"/>"},{"id":"icon-25","name":"ship","category":"04 · Shipping & Product","viewBox":"0 0 48 48","svg":"<path d=\"M8 30l4-12h24l4 12\"/>\n            <path d=\"M6 34h36\"/>\n            <path d=\"M16 18V10h4l4 8\"/>\n            <path d=\"M24 18l4-8h4v8\"/>"},{"id":"icon-26","name":"deploy","category":"04 · Shipping & Product","viewBox":"0 0 48 48","svg":"<path d=\"M24 8v22\"/>\n            <path d=\"M16 22l8 8 8-8\"/>\n            <path d=\"M10 36h28\"/>"},{"id":"icon-27","name":"iterate","category":"04 · Shipping & Product","viewBox":"0 0 48 48","svg":"<path d=\"M14 18a10 10 0 0 1 18-3\"/>\n            <path d=\"M32 12v6h-6\"/>\n            <path d=\"M34 30a10 10 0 0 1-18 3\"/>\n            <path d=\"M16 36v-6h6\"/>"},{"id":"icon-28","name":"metric","category":"04 · Shipping & Product","viewBox":"0 0 48 48","svg":"<path d=\"M10 34V18M20 34V12M30 34V22M40 34V16\"/>\n            <path d=\"M8 36h34\"/>"},{"id":"icon-29","name":"experiment","category":"04 · Shipping & Product","viewBox":"0 0 48 48","svg":"<path d=\"M18 8h12v8l8 16H10l8-16V8z\"/>\n            <path d=\"M18 8h12\"/>\n            <path d=\"M20 20h8\"/>"},{"id":"icon-30","name":"launch","category":"04 · Shipping & Product","viewBox":"0 0 48 48","svg":"<path d=\"M24 38V14\"/>\n            <path d=\"M16 22l8-10 8 10\"/>\n            <path d=\"M14 38h20\"/>\n            <circle cx=\"24\" cy=\"10\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-31","name":"version","category":"04 · Shipping & Product","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"12\" width=\"20\" height=\"24\" rx=\"2\"/>\n            <path d=\"M30 18h6a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H18\"/>\n            <path d=\"M16 20h8M16 26h8M16 32h5\"/>"},{"id":"icon-32","name":"changelog","category":"04 · Shipping & Product","viewBox":"0 0 48 48","svg":"<path d=\"M14 10h20v28H14z\"/>\n            <path d=\"M18 18h12M18 24h12M18 30h8\"/>\n            <path d=\"M14 10l4-4h12l4 4\"/>"},{"id":"icon-33","name":"model","category":"05 · AI Building Blocks","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"14\" width=\"28\" height=\"20\" rx=\"3\"/>\n            <circle cx=\"18\" cy=\"24\" r=\"3\"/>\n            <circle cx=\"30\" cy=\"24\" r=\"3\"/>\n            <path d=\"M18 24h12\"/>\n            <path d=\"M24 14v-4M20 10h8\"/>"},{"id":"icon-34","name":"inference","category":"05 · AI Building Blocks","viewBox":"0 0 48 48","svg":"<path d=\"M12 24h8l4-12 4 24 4-12h8\"/>"},{"id":"icon-35","name":"eval","category":"05 · AI Building Blocks","viewBox":"0 0 48 48","svg":"<path d=\"M14 34l6-6 6 4 10-14\"/>\n            <path d=\"M12 12h24v24H12z\"/>"},{"id":"icon-36","name":"fine-tune","category":"05 · AI Building Blocks","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"12\"/>\n            <circle cx=\"24\" cy=\"24\" r=\"4\"/>\n            <path d=\"M24 8v4M24 36v4M8 24h4M36 24h4\"/>\n            <path d=\"M13 13l3 3M32 32l3 3M13 35l3-3M32 16l3-3\"/>"},{"id":"icon-37","name":"dataset","category":"05 · AI Building Blocks","viewBox":"0 0 48 48","svg":"<ellipse cx=\"24\" cy=\"14\" rx=\"14\" ry=\"5\"/>\n            <path d=\"M10 14v8c0 2.8 6.3 5 14 5s14-2.2 14-5v-8\"/>\n            <path d=\"M10 22v8c0 2.8 6.3 5 14 5s14-2.2 14-5v-8\"/>"},{"id":"icon-38","name":"guardrail","category":"05 · AI Building Blocks","viewBox":"0 0 48 48","svg":"<path d=\"M24 8l14 6v10c0 9-6 14-14 16-8-2-14-7-14-16V14l14-6z\"/>\n            <path d=\"M18 24l4 4 8-8\"/>"},{"id":"icon-39","name":"latency","category":"05 · AI Building Blocks","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"14\"/>\n            <path d=\"M24 14v10l7 5\"/>"},{"id":"icon-40","name":"cost","category":"05 · AI Building Blocks","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"14\"/>\n            <path d=\"M24 14v4M24 30v4\"/>\n            <path d=\"M20 20c0-2 1.8-3.5 4-3.5s4 1.2 4 3c0 3-8 2-8 6 0 2 1.8 3.5 4 3.5s4-1.5 4-3.5\"/>"},{"id":"icon-41","name":"trigger","category":"06 · Workflow & Signals","viewBox":"0 0 48 48","svg":"<path d=\"M20 8l-6 16h8l-4 16 18-22h-10l6-10z\"/>"},{"id":"icon-42","name":"event","category":"06 · Workflow & Signals","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"4\"/>\n            <circle cx=\"24\" cy=\"24\" r=\"10\"/>\n            <circle cx=\"24\" cy=\"24\" r=\"16\"/>"},{"id":"icon-43","name":"signal","category":"06 · Workflow & Signals","viewBox":"0 0 48 48","svg":"<path d=\"M12 30c4-8 8-12 12-12s8 4 12 12\"/>\n            <path d=\"M8 34c6-12 11-18 16-18s10 6 16 18\"/>\n            <circle cx=\"24\" cy=\"34\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-44","name":"checkpoint","category":"06 · Workflow & Signals","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"14\"/>\n            <path d=\"M16 24l5 5 11-11\"/>"},{"id":"icon-45","name":"retry","category":"06 · Workflow & Signals","viewBox":"0 0 48 48","svg":"<path d=\"M14 20a10 10 0 1 1 2 12\"/>\n            <path d=\"M14 20H8v6\"/>"},{"id":"icon-46","name":"timeout","category":"06 · Workflow & Signals","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"14\"/>\n            <path d=\"M24 16v8h8\"/>\n            <path d=\"M18 10l-2-4M30 10l2-4\"/>"},{"id":"icon-47","name":"log","category":"06 · Workflow & Signals","viewBox":"0 0 48 48","svg":"<path d=\"M12 10h24v28H12z\"/>\n            <path d=\"M16 18h16M16 24h16M16 30h10\"/>"},{"id":"icon-48","name":"trace","category":"06 · Workflow & Signals","viewBox":"0 0 48 48","svg":"<path d=\"M10 24h8l4-10 4 20 4-10h8\"/>\n            <circle cx=\"14\" cy=\"24\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/>\n            <circle cx=\"34\" cy=\"24\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-49","name":"sim-chip","category":"07 · Hardware / Tactile (eSIM family)","viewBox":"0 0 48 48","svg":"<rect x=\"12\" y=\"8\" width=\"24\" height=\"32\" rx=\"3\"/>\n            <rect x=\"17\" y=\"16\" width=\"14\" height=\"12\" rx=\"1\"/>\n            <!-- chip contacts -->\n            <path d=\"M19 18h2.5M22.5 18h2.5M26 18h2.5\"/>\n            <path d=\"M19 21.5h2.5M22.5 21.5h2.5M26 21.5h2.5\"/>\n            <path d=\"M19 25h2.5M22.5 25h2.5M26 25h2.5\"/>"},{"id":"icon-50","name":"chip","category":"07 · Hardware / Tactile (eSIM family)","viewBox":"0 0 48 48","svg":"<rect x=\"14\" y=\"14\" width=\"20\" height=\"20\" rx=\"2\"/>\n            <path d=\"M14 20h-4M14 24h-4M14 28h-4\"/>\n            <path d=\"M34 20h4M34 24h4M34 28h4\"/>\n            <path d=\"M20 14v-4M24 14v-4M28 14v-4\"/>\n            <path d=\"M20 34v4M24 34v4M28 34v4\"/>"},{"id":"icon-51","name":"node","category":"07 · Hardware / Tactile (eSIM family)","viewBox":"0 0 48 48","svg":"<rect x=\"16\" y=\"16\" width=\"16\" height=\"16\" rx=\"2\"/>\n            <path d=\"M24 8v8M24 32v8M8 24h8M32 24h8\"/>"},{"id":"icon-52","name":"socket","category":"07 · Hardware / Tactile (eSIM family)","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"14\" width=\"28\" height=\"20\" rx=\"2\"/>\n            <rect x=\"16\" y=\"20\" width=\"6\" height=\"8\" rx=\"1\"/>\n            <rect x=\"26\" y=\"20\" width=\"6\" height=\"8\" rx=\"1\"/>"},{"id":"icon-53","name":"circuit","category":"07 · Hardware / Tactile (eSIM family)","viewBox":"0 0 48 48","svg":"<circle cx=\"14\" cy=\"14\" r=\"3\"/>\n            <circle cx=\"34\" cy=\"14\" r=\"3\"/>\n            <circle cx=\"14\" cy=\"34\" r=\"3\"/>\n            <circle cx=\"34\" cy=\"34\" r=\"3\"/>\n            <path d=\"M17 14h14M14 17v14M31 14v14M17 34h14\"/>\n            <circle cx=\"24\" cy=\"24\" r=\"4\"/>"},{"id":"icon-54","name":"port","category":"07 · Hardware / Tactile (eSIM family)","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"18\" width=\"32\" height=\"12\" rx=\"2\"/>\n            <path d=\"M14 18v-4h4v4M22 18v-4h4v4M30 18v-4h4v4\"/>"},{"id":"icon-55","name":"module","category":"07 · Hardware / Tactile (eSIM family)","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"28\" height=\"28\" rx=\"2\"/>\n            <rect x=\"16\" y=\"16\" width=\"16\" height=\"16\" rx=\"1\"/>\n            <path d=\"M20 22h8M20 26h5\"/>"},{"id":"icon-56","name":"antenna","category":"07 · Hardware / Tactile (eSIM family)","viewBox":"0 0 48 48","svg":"<path d=\"M24 36V18\"/>\n            <path d=\"M16 24c0-4.4 3.6-8 8-8s8 3.6 8 8\"/>\n            <path d=\"M12 28c0-6.6 5.4-12 12-12s12 5.4 12 12\"/>\n            <circle cx=\"24\" cy=\"38\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-57","name":"react","category":"08 · Agent Architectures","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"14\" r=\"5\"/>\n            <path d=\"M24 19v6\"/>\n            <rect x=\"16\" y=\"25\" width=\"16\" height=\"8\" rx=\"1.5\"/>\n            <path d=\"M20 37h8\"/>\n            <path d=\"M18 33l-4 4M30 33l4 4\"/>"},{"id":"icon-58","name":"plan-execute","category":"08 · Agent Architectures","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"12\" height=\"12\" rx=\"1.5\"/>\n            <path d=\"M22 16h6\"/>\n            <rect x=\"28\" y=\"10\" width=\"10\" height=\"28\" rx=\"1.5\"/>\n            <path d=\"M16 22v6h6\"/>\n            <rect x=\"10\" y=\"28\" width=\"12\" height=\"10\" rx=\"1.5\"/>"},{"id":"icon-59","name":"multi-agent","category":"08 · Agent Architectures","viewBox":"0 0 48 48","svg":"<circle cx=\"16\" cy=\"18\" r=\"5\"/>\n            <circle cx=\"32\" cy=\"18\" r=\"5\"/>\n            <circle cx=\"24\" cy=\"34\" r=\"5\"/>\n            <path d=\"M20 21l-2 8M28 21l2 8M24 29v-5\"/>"},{"id":"icon-60","name":"supervisor","category":"08 · Agent Architectures","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"12\" r=\"5\"/>\n            <path d=\"M24 17v5\"/>\n            <circle cx=\"12\" cy=\"34\" r=\"4\"/>\n            <circle cx=\"24\" cy=\"34\" r=\"4\"/>\n            <circle cx=\"36\" cy=\"34\" r=\"4\"/>\n            <path d=\"M24 22l-10 8M24 22l10 8M24 22v8\"/>"},{"id":"icon-61","name":"swarm","category":"08 · Agent Architectures","viewBox":"0 0 48 48","svg":"<circle cx=\"16\" cy=\"16\" r=\"4\"/>\n            <circle cx=\"32\" cy=\"14\" r=\"3.5\"/>\n            <circle cx=\"14\" cy=\"32\" r=\"3.5\"/>\n            <circle cx=\"28\" cy=\"30\" r=\"4\"/>\n            <circle cx=\"36\" cy=\"28\" r=\"3\"/>\n            <path d=\"M19 18l10-2M17 29l8-2M30 17l-1 10\"/>"},{"id":"icon-62","name":"handoff","category":"08 · Agent Architectures","viewBox":"0 0 48 48","svg":"<circle cx=\"14\" cy=\"24\" r=\"6\"/>\n            <circle cx=\"34\" cy=\"24\" r=\"6\"/>\n            <path d=\"M20 24h8\"/>\n            <path d=\"M26 20l4 4-4 4\"/>"},{"id":"icon-63","name":"human-in-loop","category":"08 · Agent Architectures","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"14\" r=\"6\"/>\n            <path d=\"M14 36c0-5.5 4.5-10 10-10s10 4.5 10 10\"/>\n            <path d=\"M24 26v6\"/>\n            <path d=\"M20 32h8\"/>\n            <path d=\"M18 38h12\"/>"},{"id":"icon-64","name":"router","category":"08 · Agent Architectures","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"5\"/>\n            <path d=\"M24 12v7M24 29v7\"/>\n            <path d=\"M12 24h7M29 24h7\"/>\n            <path d=\"M15.5 15.5l5 5M27.5 27.5l5 5M15.5 32.5l5-5M27.5 20.5l5-5\"/>"},{"id":"icon-65","name":"compaction","category":"09 · Context Management","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"14\" width=\"32\" height=\"20\" rx=\"2\"/>\n            <path d=\"M14 24h20\"/>\n            <path d=\"M18 18v12M30 18v12\"/>"},{"id":"icon-66","name":"summarize","category":"09 · Context Management","viewBox":"0 0 48 48","svg":"<path d=\"M12 12h24v8H12z\"/>\n            <path d=\"M12 24h24v4H12z\"/>\n            <path d=\"M12 32h16v4H12z\"/>"},{"id":"icon-67","name":"sliding-window","category":"09 · Context Management","viewBox":"0 0 48 48","svg":"<rect x=\"6\" y=\"16\" width=\"20\" height=\"16\" rx=\"1.5\"/>\n            <rect x=\"22\" y=\"16\" width=\"20\" height=\"16\" rx=\"1.5\"/>\n            <path d=\"M18 24h12\"/>"},{"id":"icon-68","name":"priority","category":"09 · Context Management","viewBox":"0 0 48 48","svg":"<path d=\"M12 34V18l12-8 12 8v16\"/>\n            <path d=\"M12 18l12 8 12-8\"/>\n            <path d=\"M24 26v12\"/>"},{"id":"icon-69","name":"cache","category":"09 · Context Management","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"12\" width=\"28\" height=\"24\" rx=\"2\"/>\n            <path d=\"M10 20h28\"/>\n            <path d=\"M18 28h12\"/>\n            <circle cx=\"34\" cy=\"16\" r=\"2\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-70","name":"working-memory","category":"09 · Context Management","viewBox":"0 0 48 48","svg":"<rect x=\"12\" y=\"10\" width=\"24\" height=\"28\" rx=\"2\"/>\n            <path d=\"M18 18h12M18 24h12M18 30h8\"/>\n            <path d=\"M12 16h-3M12 24h-3M12 32h-3\"/>"},{"id":"icon-71","name":"episodic","category":"09 · Context Management","viewBox":"0 0 48 48","svg":"<circle cx=\"16\" cy=\"16\" r=\"4\"/>\n            <circle cx=\"32\" cy=\"16\" r=\"4\"/>\n            <circle cx=\"16\" cy=\"32\" r=\"4\"/>\n            <circle cx=\"32\" cy=\"32\" r=\"4\"/>\n            <path d=\"M20 16h8M16 20v8M32 20v8M20 32h8\"/>"},{"id":"icon-72","name":"semantic-memory","category":"09 · Context Management","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"12\"/>\n            <circle cx=\"24\" cy=\"24\" r=\"4\"/>\n            <path d=\"M24 12v4M24 32v4M12 24h4M32 24h4\"/>"},{"id":"icon-73","name":"judge","category":"10 · Evaluation & Reliability","viewBox":"0 0 48 48","svg":"<path d=\"M24 8v8\"/>\n            <path d=\"M14 16h20l-4 12H18l-4-12z\"/>\n            <path d=\"M18 28v8h12v-8\"/>\n            <path d=\"M16 40h16\"/>"},{"id":"icon-74","name":"rubric","category":"10 · Evaluation & Reliability","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"28\" height=\"28\" rx=\"2\"/>\n            <path d=\"M16 18h16M16 24h12M16 30h8\"/>\n            <path d=\"M34 18l-3 3 3 3\"/>"},{"id":"icon-75","name":"golden-set","category":"10 · Evaluation & Reliability","viewBox":"0 0 48 48","svg":"<path d=\"M24 10l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z\"/>"},{"id":"icon-76","name":"regression","category":"10 · Evaluation & Reliability","viewBox":"0 0 48 48","svg":"<path d=\"M10 34l8-10 6 6 12-16\"/>\n            <path d=\"M32 14h6v6\"/>"},{"id":"icon-77","name":"hallucination","category":"10 · Evaluation & Reliability","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"14\"/>\n            <path d=\"M24 16v10\"/>\n            <circle cx=\"24\" cy=\"32\" r=\"1.5\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-78","name":"grounding","category":"10 · Evaluation & Reliability","viewBox":"0 0 48 48","svg":"<path d=\"M24 10v20\"/>\n            <path d=\"M16 22l8 8 8-8\"/>\n            <path d=\"M12 36h24\"/>\n            <path d=\"M18 36v4M30 36v4\"/>"},{"id":"icon-79","name":"consistency","category":"10 · Evaluation & Reliability","viewBox":"0 0 48 48","svg":"<path d=\"M14 18h20v12H14z\"/>\n            <path d=\"M18 24h12\"/>\n            <path d=\"M14 18l4-6h12l4 6\"/>\n            <path d=\"M20 30v4M28 30v4\"/>"},{"id":"icon-80","name":"score","category":"10 · Evaluation & Reliability","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"28\" width=\"6\" height=\"10\" rx=\"1\"/>\n            <rect x=\"20\" y=\"20\" width=\"6\" height=\"18\" rx=\"1\"/>\n            <rect x=\"30\" y=\"12\" width=\"6\" height=\"26\" rx=\"1\"/>"},{"id":"icon-81","name":"span","category":"11 · Observability & Cost","viewBox":"0 0 48 48","svg":"<path d=\"M8 24h32\"/>\n            <path d=\"M12 18v12M36 18v12\"/>\n            <path d=\"M20 20v8M28 20v8\"/>"},{"id":"icon-82","name":"token-usage","category":"11 · Observability & Cost","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"18\" width=\"32\" height=\"12\" rx=\"2\"/>\n            <path d=\"M14 18v-4h4v4M22 18v-4h4v4M30 18v-4h4v4\"/>\n            <path d=\"M16 24h4M24 24h8\"/>"},{"id":"icon-83","name":"cost-track","category":"11 · Observability & Cost","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"12\"/>\n            <path d=\"M24 16v16\"/>\n            <path d=\"M20 20c0-2 1.8-3 4-3s4 1 4 3-4 2-4 4 1.8 3 4 3 4-1 4-3\"/>"},{"id":"icon-84","name":"latency-break","category":"11 · Observability & Cost","viewBox":"0 0 48 48","svg":"<path d=\"M8 32h8v-8H8zM18 32h8v-14h-8zM28 32h8V12h-8z\"/>\n            <path d=\"M8 36h32\"/>"},{"id":"icon-85","name":"trace-id","category":"11 · Observability & Cost","viewBox":"0 0 48 48","svg":"<path d=\"M10 24h6l3-8 4 16 3-8h12\"/>\n            <circle cx=\"12\" cy=\"24\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/>\n            <circle cx=\"36\" cy=\"24\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-86","name":"dashboard","category":"11 · Observability & Cost","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"10\" width=\"32\" height=\"28\" rx=\"2\"/>\n            <path d=\"M8 18h32\"/>\n            <path d=\"M14 26h8M14 32h12\"/>\n            <rect x=\"28\" y=\"24\" width=\"8\" height=\"10\" rx=\"1\"/>"},{"id":"icon-87","name":"alert","category":"11 · Observability & Cost","viewBox":"0 0 48 48","svg":"<path d=\"M24 10l14 26H10L24 10z\"/>\n            <path d=\"M24 22v6\"/>\n            <circle cx=\"24\" cy=\"32\" r=\"1.5\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-88","name":"budget","category":"11 · Observability & Cost","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"14\" width=\"28\" height=\"20\" rx=\"2\"/>\n            <path d=\"M10 22h28\"/>\n            <path d=\"M18 28h12\"/>\n            <path d=\"M24 14v-4\"/>"},{"id":"icon-89","name":"function-call","category":"12 · Tooling & Structured Output","viewBox":"0 0 48 48","svg":"<path d=\"M16 12h-4a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h4\"/>\n            <path d=\"M32 12h4a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2h-4\"/>\n            <path d=\"M20 20h8M20 28h8\"/>"},{"id":"icon-90","name":"schema","category":"12 · Tooling & Structured Output","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"28\" height=\"28\" rx=\"2\"/>\n            <path d=\"M16 18h16M16 24h10M16 30h14\"/>\n            <path d=\"M32 18v12\"/>"},{"id":"icon-91","name":"structured-out","category":"12 · Tooling & Structured Output","viewBox":"0 0 48 48","svg":"<path d=\"M12 12h10v10H12zM26 12h10v10H26z\"/>\n            <path d=\"M12 26h24v10H12z\"/>"},{"id":"icon-92","name":"validation","category":"12 · Tooling & Structured Output","viewBox":"0 0 48 48","svg":"<path d=\"M12 24l8 8 16-18\"/>\n            <rect x=\"8\" y=\"8\" width=\"32\" height=\"32\" rx=\"2\"/>"},{"id":"icon-93","name":"json-mode","category":"12 · Tooling & Structured Output","viewBox":"0 0 48 48","svg":"<path d=\"M16 12c-4 0-6 2-6 6v12c0 4 2 6 6 6\"/>\n            <path d=\"M32 12c4 0 6 2 6 6v12c0 4-2 6-6 6\"/>\n            <path d=\"M22 20h4M22 28h4\"/>"},{"id":"icon-94","name":"parser","category":"12 · Tooling & Structured Output","viewBox":"0 0 48 48","svg":"<path d=\"M12 14h24v20H12z\"/>\n            <path d=\"M18 20l4 4-4 4\"/>\n            <path d=\"M26 28h6\"/>"},{"id":"icon-95","name":"retry-backoff","category":"12 · Tooling & Structured Output","viewBox":"0 0 48 48","svg":"<path d=\"M14 22a10 10 0 1 1 2 11\"/>\n            <path d=\"M14 22H8v6\"/>\n            <path d=\"M24 18v6l4 3\"/>"},{"id":"icon-96","name":"circuit-breaker","category":"12 · Tooling & Structured Output","viewBox":"0 0 48 48","svg":"<path d=\"M10 24h10\"/>\n            <path d=\"M28 24h10\"/>\n            <circle cx=\"24\" cy=\"24\" r=\"5\"/>\n            <path d=\"M24 19v-5M24 29v5\"/>"},{"id":"icon-97","name":"feature-flag","category":"13 · Shipping Realities","viewBox":"0 0 48 48","svg":"<path d=\"M14 10v28\"/>\n            <path d=\"M14 12h18l-4 8 4 8H14\"/>"},{"id":"icon-98","name":"canary","category":"13 · Shipping Realities","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"20\" r=\"8\"/>\n            <path d=\"M24 28v8\"/>\n            <path d=\"M16 36h16\"/>\n            <path d=\"M20 16c0-2 1.5-4 4-4\"/>"},{"id":"icon-99","name":"rollback","category":"13 · Shipping Realities","viewBox":"0 0 48 48","svg":"<path d=\"M16 24h20\"/>\n            <path d=\"M16 24l6-6M16 24l6 6\"/>\n            <path d=\"M36 16v16\"/>"},{"id":"icon-100","name":"shadow","category":"13 · Shipping Realities","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"12\" width=\"18\" height=\"24\" rx=\"2\"/>\n            <rect x=\"20\" y=\"16\" width=\"18\" height=\"24\" rx=\"2\" opacity=\"0.5\"/>"},{"id":"icon-101","name":"ab-test","category":"13 · Shipping Realities","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"12\" width=\"14\" height=\"24\" rx=\"2\"/>\n            <rect x=\"26\" y=\"12\" width=\"14\" height=\"24\" rx=\"2\"/>\n            <path d=\"M15 20v8M33 20v8\"/>"},{"id":"icon-102","name":"kill-switch","category":"13 · Shipping Realities","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"14\"/>\n            <path d=\"M24 14v12\"/>\n            <path d=\"M18 30h12\"/>"},{"id":"icon-103","name":"progressive","category":"13 · Shipping Realities","viewBox":"0 0 48 48","svg":"<path d=\"M10 34h6v-6h-6zM20 34h6v-12h-6zM30 34h6V14h-6z\"/>"},{"id":"icon-104","name":"hotfix","category":"13 · Shipping Realities","viewBox":"0 0 48 48","svg":"<path d=\"M24 10c-2 6 4 8 0 14 6-2 10 2 10 8a10 10 0 0 1-20 0c0-6 4-10 10-8z\"/>"},{"id":"icon-105","name":"build-diary","category":"14 · Content Pillars","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"28\" height=\"28\" rx=\"2\"/>\n            <path d=\"M16 18h16M16 24h12M16 30h8\"/>\n            <path d=\"M34 14l4-4M38 14v4\"/>"},{"id":"icon-106","name":"tool-dive","category":"14 · Content Pillars","viewBox":"0 0 48 48","svg":"<rect x=\"12\" y=\"12\" width=\"24\" height=\"24\" rx=\"2\"/>\n            <path d=\"M18 20h12M18 26h8\"/>\n            <circle cx=\"34\" cy=\"16\" r=\"4\"/>"},{"id":"icon-107","name":"postmortem","category":"14 · Content Pillars","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"14\"/>\n            <path d=\"M24 16v10l6 4\"/>\n            <path d=\"M16 34l4-4M32 34l-4-4\"/>"},{"id":"icon-108","name":"strategy","category":"14 · Content Pillars","viewBox":"0 0 48 48","svg":"<path d=\"M12 36V20l12-10 12 10v16\"/>\n            <path d=\"M12 20l12 10 12-10\"/>\n            <path d=\"M24 30v10\"/>"},{"id":"icon-109","name":"vibe-coding","category":"14 · Content Pillars","viewBox":"0 0 48 48","svg":"<path d=\"M14 34V14h8l4 6 4-6h8v20\"/>\n            <path d=\"M14 34h20\"/>"},{"id":"icon-110","name":"revenue-report","category":"14 · Content Pillars","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"12\" width=\"28\" height=\"24\" rx=\"2\"/>\n            <path d=\"M16 20h16M16 26h10\"/>\n            <path d=\"M28 32l4 4 6-8\"/>"},{"id":"icon-111","name":"community","category":"14 · Content Pillars","viewBox":"0 0 48 48","svg":"<circle cx=\"18\" cy=\"18\" r=\"6\"/>\n            <circle cx=\"30\" cy=\"18\" r=\"6\"/>\n            <circle cx=\"24\" cy=\"32\" r=\"6\"/>\n            <path d=\"M18 24c2 2 4 3 6 3s4-1 6-3\"/>"},{"id":"icon-112","name":"planner-coder-reviewer","category":"15 · Multi-Agent & Proof","viewBox":"0 0 48 48","svg":"<circle cx=\"12\" cy=\"16\" r=\"5\"/>\n            <circle cx=\"24\" cy=\"16\" r=\"5\"/>\n            <circle cx=\"36\" cy=\"16\" r=\"5\"/>\n            <path d=\"M12 21v6M24 21v10M36 21v6\"/>\n            <path d=\"M12 27h24\"/>\n            <path d=\"M24 31v5\"/>"},{"id":"icon-113","name":"orchestration","category":"15 · Multi-Agent & Proof","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"12\" r=\"5\"/>\n            <circle cx=\"12\" cy=\"30\" r=\"5\"/>\n            <circle cx=\"36\" cy=\"30\" r=\"5\"/>\n            <path d=\"M24 17v5M19 27l5-5 5 5\"/>\n            <path d=\"M12 35h24\"/>"},{"id":"icon-114","name":"context-memory","category":"15 · Multi-Agent & Proof","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"12\" height=\"28\" rx=\"1.5\"/>\n            <rect x=\"26\" y=\"10\" width=\"12\" height=\"28\" rx=\"1.5\"/>\n            <path d=\"M22 24h4\"/>"},{"id":"icon-115","name":"teardown","category":"15 · Multi-Agent & Proof","viewBox":"0 0 48 48","svg":"<rect x=\"12\" y=\"10\" width=\"24\" height=\"28\" rx=\"2\"/>\n            <path d=\"M18 18h12M18 24h12M18 30h8\"/>\n            <path d=\"M30 34l6 6M36 34l-6 6\"/>"},{"id":"icon-116","name":"case-study","category":"15 · Multi-Agent & Proof","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"28\" height=\"20\" rx=\"2\"/>\n            <path d=\"M16 18h16M16 24h10\"/>\n            <path d=\"M14 34h20\"/>\n            <path d=\"M18 30v8M30 30v8\"/>"},{"id":"icon-117","name":"screencast","category":"15 · Multi-Agent & Proof","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"12\" width=\"32\" height=\"24\" rx=\"2\"/>\n            <path d=\"M8 20h32\"/>\n            <path d=\"M20 28l4 4 8-8\"/>"},{"id":"icon-118","name":"thumbnail","category":"15 · Multi-Agent & Proof","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"12\" width=\"32\" height=\"24\" rx=\"2\"/>\n            <path d=\"M18 20l8 6-8 6V20z\"/>"},{"id":"icon-119","name":"chapter","category":"15 · Multi-Agent & Proof","viewBox":"0 0 48 48","svg":"<path d=\"M12 12h24v8H12z\"/>\n            <path d=\"M12 24h24v4H12z\"/>\n            <path d=\"M12 32h16v4H12z\"/>"},{"id":"icon-120","name":"threat-model","category":"16 · Security","viewBox":"0 0 48 48","svg":"<path d=\"M24 8l14 6v10c0 9-6 14-14 16-8-2-14-7-14-16V14l14-6z\"/>\n            <path d=\"M18 24h12M24 18v12\"/>"},{"id":"icon-121","name":"prompt-injection","category":"16 · Security","viewBox":"0 0 48 48","svg":"<path d=\"M12 18h24v16H12z\"/>\n            <path d=\"M18 18v-4a6 6 0 0 1 12 0v4\"/>\n            <path d=\"M8 12l32 24\"/>"},{"id":"icon-122","name":"secrets","category":"16 · Security","viewBox":"0 0 48 48","svg":"<rect x=\"14\" y=\"20\" width=\"20\" height=\"16\" rx=\"2\"/>\n            <path d=\"M18 20v-4a6 6 0 0 1 12 0v4\"/>\n            <circle cx=\"24\" cy=\"28\" r=\"2\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-123","name":"auth","category":"16 · Security","viewBox":"0 0 48 48","svg":"<rect x=\"12\" y=\"20\" width=\"24\" height=\"16\" rx=\"2\"/>\n            <path d=\"M18 20v-5a6 6 0 0 1 12 0v5\"/>\n            <path d=\"M24 28v4\"/>"},{"id":"icon-124","name":"data-handling","category":"16 · Security","viewBox":"0 0 48 48","svg":"<ellipse cx=\"24\" cy=\"16\" rx=\"12\" ry=\"5\"/>\n            <path d=\"M12 16v8c0 2.8 5.4 5 12 5s12-2.2 12-5v-8\"/>\n            <path d=\"M12 24v8c0 2.8 5.4 5 12 5s12-2.2 12-5v-8\"/>\n            <path d=\"M30 20l6 6M36 20l-6 6\"/>"},{"id":"icon-125","name":"review-checklist","category":"16 · Security","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"28\" height=\"28\" rx=\"2\"/>\n            <path d=\"M16 18h16M16 24h16M16 30h10\"/>\n            <path d=\"M32 28l4 4 6-8\"/>"},{"id":"icon-126","name":"iam","category":"17 · Cloud / AWS","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"18\" r=\"8\"/>\n            <path d=\"M12 36c0-6.6 5.4-12 12-12s12 5.4 12 12\"/>\n            <path d=\"M24 26v6M20 32h8\"/>"},{"id":"icon-127","name":"lambda","category":"17 · Cloud / AWS","viewBox":"0 0 48 48","svg":"<path d=\"M14 30c0-6 4-10 10-10s10 4 10 10\"/>\n            <path d=\"M24 12v8\"/>\n            <path d=\"M18 20l6-6 6 6\"/>\n            <path d=\"M14 34h20\"/>"},{"id":"icon-128","name":"ecs","category":"17 · Cloud / AWS","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"14\" width=\"28\" height=\"20\" rx=\"2\"/>\n            <path d=\"M16 14v-4h16v4\"/>\n            <path d=\"M18 22h12M18 28h8\"/>"},{"id":"icon-129","name":"monitoring","category":"17 · Cloud / AWS","viewBox":"0 0 48 48","svg":"<path d=\"M10 34l6-10 5 6 7-12 6 8\"/>\n            <path d=\"M8 36h32\"/>\n            <circle cx=\"38\" cy=\"14\" r=\"4\"/>"},{"id":"icon-130","name":"ci-cd","category":"17 · Cloud / AWS","viewBox":"0 0 48 48","svg":"<path d=\"M12 32V16h8l4 6 4-6h8v16\"/>\n            <path d=\"M12 32h24\"/>\n            <path d=\"M18 36h12\"/>"},{"id":"icon-131","name":"cost-control","category":"17 · Cloud / AWS","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"12\"/>\n            <path d=\"M24 16v8l5 4\"/>\n            <path d=\"M16 12h16\"/>"},{"id":"icon-132","name":"incident","category":"17 · Cloud / AWS","viewBox":"0 0 48 48","svg":"<path d=\"M24 10l14 26H10L24 10z\"/>\n            <path d=\"M24 20v8\"/>\n            <circle cx=\"24\" cy=\"32\" r=\"1.5\" fill=\"var(--accent)\" stroke=\"none\"/>"},{"id":"icon-133","name":"revenue","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<path d=\"M10 34l8-12 6 6 10-14\"/>\n            <path d=\"M30 14h6v6\"/>"},{"id":"icon-134","name":"profit","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<circle cx=\"24\" cy=\"24\" r=\"12\"/>\n            <path d=\"M24 16v16\"/>\n            <path d=\"M20 20c0-2 1.8-3 4-3s4 1 4 3-4 2-4 4 1.8 3 4 3 4-1 4-3\"/>"},{"id":"icon-135","name":"conversion","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<path d=\"M12 34V18l10-8 10 8v16\"/>\n            <path d=\"M22 28h8\"/>\n            <path d=\"M26 24v8\"/>"},{"id":"icon-136","name":"funnel","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<circle cx=\"12\" cy=\"24\" r=\"5\"/>\n            <circle cx=\"24\" cy=\"24\" r=\"5\"/>\n            <circle cx=\"36\" cy=\"24\" r=\"5\"/>\n            <path d=\"M17 24h2M29 24h2\"/>"},{"id":"icon-137","name":"signup","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"14\" width=\"28\" height=\"20\" rx=\"2\"/>\n            <path d=\"M16 22h16M16 28h10\"/>\n            <path d=\"M24 14v-4\"/>"},{"id":"icon-138","name":"gate","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<rect x=\"12\" y=\"12\" width=\"24\" height=\"24\" rx=\"2\"/>\n            <path d=\"M20 20h8v8h-8z\"/>\n            <path d=\"M24 12v4M24 32v4M12 24h4M32 24h4\"/>"},{"id":"icon-139","name":"threshold","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<path d=\"M12 34h24\"/>\n            <path d=\"M16 34V20h16v14\"/>\n            <path d=\"M20 20v-6h8v6\"/>"},{"id":"icon-140","name":"course","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<path d=\"M14 16h20v20H14z\"/>\n            <path d=\"M14 16l10-6 10 6\"/>\n            <path d=\"M20 24h8M20 30h8\"/>"},{"id":"icon-141","name":"ebook","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<path d=\"M12 14h24v20H12z\"/>\n            <path d=\"M12 14l12 8 12-8\"/>\n            <path d=\"M18 28h12\"/>"},{"id":"icon-142","name":"template-bundle","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"12\" width=\"12\" height=\"24\" rx=\"1.5\"/>\n            <rect x=\"26\" y=\"12\" width=\"12\" height=\"24\" rx=\"1.5\"/>\n            <path d=\"M14 18h4M14 24h4M30 18h4M30 24h4\"/>"},{"id":"icon-143","name":"agent-kit","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"14\" width=\"28\" height=\"20\" rx=\"2\"/>\n            <circle cx=\"18\" cy=\"24\" r=\"3\"/>\n            <circle cx=\"30\" cy=\"24\" r=\"3\"/>\n            <path d=\"M21 24h6\"/>"},{"id":"icon-144","name":"lead-magnet","category":"18 · Business & Offers","viewBox":"0 0 48 48","svg":"<path d=\"M14 18h20v16H14z\"/>\n            <path d=\"M14 18l10-6 10 6\"/>\n            <path d=\"M20 26h8\"/>"},{"id":"icon-145","name":"carousel","category":"19 · Carousel & Visual UI","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"12\" width=\"20\" height=\"24\" rx=\"2\"/>\n            <rect x=\"20\" y=\"12\" width=\"20\" height=\"24\" rx=\"2\"/>\n            <path d=\"M28 24h6\"/>"},{"id":"icon-146","name":"cta-pill","category":"19 · Carousel & Visual UI","viewBox":"0 0 48 48","svg":"<rect x=\"8\" y=\"18\" width=\"32\" height=\"12\" rx=\"6\"/>\n            <path d=\"M16 24h16\"/>"},{"id":"icon-147","name":"headline-hook","category":"19 · Carousel & Visual UI","viewBox":"0 0 48 48","svg":"<path d=\"M10 16h28\"/>\n            <path d=\"M10 24h20\"/>\n            <path d=\"M10 32h24\"/>\n            <path d=\"M36 14l4 4-4 4\"/>"},{"id":"icon-148","name":"value-bullets","category":"19 · Carousel & Visual UI","viewBox":"0 0 48 48","svg":"<path d=\"M12 16l4 4 8-8\"/>\n            <path d=\"M12 26l4 4 8-8\"/>\n            <path d=\"M12 36l4 4 8-8\"/>"},{"id":"icon-149","name":"mockup","category":"19 · Carousel & Visual UI","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"28\" height=\"28\" rx=\"2\"/>\n            <rect x=\"16\" y=\"16\" width=\"16\" height=\"16\" rx=\"1\"/>"},{"id":"icon-150","name":"wireframe","category":"19 · Carousel & Visual UI","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"10\" width=\"28\" height=\"28\" rx=\"2\"/>\n            <path d=\"M10 20h28M20 10v28\"/>"},{"id":"icon-151","name":"reel","category":"19 · Carousel & Visual UI","viewBox":"0 0 48 48","svg":"<rect x=\"12\" y=\"8\" width=\"24\" height=\"32\" rx=\"2\"/>\n            <path d=\"M18 14h12M18 20h12M18 26h8\"/>\n            <circle cx=\"24\" cy=\"34\" r=\"2\"/>"},{"id":"icon-152","name":"bio-link","category":"19 · Carousel & Visual UI","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"14\" width=\"28\" height=\"20\" rx=\"2\"/>\n            <path d=\"M16 24h16\"/>\n            <path d=\"M24 14v-4M20 10h8\"/>"},{"id":"icon-153","name":"youtube","category":"20 · Core Channels","viewBox":"0 0 48 48","svg":"<path d=\"M10 14l28 10-28 10V14z\"/>"},{"id":"icon-154","name":"x","category":"20 · Core Channels","viewBox":"0 0 48 48","svg":"<path d=\"M12 12l24 12-24 12V12z\"/>"},{"id":"icon-155","name":"substack","category":"20 · Core Channels","viewBox":"0 0 48 48","svg":"<rect x=\"10\" y=\"12\" width=\"28\" height=\"24\" rx=\"2\"/>\n            <path d=\"M16 20h16M16 26h12\"/>\n            <path d=\"M24 12v-3\"/>"}];
+
+const DEFAULTS = {
+  fg: "#f2ebe0",
+  accent: "#e07a3d",
+  bg: "rounded",
+  bgColor: "#1a1612",
+  padding: 10,
+  weight: 1.75,
+  style: "stroke",
+  size: 256
+};
+
+const PREVIEW_SIZES = [16, 24, 32, 48, 64, 128];
+const ICO_SIZES = [16, 32, 48, 64, 128, 256];
+const PRESETS = ["#f2ebe0", "#e07a3d", "#c9a27a", "#6bcb77", "#5b9fd4", "#a78bfa", "#9a8b78", "#0f0d0b"];
+
+const state = {
+  iconId: ICONS[0] ? ICONS[0].id : null,
+  ...DEFAULTS,
+  query: "",
+  category: "all"
+};
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+const el = {
+  count: $("#count"),
+  search: $("#search"),
+  category: $("#category"),
+  libraryGrid: $("#libraryGrid"),
+  emptyState: $("#emptyState"),
+  iconCategory: $("#iconCategory"),
+  iconTitle: $("#iconTitle"),
+  iconNote: $("#iconNote"),
+  preview: $("#preview"),
+  sizeStrip: $("#sizeStrip"),
+  size: $("#size"),
+  fg: $("#fg"),
+  accent: $("#accent"),
+  bgColor: $("#bgColor"),
+  weight: $("#weight"),
+  weightOut: $("#weightOut"),
+  padding: $("#padding"),
+  paddingOut: $("#paddingOut"),
+  styleToggle: $("#styleToggle"),
+  bgToggle: $("#bgToggle"),
+  presetRow: $("#presetRow"),
+  exportSummary: $("#exportSummary"),
+  pngBtn: $("#pngBtn"),
+  icoBtn: $("#icoBtn"),
+  svgBtn: $("#svgBtn"),
+  importBtn: $("#importBtn"),
+  fileInput: $("#fileInput"),
+  resetBtn: $("#resetBtn"),
+  toast: $("#toast")
+};
+
+let toastTimer = 0;
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[character]));
+}
+
+function escapeAttr(value) {
+  return escapeHtml(value).replace(/`/g, "&#96;");
+}
+
+function safeColor(value, fallback) {
+  return /^#[0-9a-f]{6}$/i.test(String(value)) ? String(value) : fallback;
+}
+
+function currentIcon() {
+  return ICONS.find((icon) => icon.id === state.iconId) || ICONS[0];
+}
+
+function slugify(value) {
+  return String(value)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "icon";
+}
+
+function parseViewBox(value) {
+  const parts = String(value || "").trim().split(/[\s,]+/).map(Number);
+  if (parts.length !== 4 || parts.some((part) => !Number.isFinite(part)) || parts[2] <= 0 || parts[3] <= 0) {
+    return [0, 0, 48, 48];
+  }
+  return parts;
+}
+
+function buildSvg(size = state.size) {
+  const icon = currentIcon();
+  const fg = safeColor(state.fg, DEFAULTS.fg);
+  const accent = safeColor(state.accent, DEFAULTS.accent);
+  const bgColor = safeColor(state.bgColor, DEFAULTS.bgColor);
+  const [minX, minY, width, height] = parseViewBox(icon.viewBox);
+  const shortest = Math.min(width, height);
+  const padding = Math.max(0, Math.min(24, Number(state.padding) || 0)) / 100 * shortest;
+  const scale = Math.max(0.01, (shortest - padding * 2) / shortest);
+  const tx = minX + (width - width * scale) / 2;
+  const ty = minY + (height - height * scale) / 2;
+
+  let inner = String(icon.svg || "");
+  if (state.style === "filled") {
+    inner = inner
+      .replaceAll("var(--accent)", fg)
+      .replaceAll('fill="currentColor"', `fill="${fg}"`)
+      .replaceAll('fill="none"', `fill="${fg}"`)
+      .replaceAll('stroke="currentColor"', 'stroke="none"');
+  } else {
+    inner = inner
+      .replaceAll("var(--accent)", accent)
+      .replaceAll('fill="currentColor"', `fill="${accent}"`)
+      .replaceAll('stroke="currentColor"', `stroke="${fg}"`);
+  }
+  inner = inner.replaceAll("currentColor", fg);
+
+  let background = "";
+  if (state.bg === "rounded" || state.bg === "square") {
+    const radius = state.bg === "rounded" ? shortest * 0.18 : 0;
+    background = `<rect x="${minX}" y="${minY}" width="${width}" height="${height}" rx="${radius}" fill="${bgColor}"/>`;
+  } else if (state.bg === "circle") {
+    background = `<circle cx="${minX + width / 2}" cy="${minY + height / 2}" r="${shortest / 2}" fill="${bgColor}"/>`;
+  }
+
+  const paint = state.style === "filled"
+    ? `fill="${fg}" stroke="none"`
+    : `fill="none" stroke="${fg}" stroke-width="${Math.max(1, Math.min(3, Number(state.weight) || DEFAULTS.weight))}" stroke-linecap="round" stroke-linejoin="round"`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${minX} ${minY} ${width} ${height}" width="${size}" height="${size}" role="img" aria-label="${escapeAttr(icon.name)}">${background}<g transform="translate(${tx} ${ty}) scale(${scale})" ${paint}>${inner}</g></svg>`;
+}
+
+function previewSvg(icon) {
+  const viewBox = escapeAttr(icon.viewBox || "0 0 48 48");
+  return `<svg viewBox="${viewBox}" aria-hidden="true" focusable="false">${icon.svg}</svg>`;
+}
+
+function renderLibrary() {
+  const query = state.query.trim().toLowerCase();
+  const visible = ICONS.filter((icon) => {
+    const matchesCategory = state.category === "all" || icon.category === state.category;
+    const matchesQuery = !query || `${icon.name} ${icon.category}`.toLowerCase().includes(query);
+    return matchesCategory && matchesQuery;
+  });
+
+  el.libraryGrid.innerHTML = visible.map((icon) => `
+    <button class="lib-item" type="button" data-icon-id="${escapeAttr(icon.id)}" aria-pressed="${icon.id === state.iconId}" aria-label="Select ${escapeAttr(icon.name)}">
+      <span class="lib-preview" aria-hidden="true">${previewSvg(icon)}</span>
+      <span class="lib-label">${escapeHtml(icon.name)}</span>
+    </button>
+  `).join("");
+
+  el.emptyState.hidden = visible.length > 0;
+  el.count.textContent = visible.length === ICONS.length
+    ? `${ICONS.length} icons`
+    : `${visible.length} of ${ICONS.length} icons`;
+
+  applyLibraryColors();
+}
+
+function fillCategories() {
+  const categories = [...new Set(ICONS.map((icon) => icon.category))];
+  if (state.category !== "all" && !categories.includes(state.category)) {
+    state.category = "all";
+  }
+
+  el.category.innerHTML = [
+    `<option value="all">All categories</option>`,
+    ...categories.map((category) => `<option value="${escapeAttr(category)}">${escapeHtml(category)}</option>`)
+  ].join("");
+  el.category.value = state.category;
+}
+
+function applyLibraryColors() {
+  el.libraryGrid.style.setProperty("--icon-fg", state.fg);
+  el.libraryGrid.style.setProperty("--accent", state.accent);
+}
+
+function updateSelection() {
+  $$(".lib-item", el.libraryGrid).forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.iconId === state.iconId));
+  });
+}
+
+function renderMeta() {
+  const icon = currentIcon();
+  if (!icon) return;
+  el.iconCategory.textContent = icon.category;
+  el.iconTitle.textContent = icon.name;
+  el.iconNote.textContent = icon.note
+    || (icon.source === "import"
+      ? "Imported SVG · local only"
+      : `${icon.category.replace(/^\d+\s*·\s*/, "")} · built-in icon`);
+}
+
+function renderPreview() {
+  el.preview.innerHTML = buildSvg(512);
+  el.sizeStrip.innerHTML = PREVIEW_SIZES.map((size) => `
+    <div class="size-item">
+      <div class="size-icon" style="width:${size}px;height:${size}px">${buildSvg(size)}</div>
+      <span>${size}px</span>
+    </div>
+  `).join("");
+}
+
+function syncControls() {
+  el.fg.value = state.fg;
+  el.accent.value = state.accent;
+  el.bgColor.value = state.bgColor;
+  el.bgColor.disabled = state.bg === "none";
+  el.weight.value = state.weight;
+  el.weightOut.value = Number(state.weight).toFixed(2);
+  el.weight.disabled = state.style === "filled";
+  el.padding.value = state.padding;
+  el.paddingOut.value = `${state.padding}%`;
+  el.size.value = String(state.size);
+
+  $$("button", el.styleToggle).forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.style === state.style));
+  });
+  $$("button", el.bgToggle).forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.bg === state.bg));
+  });
+  $$("button", el.presetRow).forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.color.toLowerCase() === state.fg.toLowerCase()));
+  });
+}
+
+function updateSummary() {
+  const icon = currentIcon();
+  el.exportSummary.textContent = [
+    `${icon ? slugify(icon.name) : "icon"} · ${state.size} px`,
+    `ICO · ${ICO_SIZES.join("/")} px`,
+    "SVG · vector + background"
+  ].join("\n");
+}
+
+function renderAll() {
+  renderMeta();
+  renderPreview();
+  syncControls();
+  updateSelection();
+  applyLibraryColors();
+  updateSummary();
+}
+
+function selectIcon(id) {
+  if (!ICONS.some((icon) => icon.id === id)) return;
+  state.iconId = id;
+  renderAll();
+}
+
+function setState(patch) {
+  Object.assign(state, patch);
+  renderPreview();
+  syncControls();
+  applyLibraryColors();
+  updateSummary();
+}
+
+function showToast(message) {
+  el.toast.textContent = message;
+  el.toast.classList.add("show");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => el.toast.classList.remove("show"), 2600);
+}
+
+function canvasToBlob(canvas) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error("Canvas could not produce a PNG."));
+    }, "image/png");
+  });
+}
+
+function loadImage(url) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error("SVG could not be rasterized."));
+    image.src = url;
+  });
+}
+
+async function renderToCanvas(size) {
+  const svg = buildSvg(size);
+  const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(svgBlob);
+  try {
+    const image = await loadImage(url);
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d");
+    context.clearRect(0, 0, size, size);
+    context.drawImage(image, 0, 0, size, size);
+    return canvas;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function canvasToPngBytes(size) {
+  const canvas = await renderToCanvas(size);
+  const blob = await canvasToBlob(canvas);
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
+async function buildIcoBlob() {
+  const images = [];
+  for (const size of ICO_SIZES) {
+    images.push({ size, bytes: await canvasToPngBytes(size) });
+  }
+
+  const directorySize = 6 + images.length * 16;
+  const total = directorySize + images.reduce((sum, image) => sum + image.bytes.length, 0);
+  const buffer = new ArrayBuffer(total);
+  const view = new DataView(buffer);
+  view.setUint16(0, 0, true);
+  view.setUint16(2, 1, true);
+  view.setUint16(4, images.length, true);
+
+  let offset = directorySize;
+  images.forEach((image, index) => {
+    const entry = 6 + index * 16;
+    view.setUint8(entry, image.size === 256 ? 0 : image.size);
+    view.setUint8(entry + 1, image.size === 256 ? 0 : image.size);
+    view.setUint8(entry + 2, 0);
+    view.setUint8(entry + 3, 0);
+    view.setUint16(entry + 4, 1, true);
+    view.setUint16(entry + 6, 32, true);
+    view.setUint32(entry + 8, image.bytes.length, true);
+    view.setUint32(entry + 12, offset, true);
+    new Uint8Array(buffer, offset, image.bytes.length).set(image.bytes);
+    offset += image.bytes.length;
+  });
+
+  return new Blob([buffer], { type: "image/x-icon" });
+}
+
+async function withBusy(button, label, work) {
+  const previous = button.textContent;
+  button.disabled = true;
+  button.textContent = label;
+  try {
+    await work();
+  } catch (error) {
+    console.error(error);
+    showToast("Export failed. Check the browser console.");
+  } finally {
+    button.disabled = false;
+    button.textContent = previous;
+  }
+}
+
+function sanitizeImportedSvg(text, filename) {
+  const document = new DOMParser().parseFromString(text, "image/svg+xml");
+  if (document.querySelector("parsererror")) {
+    throw new Error("That file is not valid SVG.");
+  }
+
+  const root = document.documentElement;
+  if (!root || root.localName.toLowerCase() !== "svg") {
+    throw new Error("That file does not contain an SVG root.");
+  }
+
+  root.querySelectorAll("script, foreignObject, iframe, object, embed, image, style").forEach((node) => node.remove());
+  for (const node of [root, ...root.querySelectorAll("*")]) {
+    for (const attribute of [...node.attributes]) {
+      if (/^on/i.test(attribute.name)) node.removeAttribute(attribute.name);
+      if ((attribute.name === "href" || attribute.name.endsWith(":href")) && !attribute.value.trim().startsWith("#")) {
+        node.removeAttribute(attribute.name);
+      }
+    }
+  }
+
+  const rawWidth = parseFloat(root.getAttribute("width"));
+  const rawHeight = parseFloat(root.getAttribute("height"));
+  const viewBox = root.getAttribute("viewBox")
+    || (Number.isFinite(rawWidth) && Number.isFinite(rawHeight) && rawWidth > 0 && rawHeight > 0
+      ? `0 0 ${rawWidth} ${rawHeight}`
+      : "0 0 48 48");
+  const inner = root.innerHTML.trim();
+  if (!inner) throw new Error("That SVG has no visible content.");
+
+  return {
+    id: `custom-${Date.now()}`,
+    name: (filename || "Imported icon").replace(/\.svg$/i, "").replace(/[-_]+/g, " ").trim() || "Imported icon",
+    category: "Imported",
+    viewBox,
+    svg: inner,
+    source: "import"
+  };
+}
+
+function handleImport(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const icon = sanitizeImportedSvg(String(reader.result || ""), file.name);
+      ICONS.unshift(icon);
+      state.iconId = icon.id;
+      state.category = "all";
+      state.query = "";
+      el.search.value = "";
+      fillCategories();
+      renderLibrary();
+      renderAll();
+      showToast(`Imported ${icon.name}.`);
+    } catch (error) {
+      console.error(error);
+      showToast(error.message || "That SVG could not be imported.");
+    }
+  };
+  reader.onerror = () => showToast("That file could not be read.");
+  reader.readAsText(file);
+}
+
+function resetStyle() {
+  Object.assign(state, DEFAULTS);
+  renderAll();
+  showToast("Style reset.");
+}
+
+el.presetRow.innerHTML = PRESETS.map((color) => `
+  <button class="preset" type="button" data-color="${color}" style="background:${color}" aria-label="Use ${color}" aria-pressed="false"></button>
+`).join("");
+
+el.libraryGrid.addEventListener("click", (event) => {
+  const button = event.target.closest(".lib-item");
+  if (button) selectIcon(button.dataset.iconId);
+});
+
+el.search.addEventListener("input", () => {
+  state.query = el.search.value;
+  renderLibrary();
+});
+
+el.category.addEventListener("change", () => {
+  state.category = el.category.value;
+  renderLibrary();
+});
+
+el.fg.addEventListener("input", () => setState({ fg: el.fg.value }));
+el.accent.addEventListener("input", () => setState({ accent: el.accent.value }));
+el.bgColor.addEventListener("input", () => setState({ bgColor: el.bgColor.value }));
+el.weight.addEventListener("input", () => setState({ weight: Number(el.weight.value) }));
+el.padding.addEventListener("input", () => setState({ padding: Number(el.padding.value) }));
+el.size.addEventListener("change", () => setState({ size: Number(el.size.value) }));
+
+el.styleToggle.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-style]");
+  if (button) setState({ style: button.dataset.style });
+});
+
+el.bgToggle.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-bg]");
+  if (button) setState({ bg: button.dataset.bg });
+});
+
+el.presetRow.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-color]");
+  if (button) setState({ fg: button.dataset.color });
+});
+
+el.resetBtn.addEventListener("click", resetStyle);
+el.importBtn.addEventListener("click", () => el.fileInput.click());
+el.fileInput.addEventListener("change", () => {
+  handleImport(el.fileInput.files && el.fileInput.files[0]);
+  el.fileInput.value = "";
+});
+
+el.pngBtn.addEventListener("click", () => withBusy(el.pngBtn, "Building…", async () => {
+  const canvas = await renderToCanvas(state.size);
+  const blob = await canvasToBlob(canvas);
+  downloadBlob(blob, `${slugify(currentIcon().name)}-${state.size}.png`);
+  showToast(`PNG ${state.size} × ${state.size} downloaded.`);
+}));
+
+el.icoBtn.addEventListener("click", () => withBusy(el.icoBtn, "Building…", async () => {
+  const blob = await buildIcoBlob();
+  downloadBlob(blob, `${slugify(currentIcon().name)}.ico`);
+  showToast("ICO with 6 sizes downloaded.");
+}));
+
+el.svgBtn.addEventListener("click", () => {
+  const svg = buildSvg(state.size);
+  downloadBlob(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), `${slugify(currentIcon().name)}-${state.size}.svg`);
+  showToast("SVG downloaded.");
+});
+
+fillCategories();
+renderLibrary();
+renderAll();
+
+window.__icoCreator = {
+  ICONS,
+  state,
+  buildSvg,
+  buildIcoBlob,
+  renderToCanvas,
+  selectIcon
+};
+</script>
+</body>
+</html>
