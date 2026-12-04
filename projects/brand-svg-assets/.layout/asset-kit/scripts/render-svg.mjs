@@ -32,6 +32,64 @@ const COLOR_MAP = new Map(
   ]),
 );
 
+const ROLE_VARS = Object.fromEntries(
+  Object.entries(paletteData.roles).map(([id, role]) => [id, role.cssVar]),
+);
+
+function titleCase(value) {
+  return value
+    .replace(/[-_]+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (character) => character.toUpperCase());
+}
+
+async function readBrandPalette(page) {
+  const values = await page.evaluate((vars) => {
+    const style = getComputedStyle(document.documentElement);
+    const read = (name) => style.getPropertyValue(name).trim();
+    return {
+      accent: read("--accent"),
+      background: read("--surface"),
+      light: read("--text"),
+      dark: read("--deep"),
+      roles: Object.fromEntries(
+        Object.entries(vars).map(([id, name]) => [id, read(name)]),
+      ),
+    };
+  }, ROLE_VARS);
+
+  const roles = {};
+  for (const [id, meta] of Object.entries(paletteData.roles)) {
+    roles[id] = {
+      label: titleCase(id),
+      description: meta.description ?? "",
+      hex: values.roles[id] || meta.hex,
+    };
+  }
+
+  return {
+    accent: values.accent || roles.accent?.hex || "",
+    background: values.background || roles.ink?.hex || "",
+    light: values.light || roles.body?.hex || "",
+    dark: values.dark || roles.ink?.hex || "",
+    roles,
+  };
+}
+
+function categoriesFor(sources) {
+  const categories = [];
+  const seen = new Set();
+  for (const source of sources) {
+    if (!source.category || seen.has(source.category)) continue;
+    seen.add(source.category);
+    categories.push({
+      id: source.category,
+      label: titleCase(source.category),
+    });
+  }
+  return categories;
+}
+
 async function waitForReady() {
   if (existsSync(cssPath) && existsSync(globalCssPath)) return;
   throw new Error(
@@ -161,10 +219,14 @@ async function main() {
   if (sourceFiles.length === 0) throw new Error("No source SVGs found.");
 
   const sources = await Promise.all(
-    sourceFiles.map(async (file) => ({
-      relativePath: path.relative(assetsDir, file).split(path.sep).join("/"),
-      markup: await fs.readFile(file, "utf8"),
-    })),
+    sourceFiles.map(async (file) => {
+      const relativePath = path.relative(assetsDir, file).split(path.sep).join("/");
+      return {
+        relativePath,
+        category: relativePath.split("/")[0],
+        markup: await fs.readFile(file, "utf8"),
+      };
+    }),
   );
 
   const pendingReview = await unreviewedImports(sources);
@@ -184,6 +246,7 @@ async function main() {
   const browser = await puppeteerLaunch();
   const manifest = {
     generatedAt: new Date().toISOString(),
+    categories: categoriesFor(sources),
     brands: selectedBrands,
     items: [],
   };
@@ -206,6 +269,7 @@ async function main() {
       try {
         await page.setContent(html, { waitUntil: "load" });
         await resolveCssVariables(page);
+        Object.assign(brand, await readBrandPalette(page));
 
         for (const source of sources) {
           const markup = await extractSvg(page, source.relativePath);
@@ -218,6 +282,7 @@ async function main() {
           manifest.items.push({
             id: path.basename(source.relativePath, ".svg"),
             brand: brand.id,
+            category: source.category,
             source: `assets/${source.relativePath}`,
             files: {
               svg: `/generated/${brand.id}/${source.relativePath}`,

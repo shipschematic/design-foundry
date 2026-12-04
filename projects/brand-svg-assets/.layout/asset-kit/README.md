@@ -11,9 +11,10 @@ assets/                 canonical SVG sources
   scripts/ingest.mjs    foreign SVG -> canonical source + review map
   scripts/render-svg.mjs
   scripts/validate.ts
+  scripts/gallery.mjs  local preview server for gallery.html
   styles/               generated theme CSS + aliases
   tokens/               Token Motion brand tokens
-generated/<brand>/      compiled SVG output
+generated/<brand>/      compiled SVG output (Git-ignored)
 ```
 
 ## Commands
@@ -24,7 +25,19 @@ npm run build:assets
 npm run validate:assets
 npm test
 npm run typecheck
+npm run gallery
 ```
+
+## Manifest contract
+`generated/manifest.json` drives the gallery. It contains:
+
+- `categories`: pack IDs and display labels, derived from `assets/<pack>/`.
+- `brands`: brand ID, display name, accent, background, light and dark
+  surfaces, and the resolved role palette.
+- `items`: asset ID, brand, category, source path, and generated SVG path.
+
+Each brand role contains a label, description, and generated color. The gallery
+reads this file at runtime, so brands, categories, and roles are not hardcoded.
 
 ## How coloring works
 

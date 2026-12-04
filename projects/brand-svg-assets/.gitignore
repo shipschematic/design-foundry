@@ -1,8 +1,8 @@
-# canonical source inputs are local-only
+# local source inputs and build output
 assets/
+generated/
 
 node_modules/
 dist/
 *.log
-assets/icons/generated/
 __pycache__/

@@ -1,100 +1,65 @@
 # Brand SVG assets
 
-A brand-aware SVG asset factory. Canonical sources live in `assets/`; brand
-output lives in `generated/`.
+Turn SVG artwork into multiple brand palettes, then preview and tweak the
+generated output in the browser.
 
-> `assets/` is local input data and is ignored by Git. A clone does not include
-> it; restore the canonical SVGs before running `build:assets` or
-> `validate:assets`.
+## Add assets
 
-The build never draws new artwork. It applies the two Token Motion brand
-palettes to authored SVG geometry and writes standalone files:
+Put each SVG under `assets/<pack>/`. The folder name becomes the gallery
+category. Add a new pack and it appears after the next build; no gallery code
+changes.
 
-- `generated/brand-videos/` — espresso / harvest / rust / maroon / wheat.
-- `generated/brand-scenes/` — black / white / cyan / yellow / red.
+`assets/` is local input. `generated/` is local build output. Both are ignored
+by Git.
 
-## Commands
+## SVG structure
 
-```bash
-npm install
-npm run build:assets     # tokens + every SVG × every brand
-npm run validate:assets  # palette, geometry, IDs, unresolved colors
-npm test                 # ingest + paint engine tests
-npm run typecheck        # asset-kit TypeScript
-```
-
-The build launches Chrome. If Puppeteer's browser download is unavailable,
-set `PUPPETEER_EXECUTABLE_PATH=/path/to/chrome`.
-
-Themes come from Token Motion. The build loads `themes.generated.css` and
-`global.css` in Chrome, resolves `--brand-*` variables, serializes the original
-SVG DOM, and runs SVGO. Geometry, `width`, `height`, and `viewBox` are preserved.
-
-Source layout:
-
-- `assets/robot/` — robot mascot pose sources.
-- `assets/props/` — prop sources.
-- `assets/concept-diagrams/` — Rough.js concept diagram sources.
-- `assets/imported/` — foreign SVGs normalized by the ingest command.
-- `.layout/asset-kit/` — tokens, CSS aliases, and build scripts.
-
-## Known SVG: exact mode
-
-Add or edit a canonical SVG under `assets/<pack>/`, then run
-`npm run build:assets`. Canonical art uses the five roles in
-`.layout/asset-kit/paint-roles.json`:
+- Use a normal SVG with a `viewBox`.
+- Keep `width` and `height` if generated files should preserve them.
+- Do not use external images, scripts, fonts, or CSS variables.
+- Color solid paints with the five generic role colors:
 
 | Role | Color | Use |
 | --- | --- | --- |
 | `ink` | `#432818` | Outlines, darkest fills |
-| `body` | `#EFE3D2` | Ivory body fill |
-| `accent` | `#BB9457` | Gold accents |
-| `midtone` | `#99582A` | Warm secondary surfaces |
-| `shadow` | `#6F1D1B` | Maroon depth and emphasis |
+| `body` | `#EFE3D2` | Light fills and bodies |
+| `accent` | `#BB9457` | Highlights |
+| `midtone` | `#99582A` | Secondary surfaces |
+| `shadow` | `#6F1D1B` | Depth and emphasis |
 
-An unknown raw color fails validation. The source is the exact contract; the
-brand layer resolves it later.
+The build replaces each role with the active brand's color.
 
-## Foreign SVG: ingest mode
-
-Drop an SVG you do not own into the ingest command:
+If an SVG uses other colors, import it:
 
 ```bash
-npm run ingest -- path/to/foreign.svg
-npm run ingest -- path/to/foreign.svg --name dashboard
-npm run ingest -- path/to/foreign.svg --dry-run
+npm run ingest -- path/to/file.svg
 ```
 
-Ingest writes:
+Ingest maps each color to the nearest role and writes a review map under
+`assets/imported/`. Review the result, set `"reviewed": true` in the map, then
+build.
 
-```text
-assets/imported/<name>.source.svg   original, never edited
-assets/imported/<name>.svg          canonical 5-color source
-assets/imported/<name>.roles.json   original color -> role map (reviewed: false)
-```
-
-The role map is the review surface. Ingest infers roles from lightness and
-chroma; it does not silently claim the result is correct. A build still writes
-a preview, but `validate:assets` fails until you inspect the generated image
-and set `"reviewed": true` in the map. Edit a role, then reapply the map:
+## Build and preview
 
 ```bash
-npm run ingest -- --map assets/imported/<name>.roles.json
+npm install
 npm run build:assets
-# preview: generated/brand-videos/imported/<name>.svg
-#          generated/brand-scenes/imported/<name>.svg
+npm run gallery
 ```
 
-`*.source.svg` files are excluded from the build and validation. Only the
-normalized `<name>.svg` enters the brand pipeline. `--force` replaces the
-canonical asset and map, but refuses to overwrite a changed preserved source;
-reuse a different `--name` if the input changed.
+Open `http://127.0.0.1:3010`. The build uses headless Chrome; set
+`PUPPETEER_EXECUTABLE_PATH` if Puppeteer cannot find it.
 
-Limits: alpha paint, unresolved CSS variables, and vendor-specific color
-functions are rejected rather than flattened. Preserve the source license and
-attribution; ingest does not grant rights to rebrand third-party artwork.
+The gallery reads `generated/manifest.json`. Brands, category labels, palette
+roles, and SVG paths all come from that file, so new generated output is listed
+without editing the gallery.
 
-Full details: `.layout/asset-kit/README.md`.
+## Checks
 
-New artwork: follow the existing pack style. The same build and validation
-apply.
+```bash
+npm run validate:assets
+npm test
+npm run typecheck
+```
+
+Build internals: `.layout/asset-kit/README.md`.

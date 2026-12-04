@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>AI World Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Claude theme tokens (light) */
+    --color-bg: #faf9f5;
+    --color-surface: #f5f4ed;
+    --color-surface-elevated: #efe9de;
+    --color-text-primary: #141413;
+    --color-text-secondary: #5e5d59;
+    --color-text-muted: #87867f;
+    --color-accent: #d97757;
+    --color-accent-strong: #c96442;
+    --color-border: #e8e6dc;
+    --color-border-soft: #f0eee6;
+    --color-success: #788c5d;
+    --color-info: #6a9bcc;
+    --color-focus: #3898ec;
+
+    --font-serif: "Anthropic Serif", "Lora", Georgia, "Times New Roman", serif;
+    --font-sans: "Anthropic Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Anthropic Mono", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 32px;
+    --space-8: 48px;
+    --space-9: 80px;
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 32px;
+
+    --shadow-ring: 0 0 0 1px #d1cfc5;
+    --shadow-elevated: 0 4px 24px rgba(20, 20, 19, 0.05);
+    --transition: 180ms ease-out;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #141413;
+      --color-surface: #1f1e1b;
+      --color-surface-elevated: #30302e;
+      --color-text-primary: #faf9f5;
+      --color-text-secondary: #a09d96;
+      --color-text-muted: #87867f;
+      --color-border: #3d3d3a;
+      --color-border-soft: #30302e;
+      --shadow-ring: 0 0 0 1px #4a4a46;
+      --shadow-elevated: 0 4px 24px rgba(0, 0, 0, 0.25);
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--color-border);
+    overflow: hidden;
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html, body { background: #0e0e0d; }
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* ===== The poster (1080 x 1080) ===== */
+  .poster {
+    position: relative;
+    width: 1080px;
+    height: 1080px;
+    flex: 0 0 auto;
+    color: #141413;
+    background-color: #faf9f5;
+    /* Very subtle gingham grid - thin darker-gold lines every 64px */
+    background-image:
+      repeating-linear-gradient(0deg,
+        rgba(176, 174, 165, 0.18) 0,
+        rgba(176, 174, 165, 0.18) 1px,
+        transparent 1px,
+        transparent 64px),
+      repeating-linear-gradient(90deg,
+        rgba(176, 174, 165, 0.18) 0,
+        rgba(176, 174, 165, 0.18) 1px,
+        transparent 1px,
+        transparent 64px);
+    transform-origin: center center;
+  }
+
+  /* ===== Central illustration layer ===== */
+  .illustration {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -38%);
+    width: 480px;
+    height: 700px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .illustration svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* ===== All text blocks are absolutely positioned ===== */
+  .text-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  /* ===== Top-left: "You are invited" ===== */
+  .invite {
+    position: absolute;
+    left: 108px;
+    top: 68px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+  }
+
+  /* ===== Big title: CELEBRATION / PARTY ===== */
+  .title {
+    position: absolute;
+    left: 102px;
+    top: 100px;
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 118px;
+    line-height: 1.02;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+  }
+  .title .row1 { display: block; }
+  .title .row2 { display: block; margin-top: 6px; }
+
+  /* ===== Top-right: Season 2026 ===== */
+  .class-of {
+    position: absolute;
+    right: 130px;
+    top: 252px;
+    text-align: right;
+  }
+  .class-of .rule {
+    width: 130px;
+    height: 3px;
+    background: #141413;
+    margin-left: auto;
+    margin-bottom: 14px;
+  }
+  .class-of .y1 {
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .class-of .y2 {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 60px;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  /* ===== Left column: Date ===== */
+  .date {
+    position: absolute;
+    left: 108px;
+    top: 380px;
+    text-align: left;
+  }
+  .date .label {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .date .num {
+    font-family: var(--font-serif);
+    font-weight: 800;
+    font-size: 68px;
+    line-height: 1;
+    letter-spacing: -1px;
+    margin: 2px 0 6px;
+  }
+  .date .month {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  /* ===== Left column: Featuring ===== */
+  .honor {
+    position: absolute;
+    left: 108px;
+    top: 600px;
+    text-align: left;
+  }
+  .honor .label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .honor .name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+  }
+  .honor .rule {
+    width: 78px;
+    height: 3px;
+    background: #141413;
+    margin-top: 36px;
+  }
+
+  /* ===== Left column: Activities ===== */
+  .activities {
+    position: absolute;
+    left: 108px;
+    bottom: 70px;
+    text-align: left;
+  }
+  .activities .line {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    line-height: 2.0;
+  }
+
+  /* ===== Right column: Time ===== */
+  .time {
+    position: absolute;
+    right: 130px;
+    top: 460px;
+    text-align: right;
+  }
+  .time .label {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .time .num {
+    font-family: var(--font-serif);
+    font-weight: 800;
+    font-size: 68px;
+    line-height: 1;
+    letter-spacing: -1px;
+    margin: 2px 0 6px;
+  }
+  .time .ampm {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  /* ===== Right column: Venue ===== */
+  .place {
+    position: absolute;
+    right: 130px;
+    top: 690px;
+    text-align: right;
+  }
+  .place .title-line {
+    font-family: var(--font-serif);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1.08;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .place .addr {
+    font-size: 14px;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.45;
+    margin-top: 14px;
+    max-width: 260px;
+    margin-left: auto;
+  }
+
+  /* ===== Right column: Contact ===== */
+  .contact {
+    position: absolute;
+    right: 130px;
+    bottom: 60px;
+    text-align: right;
+  }
+  .contact .more {
+    font-size: 15px;
+    font-weight: 500;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+  .contact .phone {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .contact .web {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ===== Risograph full-page effect + controls ===== */
+  .riso-toggle {
+    position: fixed;
+    top: var(--space-4);
+    right: var(--space-4);
+    z-index: 1201;
+    height: 40px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--radius-lg);
+    background: var(--color-accent-strong);
+    color: var(--color-bg);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    cursor: pointer;
+    box-shadow: var(--shadow-ring);
+    transition: background var(--transition), box-shadow var(--transition), opacity var(--transition);
+  }
+  .riso-toggle:hover {
+    background: #bf5a39;
+    box-shadow: 0 0 0 1px var(--color-accent-strong);
+  }
+  .riso-toggle:active { opacity: 0.92; }
+  .riso-toggle:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .riso-panel {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 180px;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    box-shadow: 0 -8px 32px rgba(20, 20, 19, 0.06);
+    overflow: hidden;
+  }
+  .riso-panel[hidden] { display: none; }
+  .riso-panel-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+  .riso-panel-head h2 {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+    white-space: nowrap;
+  }
+  .riso-panel-head p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+  }
+  .riso-status {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-accent-strong);
+    white-space: nowrap;
+  }
+
+  .riso-controls {
+    flex: 1;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
+    gap: var(--space-2) var(--space-4);
+  }
+  .riso-control {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2px var(--space-2);
+    flex: 0 0 128px;
+    min-width: 0;
+  }
+  .riso-control.wide { flex-basis: 152px; }
+  .riso-label {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0.12px;
+    color: var(--color-text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .riso-readout {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+  }
+  .riso-control input[type="range"] {
+    grid-column: 1 / 2;
+    width: 100%;
+    height: 16px;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .riso-control input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px; border-radius: 2px; background: var(--color-border);
+  }
+  .riso-control input[type="range"]::-moz-range-track {
+    height: 2px; border-radius: 2px; background: var(--color-border);
+  }
+  .riso-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none; width: 12px; height: 12px; margin-top: -5px;
+    border: 0; border-radius: 50%; background: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-bg);
+  }
+  .riso-control input[type="range"]::-moz-range-thumb {
+    width: 12px; height: 12px; border: 0; border-radius: 50%;
+    background: var(--color-accent); box-shadow: 0 0 0 1px var(--color-bg);
+  }
+  .riso-control input[type="checkbox"] {
+    justify-self: start; width: 16px; height: 16px;
+    accent-color: var(--color-accent-strong); cursor: pointer;
+  }
+  .riso-control select {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    box-shadow: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .riso-control select:focus-visible,
+  .riso-control input[type="range"]:focus-visible,
+  .riso-control input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .riso-control select option { color: #141413; background: #faf9f5; }
+
+  /* Full-page compare overlay */
+  .riso-stage {
+    position: fixed;
+    left: 0; top: 0;
+    width: 1080px; height: 1080px;
+    transform-origin: top left;
+    z-index: 900;
+    pointer-events: none;
+  }
+  .riso-stage[hidden] { display: none; }
+  .riso-effect-canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: block;
+  }
+  .riso-compare {
+    position: absolute; inset: 0;
+    z-index: 910;
+    pointer-events: auto;
+    cursor: ew-resize;
+  }
+  .riso-divider {
+    position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 1px rgba(250, 249, 245, 0.5);
+  }
+  .riso-handle {
+    position: absolute; top: 50%; width: 36px; height: 36px; margin-left: -18px; margin-top: -18px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-accent-strong);
+    border: 1px solid var(--color-border);
+    display: grid; place-items: center;
+    font-size: 14px; font-weight: 600;
+    box-shadow: var(--shadow-elevated);
+    user-select: none;
+  }
+  .riso-handle:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .riso-tag {
+    position: absolute; top: 14px; padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(250, 249, 245, 0.92);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-sans);
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.12px;
+    text-transform: uppercase;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(20, 20, 19, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    .riso-tag { background: rgba(31, 30, 27, 0.92); }
+    .riso-divider { box-shadow: 0 0 0 1px rgba(20, 20, 19, 0.4); }
+  }
+  .riso-tag.before { left: 14px; }
+  .riso-tag.after { right: 14px; }
+</style>
+</head>
+<body>
+  <div class="poster" id="poster">
+
+    <!-- ====== Central illustration (behind text) ====== -->
+    <div class="illustration" aria-hidden="true">
+      <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg">
+        <!-- pale glow circle, larger, warmer cream color, soft opacity -->
+        <circle cx="300" cy="285" r="140" fill="#f0eee6" opacity="0.75"/>
+
+        <!-- Sunburst rays -->
+        <g stroke="#141413" stroke-width="2.3" fill="none">
+      <line x1="300.0" y1="240.0" x2="367.0" y2="424.2" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="351.3" y2="340.7" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="412.4" y2="406.6" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="371.5" y2="322.3" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="446.4" y2="371.8" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="393.4" y2="305.4" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="478.4" y2="334.8" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="402.7" y2="279.4" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="492.1" y2="287.9" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="405.2" y2="252.9" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="503.0" y2="240.0" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="410.2" y2="226.5" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="493.1" y2="191.9" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="399.9" y2="201.7" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="480.1" y2="144.2" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="391.7" y2="175.8" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="448.6" y2="106.2" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="370.9" y2="158.5" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="409.6" y2="77.5" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="351.3" y2="139.3" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="368.7" y2="51.1" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="324.5" y2="133.8" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="320.6" y2="44.1" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="298.0" y2="126.0" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="271.9" y2="40.0" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="271.5" y2="133.7" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="225.8" y2="56.4" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="248.6" y2="147.3" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="180.7" y2="75.8" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="224.3" y2="158.8" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="147.6" y2="112.1" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="210.3" y2="181.7" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="116.6" y2="150.6" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="194.1" y2="203.5" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="104.4" y2="198.4" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="192.4" y2="230.6" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="104.1" y2="246.8" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="188.4" y2="257.7" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="106.8" y2="295.4" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="199.7" y2="282.6" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="129.4" y2="338.5" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="209.0" y2="308.6" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="154.7" y2="380.3" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="230.8" y2="325.5" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="195.1" y2="407.9" stroke-linecap="round"/>
+      <line x1="300.0" y1="240.0" x2="255.2" y2="336.1" stroke-linecap="round"/>
+        </g>
+
+        <!-- Sparkles -->
+        <g stroke="#141413" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 95.0,148.0 L 98.8,156.2 L 107.0,160.0 L 98.8,163.8 L 95.0,172.0 L 91.2,163.8 L 83.0,160.0 L 91.2,156.2 Z" fill="none" stroke-width="2.2"/>
+      <path d="M 490.0,207.0 L 494.2,215.8 L 503.0,220.0 L 494.2,224.2 L 490.0,233.0 L 485.8,224.2 L 477.0,220.0 L 485.8,215.8 Z" fill="none" stroke-width="2.2"/>
+      <path d="M 135.0,349.0 L 138.5,356.5 L 146.0,360.0 L 138.5,363.5 L 135.0,371.0 L 131.5,363.5 L 124.0,360.0 L 131.5,356.5 Z" fill="none" stroke-width="2.2"/>
+      <path d="M 200.0,91.0 L 202.9,97.1 L 209.0,100.0 L 202.9,102.9 L 200.0,109.0 L 197.1,102.9 L 191.0,100.0 L 197.1,97.1 Z" fill="none" stroke-width="2.2"/>
+        </g>
+
+        <!-- Hand -->
+        <g transform="translate(95, 370) scale(0.58)" stroke="#141413" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M 269 346 C 262 321 255 287 253 264 C 252 254 251 247 246 234 C 242 222 239 211 237 207 C 231 206 207 206 182 207 C 164 207 154 203 154 193 C 154 183 160 174 172 166 C 189 155 216 153 254 153 C 251 145 235 134 222 125 C 210 116 206 106 207 92 C 208 75 216 62 228 59 C 242 55 253 64 272 77 C 289 88 307 102 324 112 C 320 99 318 84 317 68 C 316 51 319 35 327 25 C 334 16 344 17 352 24 C 361 32 367 47 372 65 C 377 83 382 109 388 127 C 391 138 396 146 403 148 C 411 151 421 146 435 141 C 449 135 461 132 470 135 C 479 138 483 147 481 156 C 479 166 471 175 460 184 C 449 193 437 202 428 212 C 419 223 416 232 412 246 C 409 259 411 275 414 291 C 418 312 425 331 430 341" fill="#d97757"/>
+          <path d="M 252 250 C 255 262 271 272 304 272" />
+          <path d="M 318 228 C 326 244 343 255 360 259 C 377 263 393 254 411 237" />
+        </g>
+
+        <!-- Mortarboard cap (tilted -15 degrees, tassel on left) -->
+        <g>
+            <g transform="rotate(-15 300 240)">
+              <!-- Mortarboard top (diamond) - enlarged, 340px wide -->
+              <path d="M 300 170 L 470 235 L 300 300 L 130 235 Z"
+                    fill="#d97757" stroke="#141413" stroke-width="3.8"
+                    stroke-linejoin="round"/>
+              <!-- Cap band (head-fitting part) -->
+              <path d="M 252 250
+                       L 252 282
+                       C 252 302 348 302 348 282
+                       L 348 250 Z"
+                    fill="#c96442" stroke="#141413" stroke-width="3.4"
+                    stroke-linejoin="round"/>
+              <!-- inner band line detail -->
+              <path d="M 258 278 C 258 292 342 292 342 278"
+                    fill="none" stroke="#141413" stroke-width="1.5"
+                    stroke-linecap="round"/>
+              <!-- Center button -->
+              <circle cx="300" cy="235" r="7.5" fill="#141413"/>
+            </g>
+            <!-- Tassel cord: vertical line from cap's left corner (~135, 279) -->
+            <path d="M 135 279 L 135 340"
+                  stroke="#141413" stroke-width="2.8" fill="none"
+                  stroke-linecap="round"/>
+            <!-- Small knot/band where cord meets tassel -->
+            <rect x="129" y="338" width="12" height="7"
+                  fill="#141413" stroke="#141413" stroke-width="1.5"
+                  rx="1.5"/>
+            <!-- Tassel drop: teardrop/elongated rounded blob (thicker) -->
+            <path d="M 126 345
+                     C 120 354 119 372 135 382
+                     C 151 372 150 354 144 345 Z"
+                  fill="#141413" stroke="#141413" stroke-width="2"
+                  stroke-linejoin="round"/>
+            <!-- Tassel bottom fringe -->
+            <path d="M 135 382 L 135 396
+                     M 130 382 L 129 392
+                     M 140 382 L 141 392"
+                  stroke="#141413" stroke-width="2.2" fill="none"
+                  stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- ====== Text layer ====== -->
+    <div class="text-layer">
+
+      <!-- "You are invited" -->
+      <div class="invite">You are invited</div>
+
+      <!-- Big title -->
+      <h1 class="title">
+        <span class="row1">AI</span>
+        <span class="row2">WORLD</span>
+      </h1>
+
+      <!-- Season 2026 -->
+      <div class="class-of">
+        <div class="rule"></div>
+        <div class="y1">Season</div>
+        <div class="y2">2026</div>
+      </div>
+
+      <!-- Date block (left) -->
+      <div class="date">
+        <div class="label">Friday</div>
+        <div class="num">14</div>
+        <div class="month">NOV</div>
+      </div>
+
+      <!-- Featuring block (left) -->
+      <div class="honor">
+        <div class="label">Featuring</div>
+        <div class="name">Olof<br>Sandstrom</div>
+        <div class="rule"></div>
+      </div>
+
+      <!-- Activities (left, bottom) -->
+      <div class="activities">
+        <div class="line">Keynotes - Demos</div>
+        <div class="line">Networking</div>
+        <div class="line">Workshops</div>
+      </div>
+
+      <!-- Time block (right) -->
+      <div class="time">
+        <div class="label">Doors</div>
+        <div class="num">10</div>
+        <div class="ampm">AM</div>
+      </div>
+
+      <!-- Place (right) -->
+      <div class="place">
+        <div class="title-line">Nordic<br>Tech Hall</div>
+        <div class="addr">88 Innovation Way, Stockholm<br>Sweden, 111 57</div>
+      </div>
+
+      <!-- Contact (right, bottom) -->
+      <div class="contact">
+        <div class="more">Details</div>
+        <div class="phone">+46 8 555 0199</div>
+        <div class="web">www.aiworld.se</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scale the 1080x1080 poster to fit any viewport while preserving
+    // the exact internal pixel layout.
+    function fitPoster() {
+      const poster = document.getElementById('poster');
+      const panel = document.getElementById('riso-panel');
+      const reserved = (panel && !panel.hasAttribute('hidden')) ? 180 : 0;
+      const scale = Math.min(
+        window.innerWidth / 1080,
+        (window.innerHeight - reserved) / 1080
+      );
+      poster.style.transform = `scale(${scale})`;
+      poster.style.marginBottom = reserved + 'px';
+    }
+    window.fitPoster = fitPoster;
+    window.addEventListener('resize', fitPoster);
+    window.addEventListener('load', fitPoster);
+    fitPoster();
+  </script>
+
+  <div class="riso-stage" id="riso-stage" aria-hidden="true">
+    <canvas class="riso-effect-canvas" id="riso-effect" width="1080" height="1080"></canvas>
+    <div class="riso-compare" id="riso-compare">
+      <span class="riso-tag before" id="riso-tag-before">Original</span>
+      <span class="riso-tag after" id="riso-tag-after">Risograph</span>
+      <div class="riso-divider" id="riso-divider"></div>
+      <div class="riso-handle" id="riso-handle" role="slider" aria-label="Compare original and risograph effect" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">⇔</div>
+    </div>
+  </div>
+
+  <button type="button" class="riso-toggle" id="riso-toggle" aria-expanded="true" aria-controls="riso-panel">Risograph</button>
+  <aside class="riso-panel" id="riso-panel" aria-label="Risograph controls">
+    <div class="riso-panel-head">
+      <h2>Risograph</h2>
+      <p>Full-page risograph. Drag divider: right shows original, left shows risograph. Far right = none, far left = full effect.</p>
+      <div class="riso-status" id="riso-status">Capturing poster…</div>
+    </div>
+    <div class="riso-controls" id="riso-controls"></div>
+  </aside>
+
+  <script src="html2canvas.min.js"></script>
+  <script src="effects/core.js"></script>
+  <script src="effects/risograph.js"></script>
+  <script>
+  (function () {
+    var registry = (window.EffectRegistry && typeof window.EffectRegistry.get === 'function') ? window.EffectRegistry : null;
+    var regDef = registry ? registry.get('risograph') : null;
+    var libApi = (window.EffectLib && window.EffectLib.effects && window.EffectLib.effects.risograph) || null;
+    var def = (libApi && libApi.definition) || regDef || null;
+    var renderer = (libApi && typeof libApi.render === 'function') ? libApi : def;
+    var poster = document.getElementById('poster');
+    var stage = document.getElementById('riso-stage');
+    var canvas = document.getElementById('riso-effect');
+    var controlsRoot = document.getElementById('riso-controls');
+    var panel = document.getElementById('riso-panel');
+    var toggle = document.getElementById('riso-toggle');
+    var status = document.getElementById('riso-status');
+    var compare = document.getElementById('riso-compare');
+    var divider = document.getElementById('riso-divider');
+    var handle = document.getElementById('riso-handle');
+    var tagBefore = document.getElementById('riso-tag-before');
+    var tagAfter = document.getElementById('riso-tag-after');
+    if (!def || !poster || !stage || !canvas || !controlsRoot || !renderer || typeof renderer.render !== 'function') return;
+
+    var params = {};
+    (def.controls || []).forEach(function (c) { params[c.id] = def.defaults[c.id]; });
+    var sourceCanvas = null;
+    var comparePos = 50;
+    var dragging = false;
+
+    function setStatus(msg) { if (status) status.textContent = msg || ''; }
+
+    function syncStage() {
+      var rect = poster.getBoundingClientRect();
+      var scale = rect.width / (poster.offsetWidth || 1080);
+      stage.style.left = rect.left + 'px';
+      stage.style.top = rect.top + 'px';
+      stage.style.transform = 'scale(' + scale + ')';
+    }
+
+    function setCompare(p) {
+      comparePos = Math.max(0, Math.min(100, p));
+      // Effect layer starts at comparePos; left of it shows the original poster.
+      canvas.style.clipPath = 'inset(0 0 0 ' + comparePos + '%)';
+      var visPos = Math.max(1, Math.min(99, comparePos));
+      divider.style.left = visPos + '%';
+      handle.style.left = visPos + '%';
+      handle.setAttribute('aria-valuenow', String(Math.round(comparePos)));
+      if (tagBefore) tagBefore.style.visibility = comparePos > 2 ? 'visible' : 'hidden';
+      if (tagAfter) tagAfter.style.visibility = comparePos < 98 ? 'visible' : 'hidden';
+    }
+
+    function posFromEvent(e) {
+      var rect = stage.getBoundingClientRect();
+      var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      return ((clientX - rect.left) / rect.width) * 100;
+    }
+
+    function startDrag(e) { dragging = true; setCompare(posFromEvent(e)); e.preventDefault(); }
+    function moveDrag(e) { if (dragging) { setCompare(posFromEvent(e)); e.preventDefault(); } }
+    function endDrag() { dragging = false; }
+
+    compare.addEventListener('mousedown', startDrag);
+    window.addEventListener('mousemove', moveDrag);
+    window.addEventListener('mouseup', endDrag);
+    compare.addEventListener('touchstart', startDrag, { passive: false });
+    window.addEventListener('touchmove', moveDrag, { passive: false });
+    window.addEventListener('touchend', endDrag);
+    handle.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { setCompare(comparePos - 2); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { setCompare(comparePos + 2); e.preventDefault(); }
+    });
+
+    function formatValue(value, control) {
+      var n = Number(value);
+      if (!Number.isFinite(n)) return String(value);
+      var step = Number(control.step);
+      var decimals = step > 0 && step < 1 ? String(step).split('.')[1].length : 0;
+      return n.toFixed(Math.min(decimals, 3));
+    }
+
+    function render() {
+      if (!sourceCanvas) return;
+      var src = { draw: function (ctx, w, h) { ctx.drawImage(sourceCanvas, 0, 0, w, h); } };
+      renderer.render({
+        canvas: canvas,
+        ctx: canvas.getContext('2d'),
+        width: canvas.width,
+        height: canvas.height,
+        params: Object.assign({}, params),
+        source: src,
+        random: Math.random,
+        time: 0
+      });
+    }
+
+    function buildControl(control) {
+      var wrap = document.createElement('label');
+      wrap.className = 'riso-control' + (control.type === 'enum' ? ' wide' : '');
+      var label = document.createElement('span');
+      label.className = 'riso-label';
+      label.textContent = control.label || control.id;
+      wrap.appendChild(label);
+      var value = params[control.id];
+      var input;
+
+      if (control.type === 'range') {
+        input = document.createElement('input');
+        input.type = 'range';
+        if (control.min !== undefined) input.min = String(control.min);
+        if (control.max !== undefined) input.max = String(control.max);
+        if (control.step !== undefined) input.step = String(control.step);
+        input.value = String(value);
+        var readout = document.createElement('span');
+        readout.className = 'riso-readout';
+        readout.textContent = formatValue(value, control);
+        input.addEventListener('input', function () {
+          var v = Number(input.value);
+          params[control.id] = v;
+          readout.textContent = formatValue(v, control);
+          render();
+        });
+        wrap.appendChild(input);
+        wrap.appendChild(readout);
+        controlsRoot.appendChild(wrap);
+        return;
+      }
+
+      if (control.type === 'toggle') {
+        input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = Boolean(value);
+        input.addEventListener('change', function () {
+          params[control.id] = input.checked;
+          render();
+        });
+        wrap.appendChild(input);
+        controlsRoot.appendChild(wrap);
+        return;
+      }
+
+      if (control.type === 'enum') {
+        input = document.createElement('select');
+        (control.options || []).forEach(function (opt) {
+          var o = document.createElement('option');
+          var optValue = typeof opt === 'string' ? opt : opt.value;
+          var optLabel = typeof opt === 'string' ? opt : (opt.label || opt.value);
+          o.value = String(optValue);
+          o.textContent = String(optLabel);
+          if (String(optValue) === String(value)) o.selected = true;
+          input.appendChild(o);
+        });
+        input.addEventListener('change', function () {
+          params[control.id] = input.value;
+          render();
+        });
+        wrap.appendChild(input);
+        controlsRoot.appendChild(wrap);
+        return;
+      }
+    }
+
+    function captureWithForeignObject() {
+      return new Promise(function (resolve, reject) {
+        var clone = poster.cloneNode(true);
+        clone.style.transform = 'none';
+        clone.style.position = 'static';
+        var styles = Array.prototype.map.call(document.querySelectorAll('style'), function (s) {
+          return s.textContent || '';
+        }).join('\n');
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080">' +
+          '<foreignObject width="100%" height="100%">' +
+          '<div xmlns="http://www.w3.org/1999/xhtml"><style>' + styles + '</style>' +
+          new XMLSerializer().serializeToString(clone) +
+          '</div></foreignObject></svg>';
+        var img = new Image();
+        img.onload = function () {
+          var c = document.createElement('canvas');
+          c.width = 1080; c.height = 1080;
+          c.getContext('2d').drawImage(img, 0, 0);
+          resolve(c);
+        };
+        img.onerror = function () { reject(new Error('foreignObject capture failed')); };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      });
+    }
+
+    function withTimeout(promise, ms) {
+      return Promise.race([
+        Promise.resolve(promise),
+        new Promise(function (_, reject) {
+          setTimeout(function () { reject(new Error('capture timed out')); }, ms);
+        })
+      ]);
+    }
+
+    function capturePoster() {
+      setStatus('Capturing poster…');
+      stage.setAttribute('hidden', '');
+      var prevTransform = poster.style.transform;
+      poster.style.transform = 'none';
+      var capture = window.html2canvas
+        ? withTimeout(window.html2canvas(poster, { backgroundColor: '#faf9f5', scale: 1, width: 1080, height: 1080, useCORS: true, logging: false }), 8000)
+        : withTimeout(captureWithForeignObject(), 8000);
+      return capture.catch(function () {
+        return withTimeout(captureWithForeignObject(), 8000);
+      }).then(function (cap) {
+        poster.style.transform = prevTransform;
+        syncStage();
+        stage.removeAttribute('hidden');
+        sourceCanvas = cap;
+        setStatus('Drag divider: left = risograph, right = original.');
+        render();
+      }).catch(function (err) {
+        poster.style.transform = prevTransform;
+        syncStage();
+        stage.removeAttribute('hidden');
+        console.error('Poster capture failed', err);
+        setStatus('Capture failed: ' + (err && err.message ? err.message : 'unknown'));
+      });
+    }
+
+    (def.controls || []).forEach(buildControl);
+
+    toggle.addEventListener('click', function () {
+      var hidden = panel.hasAttribute('hidden');
+      if (hidden) {
+        panel.removeAttribute('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+      } else {
+        panel.setAttribute('hidden', '');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+      if (window.fitPoster) window.fitPoster();
+      setTimeout(syncStage, 0);
+    });
+
+    // Keep stage aligned with poster scaling
+    new MutationObserver(syncStage).observe(poster, { attributes: true, attributeFilter: ['style'] });
+    window.addEventListener('resize', function () { setTimeout(syncStage, 0); });
+
+    var captureStarted = false;
+    function startCapture() {
+      if (captureStarted) return;
+      captureStarted = true;
+      var run = function () { syncStage(); capturePoster(); };
+      var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      Promise.race([
+        ready,
+        new Promise(function (resolve) { setTimeout(resolve, 3000); })
+      ]).then(run, run);
+    }
+
+    syncStage();
+    setCompare(50);
+    window.addEventListener('load', startCapture);
+    if (document.readyState === 'complete') startCapture();
+  })();
+  </script>
+</body>
+</html>

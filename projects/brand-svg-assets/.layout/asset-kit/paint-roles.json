@@ -9,22 +9,22 @@
     "body": {
       "hex": "#EFE3D2",
       "cssVar": "--brand-wheat",
-      "description": "Ivory body fill and light shapes."
+      "description": "Main body fill and light shapes."
     },
     "accent": {
       "hex": "#BB9457",
       "cssVar": "--brand-harvest",
-      "description": "Gold accent and highlights."
+      "description": "Highlight and accent color."
     },
     "midtone": {
       "hex": "#99582A",
       "cssVar": "--brand-rust",
-      "description": "Warm midtone and secondary surfaces."
+      "description": "Secondary surfaces and midtones."
     },
     "shadow": {
       "hex": "#6F1D1B",
       "cssVar": "--brand-maroon",
-      "description": "Maroon shadow, depth, and CTA emphasis."
+      "description": "Depth, shadow, and emphasis."
     }
   }
 }

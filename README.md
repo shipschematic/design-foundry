@@ -23,16 +23,24 @@ SVG, and multi-size ICO export. Open [the app](projects/ico-creator) or read its
 
 ### Brand SVG assets
 
-Brand-aware SVG build with foreign SVG ingest and a review gate. Canonical
-source SVGs are local inputs under `projects/brand-svg-assets/assets/` and are
-ignored by Git, so a clone does not include them. Generated brand output is
-tracked. See the [project README](projects/brand-svg-assets/README.md) before
-running the build.
+Brand-aware SVG build with foreign SVG ingest and a review gate. Add source
+SVGs under `projects/brand-svg-assets/assets/`, then run the build. Sources and
+generated output are local-only and ignored by Git, so a clone includes
+neither. See the [project README](projects/brand-svg-assets/README.md). Start
+the browser gallery with `cd projects/brand-svg-assets && npm run gallery`.
+
+![Brand SVG Gallery showing the robot library, palette roles, stage backdrop, and export controls](docs/screenshots/brand-svg-gallery.png)
 
 ### tldraw custom
 
 Vite-based tldraw app with a custom brand theme. See the
 [project README](projects/tldraw-custom/README.md).
+
+### Concept diagrams
+
+Hand-drawn concept diagrams (HTML + SVG) built with Rough.js. Open
+[the gallery](projects/concept-diagrams) or read its
+[README](projects/concept-diagrams/README.md).
 
 ## Layout
 
@@ -42,6 +50,8 @@ projects/
   ico-creator/      static HTML, single file
   brand-svg-assets/ Node, npm
   tldraw-custom/    Node, npm
+  flyer/            static HTML
+  concept-diagrams/ static HTML + SVG
 
 docs/screenshots/   README previews
 ```
