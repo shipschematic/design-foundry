@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "culori": "^4.0.2",
-    "puppeteer": "^24.8.1"
+    "puppeteer": "^26.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
